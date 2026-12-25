@@ -160,7 +160,7 @@ input[type=range]{flex:1;min-width:0;height:48px;accent-color:var(--encre)}
 :is([data-ecran=fiche],[data-ecran=voisin],[data-ecran=signaler],[data-ecran=carnet],[data-ecran=carte]) #panneau{max-height:78%}:is([data-ecran=jour],[data-ecran=groupe]) #panneau{max-height:70%}
 [data-solo="1"] #ami{opacity:0!important}
 .idee{background:#fff;border-radius:26px;padding:16px;margin-top:12px;box-shadow:0 14px 26px -16px #1a143066}.idee h3{font:750 22px/1.12 var(--titre);letter-spacing:-.02em}.idee p{margin-top:7px}.idee .zone{align-items:flex-start;margin-top:9px;font-weight:500;line-height:1.3}
-.amis{position:relative;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px -20px 10px;padding:2px 20px;overscroll-behavior-x:contain}.amis span.t{flex:none;font-weight:650}.amis button{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 15px 4px 5px;border-radius:24px;background:#fff;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1.5px #1a14301f}.amis .n{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.amis button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--act)}
+.amis{position:relative;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px -20px 10px;padding:2px 20px;overscroll-behavior-x:contain}.amis span.t{flex:none;font-weight:650}.amis button{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 15px 4px 5px;border-radius:24px;background:#fff;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1.5px #1a14301f}.amis .plus{padding:4px 17px;color:var(--act)}.amis .n{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.amis button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--act)}
 .veut .mini{margin-right:10px;vertical-align:-7px}
 .meute{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.meute button{display:flex;align-items:center;gap:8px;min-height:48px;max-width:100%;padding:4px 15px 4px 5px;border-radius:24px;background:#fff;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1.5px #1a14301f}.meute button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--act)}.pied .meute{margin:0;justify-content:center}.meute .plus{padding:4px 17px;color:var(--act)}
 .sorties{list-style:none;padding:0;display:grid;gap:9px;margin-top:12px}.sorties li{background:#fff;border-radius:20px;padding:11px 15px;box-shadow:0 8px 16px -10px #1a143055}.sorties b{display:block;font-weight:650}.copain{display:flex;align-items:center;gap:10px;width:100%;margin-top:9px}.copain b{flex:1;font-weight:650;text-align:left}
@@ -896,8 +896,8 @@ const ECRANS = {
     if (!rue.length) return `<h1 tabindex="-1">${x.resH(n)}</h1><p class="txt">${x.vide}</p><div class="pied">${moi.bloques.map(id => btn("s", "debloquer:" + id, x.debloquer(nomDe(id)))).join("")}</div><div class="amis2">${btn("s", "carte", x.invitUn)}</div>`;
     const { d, r } = rue[but];
     // les amis d'abord, toujours au même endroit : on les retrouve d'un toucher
-    const amis = moi.copains.map(c => rue.find(e => e.d.id === c.id)).filter(Boolean), bande = amis.length ? `<div class="amis" role="group" aria-label="${x.tesAmis}"><span class="t">${x.tesAmis}</span>${amis.map(e => btn("", "ami:" + e.d.id, mini(e.d) + `<span class="n">${e.d.nom}</span>`, `aria-pressed="${e.d === d}"`)).join("")}</div>` : "";
-    return `${avis}${bande}<p class="gris">${d.ami ? x.rangAmi(dateLue(d.jour)) : x.rang(rue.slice(0, but + 1).filter(e => !e.d.ami).length, rue.filter(e => !e.d.ami).length)}</p><div class="ent"><h1 tabindex="-1">${mini(d)}${d.nom}</h1>${badge(r.niveau)}</div>${d.ami ? "" : `<p style="margin-top:4px">${zone(d)}</p>`}<p class="txt" style="margin-top:4px">${pourquoi(r, d)}</p>${rue.every(e => e.r.niveau === "2") ? `<p class="txt" style="min-height:0"><b>${x.aucun}</b></p>` : ""}<div class="nav">${btn("s f", "vers:-1", "←", `aria-label="${x.avant}" ${but ? "" : "disabled"}`)}${btn("p", "voir:" + d.id, `${x.voirDeux} ${n} ${x.et} ${d.nom}`)}${btn("s f", "vers:1", "→", `aria-label="${x.ensuite}" ${but < rue.length - 1 ? "" : "disabled"}`)}</div><div class="amis2">${btn("s", "carte", d.ami ? x.maCarte : x.invitUn)}</div>${gardeDit === "oui" && moi.garde ? `<p class="gris" style="margin-top:10px;text-align:center">${x.garde} ${btn("lien", "garder", x.nePasGarder)}</p>` : gardeDit === "non" ? `<p class="refus" style="margin-top:10px">${x.pasGarde}</p>` : ""}`;
+    const amis = moi.copains.map(c => rue.find(e => e.d.id === c.id)).filter(Boolean), bande = `<div class="amis" role="group" aria-label="${x.tesAmis}"><span class="t">${x.tesAmis}</span>${btn("plus", "carte", amis.length ? "+" : "+ " + x.invitUn, amis.length ? `aria-label="${x.invitUn}"` : "")}${amis.map(e => btn("", "ami:" + e.d.id, mini(e.d) + `<span class="n">${e.d.nom}</span>`, `aria-pressed="${e.d === d}"`)).join("")}</div>`;
+    return `${avis}${bande}<p class="gris">${d.ami ? x.rangAmi(dateLue(d.jour)) : x.rang(rue.slice(0, but + 1).filter(e => !e.d.ami).length, rue.filter(e => !e.d.ami).length)}</p><div class="ent"><h1 tabindex="-1">${mini(d)}${d.nom}</h1>${badge(r.niveau)}</div>${d.ami ? "" : `<p style="margin-top:4px">${zone(d)}</p>`}<p class="txt" style="margin-top:4px">${pourquoi(r, d)}</p>${rue.every(e => e.r.niveau === "2") ? `<p class="txt" style="min-height:0"><b>${x.aucun}</b></p>` : ""}<div class="nav">${btn("s f", "vers:-1", "←", `aria-label="${x.avant}" ${but ? "" : "disabled"}`)}${btn("p", "voir:" + d.id, `${x.voirDeux} ${n} ${x.et} ${d.nom}`)}${btn("s f", "vers:1", "→", `aria-label="${x.ensuite}" ${but < rue.length - 1 ? "" : "disabled"}`)}</div>${d.ami ? `<div class="amis2">${btn("s", "carte", x.maCarte)}</div>` : ""}${gardeDit === "non" ? `<p class="refus" style="margin-top:10px">${x.pasGarde}</p>` : ""}`;
   },
   detail: () => {
     const x = t(), r = comparer(moi, autre), n = r.niveau;
@@ -1221,6 +1221,19 @@ history.replaceState(lieu(0), "");
 const invite = ouvrirLien();
 if (QS.every(pret)) { if (invite) montrerInvite(invite); else aller(empeche() ? "jour" : "resultats"); } else rendre(false);
 setTimeout(() => [...EXEMPLES.flatMap(tetePoils), ...ROBES.flatMap(q => ["t", "d"].flatMap(o => corpsPoils({ ...q, o })))].forEach(prevoir), 900);
+// Relancer la page sans rien perdre : jamais au milieu d'une saisie, ni si une photo disparaîtrait.
+const peutRelancer = () => !nouveau && !copie && !["question", "champ", "completer", "code"].includes(ecran) && ![moi, ...meute].some(m => m.photos.length) && (moi.garde ? sauver() : !moi.nom);
+/* ---------- Mise à jour automatique ---------- */
+const VERSION = "4b9993ee4e", sienne = () => new URLSearchParams(location.search).get("v");
+let derniereVue = 0;
+async function aJour() {
+  if (document.hidden || Date.now() - derniereVue < 5000) return; derniereVue = Date.now();
+  try {
+    const f = await fetch("version.txt", { cache: "no-store" }), v = (await f.text()).trim();
+    if (f.ok && /^[0-9a-f]{10}$/.test(v) && v !== VERSION && v !== sienne() && peutRelancer()) location.replace(location.pathname + "?v=" + v);
+  } catch (e) { /* sans réseau, on garde celle-ci */ }
+}
+aJour(); document.addEventListener("visibilitychange", aJour); addEventListener("pageshow", aJour); setInterval(aJour, 60000);
 </script>
 </body>
 </html>
