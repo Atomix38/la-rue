@@ -174,7 +174,7 @@ button.tu{text-align:left;width:100%;font-weight:600;font-size:16px;line-height:
 .photo button{position:absolute;right:8px;top:8px;min-height:44px;padding:0 14px;border-radius:22px;background:#fffdf8;font-weight:650;font-size:15px}
 label.photo{display:grid;place-items:center;align-content:center;gap:4px;text-align:center;padding:16px;background:#fff;box-shadow:inset 0 0 0 2.5px #1a143040;font-weight:650;cursor:pointer}label.photo b{font:800 40px/1 var(--titre);color:var(--act)}label.photo:not(:only-child){padding:8px;flex-basis:36%;aspect-ratio:auto}label.photo:not(:only-child) .gris{display:none}label.photo:focus-within{outline:3px solid var(--encre);outline-offset:2px}
 .zone{display:inline-flex;align-items:center;gap:6px;min-height:28px;font-weight:600;font-size:16px}.zone svg{flex:none}
-.amis2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.amis2 .s{min-height:48px;padding:4px 8px;font-size:16px;line-height:1.15;background:#fff;box-shadow:inset 0 0 0 1.5px #1a143026}
+.amis2{margin-top:10px}.amis2 .s{min-height:48px;padding:4px 8px;font-size:16px;line-height:1.15;background:#fff;box-shadow:inset 0 0 0 1.5px #1a143026}
 .envoi{display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center;margin-top:12px}.envoi .carte{width:100%;margin:0}.envoi p{font-size:15px;line-height:1.3}
 .liens{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin-top:10px}
 .vu{display:flex;gap:12px;align-items:center;background:#fff;border-radius:24px;padding:12px 14px;margin-top:14px;box-shadow:0 12px 24px -16px #1a143066}.vu .mini{width:58px;height:58px}.vu .mini .face{width:52px;margin:4px 3px 0}
@@ -876,10 +876,10 @@ const refus = x => `<p>${moi.chaleur === "oui" && moi.vac !== "non" ? x.finChal 
 const ECRANS = {
   accueil: () => {
     const x = t(), n = esc(moi.nom), h = `<h1 tabindex="-1">${x.h1}</h1><p style="margin-top:10px">${x.intro}</p>`;
-    if (QS.every(pret)) return `${h}<div class="pied">${btn("p", "onglet:resultats", x.retrouver(esc(moi.nom)))}${meute.length ? `<div class="meute" role="group" aria-label="${x.mesChiens}">${meute.map(m => btn("", "chien:" + m.cid, mini(m) + esc(m.nom))).join("")}</div>` : ""}${meute.length < PLACES - 1 ? btn("s", "nouveauChien", x.plusChien) : ""}${btn("lien", "code", x.code)}${btn("lien", "recommencer", meute.length ? x.effacerUn(n) : x.autreChien)}</div>`;
+    if (QS.every(pret)) return `${h}<div class="pied">${btn("p", "onglet:resultats", x.retrouver(esc(moi.nom)))}${meute.length ? `<div class="meute" role="group" aria-label="${x.mesChiens}">${meute.map(m => btn("", "chien:" + m.cid, mini(m) + esc(m.nom))).join("")}</div>` : ""}${meute.length < PLACES - 1 ? btn("s", "nouveauChien", x.plusChien) : ""}${btn("lien", "recommencer", meute.length ? x.effacerUn(n) : x.autreChien)}</div>`;
     const c = moi.copains[0]; // un ami l'attend
     if (c) return `<h1 class="veut" tabindex="-1">${mini(c)}${x.veutH(c.nom)}</h1><p style="margin-top:10px">${x.veutP}</p><div class="pied">${btn("p", "commencer", x.go)}<p class="gris">${x.sans}</p></div>`;
-    return `${h}<div class="pied">${btn("p", "commencer", x.go)}<p class="gris">${x.sans}</p>${btn("lien", "code", x.code)}</div>`;
+    return `${h}<div class="pied">${btn("p", "commencer", x.go)}<p class="gris">${x.sans}</p></div>`;
   },
   question: () => {
     const q = QS[etape], x = t(); let c = "";
@@ -892,9 +892,9 @@ const ECRANS = {
     const x = t(), n = esc(moi.nom), stop = empeche();
     if (stop) return `<div class="ent"><h1 tabindex="-1">${x.resH(n)}</h1>${badge("2")}</div><p class="txt">${stop}</p><div class="pied">${refus(x)}</div>`;
     const avis = vientDe && moi.bloques.includes(vientDe) ? `<p>${x.bloque(nomDe(vientDe))} ${btn("lien", "debloquer:" + vientDe, x.annuler)}</p>` : "";
-    if (!rue.length) return `<h1 tabindex="-1">${x.resH(n)}</h1><p class="txt">${x.vide}</p><div class="pied">${moi.bloques.map(id => btn("s", "debloquer:" + id, x.debloquer(nomDe(id)))).join("")}</div><div class="amis2">${btn("s", "carte", x.invitUn)}${btn("s", "code", x.code)}</div>`;
+    if (!rue.length) return `<h1 tabindex="-1">${x.resH(n)}</h1><p class="txt">${x.vide}</p><div class="pied">${moi.bloques.map(id => btn("s", "debloquer:" + id, x.debloquer(nomDe(id)))).join("")}</div><div class="amis2">${btn("s", "carte", x.invitUn)}</div>`;
     const { d, r } = rue[but];
-    return `${avis}<p class="gris">${d.ami ? x.rangAmi(dateLue(d.jour)) : x.rang(rue.slice(0, but + 1).filter(e => !e.d.ami).length, rue.filter(e => !e.d.ami).length)}</p><div class="ent"><h1 tabindex="-1">${mini(d)}${d.nom}</h1>${badge(r.niveau)}</div><p style="margin-top:4px">${zone(d)}</p><p class="txt" style="margin-top:4px">${pourquoi(r, d)}</p>${rue.every(e => e.r.niveau === "2") ? `<p class="txt" style="min-height:0"><b>${x.aucun}</b></p>` : ""}<div class="nav">${btn("s f", "vers:-1", "←", `aria-label="${x.avant}" ${but ? "" : "disabled"}`)}${btn("p", "voir:" + d.id, `${x.voirDeux} ${n} ${x.et} ${d.nom}`)}${btn("s f", "vers:1", "→", `aria-label="${x.ensuite}" ${but < rue.length - 1 ? "" : "disabled"}`)}</div><div class="amis2">${btn("s", "carte", d.ami ? x.maCarte : x.invitUn)}${btn("s", "code", x.code)}</div>${gardeDit === "oui" && moi.garde ? `<p class="gris" style="margin-top:10px;text-align:center">${x.garde} ${btn("lien", "garder", x.nePasGarder)}</p>` : gardeDit === "non" ? `<p class="refus" style="margin-top:10px">${x.pasGarde}</p>` : ""}`;
+    return `${avis}<p class="gris">${d.ami ? x.rangAmi(dateLue(d.jour)) : x.rang(rue.slice(0, but + 1).filter(e => !e.d.ami).length, rue.filter(e => !e.d.ami).length)}</p><div class="ent"><h1 tabindex="-1">${mini(d)}${d.nom}</h1>${badge(r.niveau)}</div><p style="margin-top:4px">${zone(d)}</p><p class="txt" style="margin-top:4px">${pourquoi(r, d)}</p>${rue.every(e => e.r.niveau === "2") ? `<p class="txt" style="min-height:0"><b>${x.aucun}</b></p>` : ""}<div class="nav">${btn("s f", "vers:-1", "←", `aria-label="${x.avant}" ${but ? "" : "disabled"}`)}${btn("p", "voir:" + d.id, `${x.voirDeux} ${n} ${x.et} ${d.nom}`)}${btn("s f", "vers:1", "→", `aria-label="${x.ensuite}" ${but < rue.length - 1 ? "" : "disabled"}`)}</div><div class="amis2">${btn("s", "carte", d.ami ? x.maCarte : x.invitUn)}</div>${gardeDit === "oui" && moi.garde ? `<p class="gris" style="margin-top:10px;text-align:center">${x.garde} ${btn("lien", "garder", x.nePasGarder)}</p>` : gardeDit === "non" ? `<p class="refus" style="margin-top:10px">${x.pasGarde}</p>` : ""}`;
   },
   detail: () => {
     const x = t(), r = comparer(moi, autre), n = r.niveau;
@@ -943,7 +943,7 @@ Object.assign(ECRANS, {
       haut += fait && demandeH !== true ? `<p class="fait" role="status">${demandeH === "dit" ? x.apresH[fait.h] : x.dejaFait}</p><div class="liens">${btn("lien", "corriger", x.corriger)}</div>` : demandeH === true ? `<fieldset><legend>${x.commentH}</legend><div class="choix trois">${Object.entries(x.humeur).map(([k, v]) => btn("", "humeur:" + k, v)).join("")}</div></fieldset>` : `<div class="pied">${btn("p", "fini", x.fini)}${btn("lien", "autreIdee", x.autreIdee)}</div>`; if (!fait) haut += soin;
     }
     const suite = groupePasse() ? `<div class="idee"><h3>${x.alors}</h3><div class="choix trois" style="margin-top:12px">${Object.entries(x.humeur).map(([k, v]) => btn("", "grp:" + k, v)).join("")}</div><div class="liens">${btn("lien", "grp:non", x.pasCette)}</div></div>` : "";
-    return `<h2 tabindex="-1">${x.jourH(n)}</h2>${suite}${haut}${offreGarde()}<div class="cote" style="margin-top:16px">${tuileB("groupe", x.groupe, moi.groupe && groupeOk() && !groupePasse() ? x.dansJ(avantGroupe()) : x.groupeQ[moi.ville])}${tuileB("carnet", x.carnet2, sem ? x.semaine(sem) : x.pasEncore)}${tuileB("carte", x.carte, x.partager)}${tuileB("code", x.copainsH, x.code)}</div><div class="liens">${btn("lien", "changerVille", x.changerVille)}</div>`;
+    return `<h2 tabindex="-1">${x.jourH(n)}</h2>${suite}${haut}${offreGarde()}<div class="cote" style="margin-top:16px">${tuileB("groupe", x.groupe, moi.groupe && groupeOk() && !groupePasse() ? x.dansJ(avantGroupe()) : x.groupeQ[moi.ville])}${tuileB("carnet", x.carnet2, sem ? x.semaine(sem) : x.pasEncore)}${tuileB("carte", x.carte, x.partager)}</div><div class="liens">${btn("lien", "changerVille", x.changerVille)}</div>`;
   },
   groupe: () => {
     const x = t(), n = esc(moi.nom), stop = empeche(), q = x.groupeQ[moi.ville], o = x.groupeO[moi.ville];
@@ -1061,7 +1061,7 @@ const messageCarte = () => t().carteMsg(moi.nom, faireCode(moi));
 const AVEC = ["detail", "voisin", "signaler", "signale", "demande", "suivi"], CHEZ = ["question", "completer", "fiche", "champ", "jour", "groupe", "carnet", "carte", "code"];
 const pret = q => q === "nom" ? !!nomPropre(moi.nom) : q === "kg" ? moi.kgOk : q === "evite" ? moi.evite.length > 0 : !!moi[q];
 const ONGLETS = [["resultats", '<path class="plein" d="M4 11l8-7 8 7v9H4z"/>'], ["jour", '<circle class="plein" cx="6" cy="11" r="1.700"/><circle class="plein" cx="10" cy="6.500" r="1.700"/><circle class="plein" cx="14.500" cy="6.500" r="1.700"/><circle class="plein" cx="18.500" cy="11" r="1.700"/><path class="plein" d="M12.200 11c-2.600 0-5 3.300-5 5.700 0 3 3 2.300 5 2.300s5 .7 5-2.300c0-2.400-2.400-5.700-5-5.700z"/>'], ["carnet", '<path class="plein" d="M6 4h12v16H6z"/><path d="M3.500 8H6M3.500 12H6M3.500 16H6"/>'], ["fiche", '<path class="plein" d="M7 7c3-2.500 7-2.500 10 0v7c0 3.500-2.500 6-5 6s-5-2.500-5-6z"/><path d="M7 7L3.500 9.500 5 14M17 7l3.500 2.500L19 14"/>']];
-const SOUS = { groupe: "jour", carte: "resultats", code: "resultats" };
+const SOUS = { groupe: "jour", carte: "resultats", code: "carnet" };
 function majMenu() {
   const ici = SOUS[ecran] || ecran, la = QS.every(pret) && ONGLETS.some(([e]) => e === ici); app.classList.toggle("menu", la); $("#menu").setAttribute("aria-label", t().menu);
   $("#menu").innerHTML = la ? ONGLETS.map(([e, d], i) => btn("", "onglet:" + e, `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${t().onglets[i]}${e === "jour" && ici !== "jour" && groupePasse() ? `<i class="point"></i><span class="sr">${t().alors}</span>` : ""}`, e === ici ? 'aria-current="page"' : "")).join("") : "";
