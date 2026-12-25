@@ -160,6 +160,7 @@ input[type=range]{flex:1;min-width:0;height:48px;accent-color:var(--encre)}
 :is([data-ecran=fiche],[data-ecran=voisin],[data-ecran=signaler],[data-ecran=carnet],[data-ecran=carte]) #panneau{max-height:78%}:is([data-ecran=jour],[data-ecran=groupe]) #panneau{max-height:70%}
 [data-solo="1"] #ami{opacity:0!important}
 .idee{background:#fff;border-radius:26px;padding:16px;margin-top:12px;box-shadow:0 14px 26px -16px #1a143066}.idee h3{font:750 22px/1.12 var(--titre);letter-spacing:-.02em}.idee p{margin-top:7px}.idee .zone{align-items:flex-start;margin-top:9px;font-weight:500;line-height:1.3}
+.veut .mini{margin-right:10px;vertical-align:-7px}
 .meute{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.meute button{display:flex;align-items:center;gap:8px;min-height:48px;max-width:100%;padding:4px 15px 4px 5px;border-radius:24px;background:#fff;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1.5px #1a14301f}.meute button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--act)}.pied .meute{margin:0;justify-content:center}.meute .plus{padding:4px 17px;color:var(--act)}
 .sorties{list-style:none;padding:0;display:grid;gap:9px;margin-top:12px}.sorties li{background:#fff;border-radius:20px;padding:11px 15px;box-shadow:0 8px 16px -10px #1a143055}.sorties b{display:block;font-weight:650}.copain{display:flex;align-items:center;gap:10px;width:100%;margin-top:9px}.copain b{flex:1;font-weight:650;text-align:left}
 .carte{display:block;width:min(100%,250px);aspect-ratio:4/5;margin:14px auto 0;border-radius:26px;background:var(--doux);box-shadow:0 18px 30px -16px #1a143099}
@@ -297,15 +298,15 @@ fr: {
   carnet2: "Son carnet", carnetH: n => `Le carnet ${de_(n)}`, semaine: n => n ? `${n} balade${n > 1 ? "s" : ""} cette semaine.` : "Aucune balade notée cette semaine. Rien ne presse.", carnetVide: "Sa première balade apparaîtra ici.", copainsH: "Ses copains", garder: "Garder sur ce téléphone", garderP: "Pour l’instant, tout s’efface quand tu fermes. Tu peux garder sa fiche, son carnet et ses copains, sur ce téléphone seulement et sans les photos.", garde: "Gardé sur ce téléphone, sans les photos.", plusGarder: "Ne plus garder", pasGarde: "Ce navigateur ne permet pas de garder la fiche.",
   groupe: "Balade de groupe", groupeH: "Et si on marchait à plusieurs ?", groupeQ: { fortaleza: "Le samedi, 7 h", ailleurs: "Le dimanche, 10 h" }, groupeO: { fortaleza: "Parque do Cocó, côté pelouses", ailleurs: "Au parc que vous choisirez ensemble" }, groupeP: "Propose à tes amis le même rendez-vous chaque semaine. Tous en laisse, et chacun vient quand il veut.", groupeEx: "C’est une proposition : personne ne l’organise encore. Mets-toi d’accord avec les autres avant d’y aller.", groupeNon: n => `${n} réagit vite avec les autres. Commence plutôt par une balade à deux.`, inviter: "Inviter des amis", noter: "Noter dans son carnet", note: "C’est dans son carnet", dansJ: n => n === 0 ? "Aujourd’hui" : n === 1 ? "Demain" : `Dans ${n} jours`,
   groupeMsg: v => v === "fortaleza" ? "Une balade avec nos chiens samedi à 7 h, au Parque do Cocó, côté pelouses, ça te dit ? Tous en laisse." : "Une balade avec nos chiens dimanche à 10 h, ça te dit ? Dans quel parc ? Tous en laisse.", alors: "Alors, cette balade de groupe ?", pasCette: "Pas cette fois",
-  rueCalme: "On reste dans une rue calme tant que sa fiche santé n’est pas complète et sûre.", corriger: "Changer ma réponse", invitUn: "Inviter un ami", siCode: "Si le code n’est pas arrivé avec l’image, touche « Copier le message » et colle-le.",
+  rueCalme: "On reste dans une rue calme tant que sa fiche santé n’est pas complète et sûre.", corriger: "Changer ma réponse", invitUn: "Inviter un ami", maCarte: "Envoyer ma carte", veutH: n => `${n} veut rencontrer ton chien`, veutP: "Réponds à six questions sur ton chien, et on te dit s’ils s’entendraient.", lienMien: "C’est ta propre invitation. Envoie-la à un ami.", lienApres: n => `${n} t’attend dans la rue. Termine d’abord ici.`, lienAttend: n => `${n} est bien ajouté. Tu verras l’avis quand ton chien pourra sortir.`, lienNon: "Ce lien est incomplet. Demande à ton ami de te le renvoyer.",
   groupeEvite: n => `${n} n’aime pas certains chiens, et un groupe ne se choisit pas. Commence plutôt par une balade à deux.`, groupeChal: n => `Vérifie d’abord avec un vétérinaire si ${n} est en chaleur.`,
   codeBloque: n => `Tu as bloqué ${n}. Débloque ce chien dans la fiche du tien, puis recommence.`, codeVieux: "Ce code est plus ancien que celui que tu as déjà.",
   dPA: n => `Envoie ce message au maître ${de_(n)} :`, sLA: [["Vous vous répondez directement", "Par WhatsApp ou autrement. L’appli ne voit pas votre conversation."], ["Avant d’y aller", "Choisissez un lieu public, et gardez les chiens en laisse au début."]], bloquerA: "Ce chien disparaît de ta rue et ses réponses s’effacent d’ici. Son maître garde le message que tu lui as envoyé.",
   manqueA: n => `Il manque des réponses sur la santé ${de_(n)}. Demande-les à son maître.`, demander: "Demander à son maître", demandeMsg: n => `Pour savoir si nos chiens peuvent se rencontrer, il me manque la santé ${de_(n)} : vaccins, stérilisation, sexe et, pour une femelle, chaleurs. Tu peux compléter sa fiche et me renvoyer sa carte ?`,
   tAttend: n => `${n} t’attend dans la rue. Et ton chien ?`, invente: "exemple inventé", finChal: "Reviens quand ses chaleurs sont finies.", pasEncore: "Pas encore de balade",
-  carte: "Sa carte", carteH: n => `La carte ${de_(n)}`, carteT: n => `${n} cherche un copain`, carteP: "Le message contient un code avec son prénom et ses réponses, dont son sexe, ses vaccins, sa stérilisation et ses chaleurs. Ni photo, ni quartier.", partager: "Partager", copier: "Copier le message", copie: "Copié. Colle-le dans WhatsApp.", pasCopie: "Copie ce message à la main :", carteMsg: (n, c) => `Voici ${n}, qui cherche un copain. Pour voir si nos chiens s’entendraient, ouvre l’appli${LIEN && " " + LIEN}, touche « J’ai un code » et colle ce message. Puis envoie-moi le code du tien ! ${c}`,
+  carte: "Sa carte", carteH: n => `La carte ${de_(n)}`, carteT: n => `${n} cherche un copain`, carteP: "Le lien contient son prénom et ses réponses, dont son sexe, ses vaccins, sa stérilisation et ses chaleurs. Ni photo, ni quartier.", partager: "Partager", copier: "Copier le message", copie: "Copié. Colle-le dans WhatsApp.", pasCopie: "Copie ce message à la main :", carteMsg: (n, c) => `Voici ${n}, qui cherche un copain. Touche le lien pour voir si nos chiens s’entendraient, puis envoie-moi ta carte : ${LIEN}#${c}`,
   code: "J’ai un code", codeH: "Colle le message reçu", codeP: "On ajoute ce chien à ta rue et on te dit s’il s’entendrait avec le tien.", ajouterChien: "Ajouter ce chien", codeNon: "On ne trouve pas de code complet. Copie tout le message et recommence.", codeMien: "C’est le code de ton chien. Il te faut celui d’un ami.", codePlein: "Six copains au plus. Retires-en un d’abord.",
-  rangAmi: j => `Ajouté avec un code. Réponses du ${j}.`, ami: "Distance inconnue", dessinAmi: n => `${n} est dessiné d’après les réponses de son maître. Le code ne contient pas de photo.`, declAmi: (n, j) => `${n} a été ajouté avec un code. Réponses du ${j}.`, oublier: "Retirer ce chien", invitA: "Envoyer ce message", retrouver: n => `Retrouver ${n}`, autreChien: "Effacer et recommencer",
+  rangAmi: j => `Le chien d’un ami. Réponses du ${j}.`, ami: "Distance inconnue", dessinAmi: n => `${n} est dessiné d’après les réponses de son maître. Le code ne contient pas de photo.`, declAmi: (n, j) => `${n} a été ajouté avec un code. Réponses du ${j}.`, oublier: "Retirer ce chien", invitA: "Envoyer ce message", retrouver: n => `Retrouver ${n}`, autreChien: "Effacer et recommencer",
   nomRobe: "Changer son nom ou son dessin", ficheH: n => `La fiche ${de_(n)}`, ajout: "Ajouter ses photos", ajoutP: "Cinq au plus. Évite les visages, ta maison et les plaques.", photoNon: n => n > 1 ? `${n} photos ne s’ouvrent pas. Essaie avec d’autres.` : "Une photo ne s’ouvre pas. Essaie avec une autre.", photoTrop: n => `Cinq photos au plus : ${n} n’${n > 1 ? "ont" : "a"} pas été ajoutée${n > 1 ? "s" : ""}.`, prepare: "Tes photos se préparent…", retirer: "Retirer", photoDe: (n, i) => `Photo ${i} ${de_(n)}`, local: "Dans cet essai, tes photos restent sur ce téléphone et s’effacent quand tu quittes.",
   quartier: "Quartier", pasRue: "Écris seulement le nom du quartier, sans rue ni numéro.", qQuartier: "Dans quel quartier vit ton chien ?", quartierP: "Le quartier seulement, jamais la rue ni le numéro. Les autres voient une distance approximative, comptée de quartier à quartier.", mettreQ: "Ajoute ton quartier", race: "Race ou mélange", qRace: "Quelle est sa race ?", raceP: "« Sans race » ou « je ne sais pas », c’est très bien aussi. La race ne change jamais l’avis.", ajouter: "À ajouter", garder1: "Enregistrer",
   zone: ["Dans ton quartier", "Quartier voisin", "À 3 km environ", "À plus de 5 km"], zoneEx: "Distance inventée pour l’exemple.",
@@ -367,15 +368,15 @@ pt: {
   carnet2: "Diário", carnetH: n => `O diário de ${n}`, semaine: n => n ? `${n} passeio${n > 1 ? "s" : ""} nesta semana.` : "Nenhum passeio anotado nesta semana. Sem pressa.", carnetVide: "O primeiro passeio vai aparecer aqui.", copainsH: "Amigos", garder: "Guardar neste celular", garderP: "Por enquanto, tudo se apaga quando você fecha. Você pode guardar a ficha, o diário e os amigos, só neste celular e sem as fotos.", garde: "Guardado neste celular, sem as fotos.", plusGarder: "Não guardar mais", pasGarde: "Este navegador não permite guardar a ficha.",
   groupe: "Passeio em grupo", groupeH: "Que tal um passeio em grupo?", groupeQ: { fortaleza: "Sábado, 7h", ailleurs: "Domingo, 10h" }, groupeO: { fortaleza: "Parque do Cocó, na área do gramado", ailleurs: "No parque que vocês escolherem" }, groupeP: "Proponha aos amigos o mesmo encontro toda semana. Todos na guia, e cada um vai quando quiser.", groupeEx: "É uma proposta: ninguém organiza ainda. Combine com os outros antes de ir.", groupeNon: n => `${n} reage rápido a outros cachorros. Melhor começar com um passeio a dois.`, inviter: "Convidar amigos", noter: "Anotar no diário", note: "Está no diário", dansJ: n => n === 0 ? "Hoje" : n === 1 ? "Amanhã" : `Em ${n} dias`,
   groupeMsg: v => v === "fortaleza" ? "Vamos passear com os cachorros no sábado às 7h, no gramado do Parque do Cocó? Todos na guia." : "Vamos passear com os cachorros no domingo às 10h? Em qual parque? Todos na guia.", alors: "E aí, como foi o passeio em grupo?", pasCette: "Não fomos desta vez",
-  rueCalme: "Melhor ficar em uma rua tranquila até a ficha de saúde estar completa e certa.", corriger: "Mudar minha resposta", invitUn: "Convidar um amigo", siCode: "Se o código não chegou com a imagem, toque em “Copiar a mensagem” e cole.",
+  rueCalme: "Melhor ficar em uma rua tranquila até a ficha de saúde estar completa e certa.", corriger: "Mudar minha resposta", invitUn: "Convidar um amigo", maCarte: "Enviar meu cartão", veutH: n => `${n} quer conhecer seu cachorro`, veutP: "Responda a seis perguntas sobre o seu cachorro, e a gente diz se os dois combinam.", lienMien: "Este é o seu próprio convite. Mande para um amigo.", lienApres: n => `${n} está esperando na rua. Termine aqui primeiro.`, lienAttend: n => `${n} foi adicionado. Você verá se os dois combinam quando seu cachorro puder sair.`, lienNon: "Este link está incompleto. Peça para seu amigo mandar de novo.",
   groupeEvite: n => `${n} não gosta de certos cachorros, e em grupo não dá para escolher. Melhor começar com um passeio a dois.`, groupeChal: n => `Confirme antes com um veterinário se ${n} está no cio.`,
   codeBloque: n => `Você bloqueou ${n}. Desbloqueie na ficha do seu cachorro e tente de novo.`, codeVieux: "Este código é mais antigo do que o que você já tem.",
   dPA: n => `Envie esta mensagem ao tutor de ${n}:`, sLA: [["Vocês conversam direto", "Pelo WhatsApp ou de outro jeito. O app não vê a conversa."], ["Antes de ir", "Escolham um lugar público e mantenham os cachorros na guia no começo."]], bloquerA: "Este cachorro sai da sua rua e as respostas dele são apagadas daqui. O tutor continua com a mensagem que você enviou.",
   manqueA: n => `Faltam respostas sobre a saúde de ${n}. Peça ao tutor.`, demander: "Pedir ao tutor", demandeMsg: n => `Para saber se nossos cachorros podem se encontrar, falta a saúde de ${n}: vacinas, castração, sexo e, se for fêmea, cio. Você pode completar a ficha e me mandar o cartão de novo?`,
   tAttend: n => `${n} já está esperando na rua. E o seu cachorro?`, invente: "exemplo inventado", finChal: "Volte quando o cio acabar.", pasEncore: "Nenhum passeio ainda",
-  carte: "Cartão", carteH: n => `O cartão de ${n}`, carteT: n => `${n} procura um amigo`, carteP: "A mensagem leva um código com o nome e as respostas, incluindo sexo, vacinas, castração e cio. Sem foto e sem bairro.", partager: "Compartilhar", copier: "Copiar a mensagem", copie: "Copiado. Cole no WhatsApp.", pasCopie: "Copie esta mensagem à mão:", carteMsg: (n, c) => `Conheça ${n}, que procura um amigo. Para ver se nossos cachorros combinam, abra o app${LIEN && " " + LIEN}, toque em “Tenho um código” e cole esta mensagem. Depois me mande o código do seu! ${c}`,
+  carte: "Cartão", carteH: n => `O cartão de ${n}`, carteT: n => `${n} procura um amigo`, carteP: "O link leva o nome e as respostas, incluindo sexo, vacinas, castração e cio. Sem foto e sem bairro.", partager: "Compartilhar", copier: "Copiar a mensagem", copie: "Copiado. Cole no WhatsApp.", pasCopie: "Copie esta mensagem à mão:", carteMsg: (n, c) => `Conheça ${n}, que procura um amigo. Toque no link para ver se nossos cachorros combinam e depois me mande o seu cartão: ${LIEN}#${c}`,
   code: "Tenho um código", codeH: "Cole a mensagem recebida", codeP: "Esse cachorro entra na sua rua, e a gente diz se ele combina com o seu.", ajouterChien: "Adicionar cachorro", codeNon: "Não achamos um código completo. Copie a mensagem inteira e tente de novo.", codeMien: "Este é o código do seu cachorro. Você precisa do código de um amigo.", codePlein: "No máximo seis amigos. Remova um antes.",
-  rangAmi: j => `Adicionado com um código. Respostas de ${j}.`, ami: "Distância desconhecida", dessinAmi: n => `O desenho de ${n} segue as respostas do tutor. O código não traz foto.`, declAmi: (n, j) => `${n} chegou por um código. Respostas de ${j}.`, oublier: "Remover este cachorro", invitA: "Enviar esta mensagem", retrouver: n => `Voltar para ${n}`, autreChien: "Apagar e recomeçar",
+  rangAmi: j => `Cachorro de um amigo. Respostas de ${j}.`, ami: "Distância desconhecida", dessinAmi: n => `O desenho de ${n} segue as respostas do tutor. O código não traz foto.`, declAmi: (n, j) => `${n} chegou por um código. Respostas de ${j}.`, oublier: "Remover este cachorro", invitA: "Enviar esta mensagem", retrouver: n => `Voltar para ${n}`, autreChien: "Apagar e recomeçar",
   nomRobe: "Mudar o nome ou o desenho", ficheH: n => `A ficha de ${n}`, ajout: "Adicionar fotos", ajoutP: "Até cinco. Evite rostos, sua casa e placas.", photoNon: n => n > 1 ? `Não deu para abrir ${n} fotos. Tente outras.` : "Não deu para abrir uma foto. Tente outra.", photoTrop: n => `No máximo cinco fotos: ${n} ${n > 1 ? "ficaram" : "ficou"} de fora.`, prepare: "Preparando suas fotos…", retirer: "Remover", photoDe: (n, i) => `Foto ${i} de ${n}`, local: "Neste teste, suas fotos ficam só neste celular e somem quando você sai.",
   quartier: "Bairro", pasRue: "Escreva só o nome do bairro, sem rua nem número.", qQuartier: "Em que bairro seu cachorro mora?", quartierP: "Só o bairro, nunca a rua nem o número. Os outros veem uma distância aproximada, contada de bairro a bairro.", mettreQ: "Informe seu bairro", race: "Raça ou vira-lata", qRace: "Qual é a raça?", raceP: "Vira-lata ou “não sei” também valem. A raça nunca muda a avaliação.", ajouter: "Adicionar", garder1: "Salvar",
   zone: ["No seu bairro", "Bairro vizinho", "A uns 3 km", "A mais de 5 km"], zoneEx: "Distância inventada para o exemplo.",
@@ -398,7 +399,7 @@ const EXEMPLES = [
 const ROBES = [{ c: "#e3a550", d: "#ac7227", m: "#fae3b6" }, { c: "#a75a2c", d: "#6f3416", m: "#f0cfa6" }, { c: "#fff8ec", d: "#d8c7ae", m: "#ffffff" }, { c: "#94908d", d: "#5a5553", m: "#ddd8d3" }, { c: "#3a3535", d: "#1d1a1b", m: "#8a7468" }];
 
 /* ---------- État ---------- */
-const LIEN = location.origin + location.pathname;
+const LIEN = "https://atomix38.github.io/la-rue/"; // adresse de l'essai
 const NEUF = () => ({ id: "moi", cid: [...crypto.getRandomValues(new Uint8Array(4))].map(o => o.toString(16).padStart(2, "0")).join(""), vacLe: "", chalLe: "", nomsB: {}, nom: "", age: "", kg: 12, kgOk: false, energie: "", social: "", evite: [], sexe: "", ster: "", vac: "", chaleur: "", quand: "sam", ou: "parc", robe: 0, o: "t", k: "#ff3d5a", photos: [], quartier: "", race: "", bloques: [], motif: "", copains: [], ville: "", carnet: [], saut: 0, groupe: "", garde: false });
 let moi = NEUF(), lg = /^fr/i.test(navigator.language) ? "fr" : "pt", ecran = "accueil", autre = null, etape = 0, edite = false, vientDe = null;
 let copie = null, sort = false, bloqueId = null, profRue = 0, retrait = 0; // copie : la fiche avant modification
@@ -479,6 +480,7 @@ const CLE = "la-rue-essai-1";
 // Plusieurs chiens : « moi » est celui qu'on regarde, « meute » les autres. Ce qui tient au maître (ville, amis, blocages) suit d'un chien à l'autre.
 let recu = false; // on affiche ce qu'un autre onglet vient d'écrire : ne rien réécrire, sinon les deux se répondent sans fin
 let dernier = null; // dernière version complète du chien regardé
+const partis = new Set(); // amis retirés ici : la mémoire d'un autre onglet ne les ramène pas
 const effaces = new Set(); // effacés ici : ils ne reviennent pas
 let meute = [], nouveau = false; // nouveau : on présente un chien de plus, rien n'est enregistré avant la fin
 const PLACES = 5, COMMUN = ["garde", "ville", "quartier", "bloques", "nomsB", "copains"], suivre = m => { if (m.ville !== moi.ville) m.groupe = ""; COMMUN.forEach(k => m[k] = moi[k]); return m; };
@@ -494,7 +496,7 @@ function sauver(debut) {
     localStorage.setItem(CLE, JSON.stringify({ ...plier(moi), lg, autres: meute.map(m => plier(suivre(m))) })); return true;
   } catch (e) { return false; }
 }
-const oublierTout = () => { try { localStorage.removeItem(CLE); } catch (e) { /* rien n'était gardé */ } };
+const oublierTout = () => { invitation(""); try { localStorage.removeItem(CLE); } catch (e) { /* rien n'était gardé */ } };
 const liste = v => Array.isArray(v) ? v : [];
 function deplierTout(brut) {
   let o; try { o = JSON.parse(brut); } catch (e) { return []; } if (!o || typeof o !== "object") return [];
@@ -508,6 +510,8 @@ function fusionner(brut, debut) {
     moi.ville = moi.ville || b.ville; moi.quartier = moi.quartier || b.quartier; moi.bloques = [...new Set([...moi.bloques, ...b.bloques])]; moi.nomsB = { ...b.nomsB, ...moi.nomsB };
     moi.copains = [...moi.copains, ...b.copains.filter(c => !moi.copains.some(d => d.id === c.id))].filter(c => !moi.bloques.includes(c.id)).slice(0, 6);
   }
+  // ami ajouté par un lien ouvert dans un autre onglet
+  if (!debut && b) moi.copains = [...moi.copains, ...b.copains.filter(c => !partis.has(c.id) && !moi.copains.some(d => d.id === c.id))].filter(c => !moi.bloques.includes(c.id)).slice(0, 6);
   meute = [...meute.map(m => la.find(n => n.cid === m.cid) || (debut ? m : null)).filter(Boolean), ...la.filter(n => n.cid !== moi.cid && !meute.some(m => m.cid === n.cid))];
 }
 function relire() {
@@ -873,6 +877,8 @@ const ECRANS = {
   accueil: () => {
     const x = t(), n = esc(moi.nom), h = `<h1 tabindex="-1">${x.h1}</h1><p style="margin-top:10px">${x.intro}</p>`;
     if (QS.every(pret)) return `${h}<div class="pied">${btn("p", "onglet:resultats", x.retrouver(esc(moi.nom)))}${meute.length ? `<div class="meute" role="group" aria-label="${x.mesChiens}">${meute.map(m => btn("", "chien:" + m.cid, mini(m) + esc(m.nom))).join("")}</div>` : ""}${meute.length < PLACES - 1 ? btn("s", "nouveauChien", x.plusChien) : ""}${btn("lien", "code", x.code)}${btn("lien", "recommencer", meute.length ? x.effacerUn(n) : x.autreChien)}</div>`;
+    const c = moi.copains[0]; // un ami l'attend
+    if (c) return `<h1 class="veut" tabindex="-1">${mini(c)}${x.veutH(c.nom)}</h1><p style="margin-top:10px">${x.veutP}</p><div class="pied">${btn("p", "commencer", x.go)}<p class="gris">${x.sans}</p></div>`;
     return `${h}<div class="pied">${btn("p", "commencer", x.go)}<p class="gris">${x.sans}</p>${btn("lien", "code", x.code)}</div>`;
   },
   question: () => {
@@ -888,7 +894,7 @@ const ECRANS = {
     const avis = vientDe && moi.bloques.includes(vientDe) ? `<p>${x.bloque(nomDe(vientDe))} ${btn("lien", "debloquer:" + vientDe, x.annuler)}</p>` : "";
     if (!rue.length) return `<h1 tabindex="-1">${x.resH(n)}</h1><p class="txt">${x.vide}</p><div class="pied">${moi.bloques.map(id => btn("s", "debloquer:" + id, x.debloquer(nomDe(id)))).join("")}</div><div class="amis2">${btn("s", "carte", x.invitUn)}${btn("s", "code", x.code)}</div>`;
     const { d, r } = rue[but];
-    return `${avis}<p class="gris">${d.ami ? x.rangAmi(dateLue(d.jour)) : x.rang(rue.slice(0, but + 1).filter(e => !e.d.ami).length, rue.filter(e => !e.d.ami).length)}</p><div class="ent"><h1 tabindex="-1">${mini(d)}${d.nom}</h1>${badge(r.niveau)}</div><p style="margin-top:4px">${zone(d)}</p><p class="txt" style="margin-top:4px">${pourquoi(r, d)}</p>${rue.every(e => e.r.niveau === "2") ? `<p class="txt" style="min-height:0"><b>${x.aucun}</b></p>` : ""}<div class="nav">${btn("s f", "vers:-1", "←", `aria-label="${x.avant}" ${but ? "" : "disabled"}`)}${btn("p", "voir:" + d.id, `${x.voirDeux} ${n} ${x.et} ${d.nom}`)}${btn("s f", "vers:1", "→", `aria-label="${x.ensuite}" ${but < rue.length - 1 ? "" : "disabled"}`)}</div><div class="amis2">${btn("s", "carte", x.invitUn)}${btn("s", "code", x.code)}</div>${gardeDit === "oui" && moi.garde ? `<p class="gris" style="margin-top:10px;text-align:center">${x.garde} ${btn("lien", "garder", x.nePasGarder)}</p>` : gardeDit === "non" ? `<p class="refus" style="margin-top:10px">${x.pasGarde}</p>` : ""}`;
+    return `${avis}<p class="gris">${d.ami ? x.rangAmi(dateLue(d.jour)) : x.rang(rue.slice(0, but + 1).filter(e => !e.d.ami).length, rue.filter(e => !e.d.ami).length)}</p><div class="ent"><h1 tabindex="-1">${mini(d)}${d.nom}</h1>${badge(r.niveau)}</div><p style="margin-top:4px">${zone(d)}</p><p class="txt" style="margin-top:4px">${pourquoi(r, d)}</p>${rue.every(e => e.r.niveau === "2") ? `<p class="txt" style="min-height:0"><b>${x.aucun}</b></p>` : ""}<div class="nav">${btn("s f", "vers:-1", "←", `aria-label="${x.avant}" ${but ? "" : "disabled"}`)}${btn("p", "voir:" + d.id, `${x.voirDeux} ${n} ${x.et} ${d.nom}`)}${btn("s f", "vers:1", "→", `aria-label="${x.ensuite}" ${but < rue.length - 1 ? "" : "disabled"}`)}</div><div class="amis2">${btn("s", "carte", d.ami ? x.maCarte : x.invitUn)}${btn("s", "code", x.code)}</div>${gardeDit === "oui" && moi.garde ? `<p class="gris" style="margin-top:10px;text-align:center">${x.garde} ${btn("lien", "garder", x.nePasGarder)}</p>` : gardeDit === "non" ? `<p class="refus" style="margin-top:10px">${x.pasGarde}</p>` : ""}`;
   },
   detail: () => {
     const x = t(), r = comparer(moi, autre), n = r.niveau;
@@ -1019,10 +1025,37 @@ async function copierTexte(m) {
   try { await navigator.clipboard.writeText(m); direPartage(t().copie); }
   catch (e) { const z = $("#partage"); if (!z) return; z.textContent = t().pasCopie; const a = document.createElement("textarea"); a.readOnly = true; a.value = m; a.style.cssText = "display:block;width:100%;height:120px;margin-top:8px;border-radius:14px;padding:10px;font:16px/1.3 Outfit,sans-serif;user-select:text;-webkit-user-select:text"; z.append(a); a.select(); }
 }
-async function partager(text, fichier) {
+async function partager(text) {
   if (!navigator.share) return copierTexte(text);
-  const data = fichier && navigator.canShare && navigator.canShare({ files: [fichier] }) ? { text, files: [fichier] } : { text };
-  try { await navigator.share(data); if (data.files) direPartage(t().siCode); } catch (e) { if (e.name !== "AbortError") return copierTexte(text); }
+  try { await navigator.share({ text }); } catch (e) { if (e.name !== "AbortError") return copierTexte(text); }
+}
+// Ajoute l'ami, ou dit pourquoi ce n'est pas possible. Une carte plus ancienne ne remplace jamais la nouvelle.
+function accueillir(d) {
+  const x = t(); if (!d) return x.codeNon; if ([moi, ...meute].some(m => d.id === "ami" + m.cid)) return x.codeMien; if (moi.bloques.includes(d.id)) return x.codeBloque(nomDe(d.id));
+  const i = moi.copains.findIndex(c => c.id === d.id); if (i >= 0) { if (d.jour >= moi.copains[i].jour) moi.copains[i] = d; } else if (moi.copains.length >= 6) return x.codePlein; else moi.copains.unshift(d);
+  partis.delete(d.id); return "";
+}
+/* Le lien d'invitation porte la carte après le « # » : cette partie n'est jamais envoyée au serveur. */
+const CLEINV = "la-rue-invitation", invitation = v => { try { if (v === undefined) return sessionStorage.getItem(CLEINV) || ""; if (v) sessionStorage.setItem(CLEINV, v); else sessionStorage.removeItem(CLEINV); } catch (e) { /* le lien reste dans la conversation */ } return ""; };
+function avis(m) { const z = $("#sonMsg"); z.textContent = m; clearTimeout(z.h); z.h = setTimeout(() => z.textContent = "", 7000); }
+// Renvoie l'ami à montrer, s'il y en a un.
+const lienLa = () => location.hash.startsWith("#P");
+function ouvrirLien() {
+  const code = lienLa() ? location.hash : "", complet_ = entier(moi) || nouveau, attente = complet_ ? [] : invitation().split(" ").filter(Boolean); // page rechargée avant la fin des questions
+  if (code) history.replaceState(history.state, "", location.pathname + location.search);
+  let montre = null; const bons = [];
+  [...attente.filter(c => c !== code), code].filter(Boolean).forEach(c => {
+    const d = lireCode(c), m = d ? accueillir(d) : t().lienNon;
+    if (m) { if (c === code) avis(m === t().codeMien ? t().lienMien : m); return; }
+    bons.push(c); montre = moi.copains.find(a => a.id === d.id);
+  });
+  invitation(complet_ ? "" : bons.join(" ")); return montre;
+}
+const montrerInvite = d => { aller("resultats", 0, d); if (empeche()) avis(t().lienAttend(d.nom)); };
+// lien touché alors que l'appli est déjà ouverte ici : on ne jette jamais une réponse en cours
+function lienTouche() {
+  prof++; const d = ouvrirLien(); history.replaceState(lieu(pan.scrollTop), "");
+  if (copie || nouveau || ecran === "question") { if (d) avis(t().lienApres(d.nom)); } else if (d && entier(moi)) montrerInvite(d); else if (d) rendre();
 }
 const messageCarte = () => t().carteMsg(moi.nom, faireCode(moi));
 const AVEC = ["detail", "voisin", "signaler", "signale", "demande", "suivi"], CHEZ = ["question", "completer", "fiche", "champ", "jour", "groupe", "carnet", "carte", "code"];
@@ -1057,6 +1090,7 @@ let prof = 0;
 const lieu = y => ({ cid: moi.cid, n: prof, ed: edite, ecran, etape, id: ecran === "resultats" && rue[but] ? rue[but].d.id : autre && autre.id, y });
 function aller(e, i = etape, d = autre, ed = false) { history.replaceState(lieu(pan.scrollTop), ""); if (e === "resultats" && ecran === "question") { d = null; but = 0; app.classList.toggle("neufrue", !empeche()); nouveau = false; if (!moi.garde && !nonGarde) { copie = null; { moi.garde = true; moi.garde = sauver(true); gardeDit = moi.garde ? "oui" : "non"; } } } else gardeDit = false; ecran = e; etape = i; autre = d; edite = ed; copie = ed ? (({ photos, bloques, ...reste }) => reste)(moi) : null; if (e !== "resultats") vientDe = null; prof++; if (e === "resultats") profRue = prof; history.pushState(lieu(0), ""); rendre(); }
 addEventListener("popstate", ev => {
+  if (lienLa()) return lienTouche();
   const l = ev.state;
   if (nouveau && !(l && l.ecran === "question")) { nouveau = false; prendre(meute.shift()); } // chien de plus abandonné : on retrouve le précédent
   if (copie && !sort) Object.assign(moi, copie); // sorti sans enregistrer
@@ -1113,15 +1147,13 @@ const ACTIONS = {
   garder() {
     const b = $("[data-a=garder]"); if (moi.garde && meute.length && b && !b.dataset.sur) { b.dataset.sur = 1; b.textContent = t().surTous.replace(" ?", "\u00a0?"); dis(b.textContent); return; }
     moi.garde = !moi.garde; nonGarde = !moi.garde; gardeDit = false; const ok = moi.garde ? sauver(true) : (oublierTout(), true); if (!ok) moi.garde = false; justeGarde = moi.garde; rendre(false); if (!ok) $("#refus").textContent = t().pasGarde; else dis(moi.garde ? t().garde : t().garder); ($("[data-a=garder]") || $("h1,h2", pan)).focus({ preventScroll: true }); },
-  partagerCarte() { const c = $("#carte"), m = messageCarte(); if (!c.dataset.ok || !navigator.share) return partager(m); c.toBlob(b => partager(m, b && new File([b], "carte.png", { type: "image/png" })), "image/png"); }, copierCarte() { copierTexte(messageCarte()); },
+  partagerCarte() { partager(messageCarte()); }, copierCarte() { copierTexte(messageCarte()); },
   envoyerInvit() { partager($(".msg").textContent.replace(/^[«“"\s]+|[»”"\s]+$/g, "")); }, demanderRep() { partager(t().demandeMsg(autre.nom)); },
   ajouterChien() {
-    const x = t(), d = lireCode($("#codeTxt").value), non = m => { $("#refus").textContent = m; $("#codeTxt").focus(); };
-    if (!d) return non(x.codeNon); if ([moi, ...meute].some(m => d.id === "ami" + m.cid)) return non(x.codeMien); if (moi.bloques.includes(d.id)) return non(x.codeBloque(nomDe(d.id)));
-    const deja = moi.copains.findIndex(c => c.id === d.id); if (deja >= 0) { if (d.jour < moi.copains[deja].jour) return non(x.codeVieux); moi.copains[deja] = d; } else if (moi.copains.length >= 6) return non(x.codePlein); else moi.copains.unshift(d);
+    const d = lireCode($("#codeTxt").value), m = accueillir(d) || (d && d.jour < moi.copains.find(c => c.id === d.id).jour ? t().codeVieux : ""); if (m) { $("#refus").textContent = m; $("#codeTxt").focus(); return; }
     if (QS.every(pret)) { batirRue(moi); ecran = "resultats"; autre = null; but = Math.max(0, rue.findIndex(e => e.d.id === d.id)); profRue = prof; aller("detail", etape, d); /* « Retour » mène à lui dans la rue, pas à la case vide */ } else aller("question", 0);
   },
-  oublier() { const id = autre.id; moi.copains = moi.copains.filter(c => c.id !== id); if (profRue && profRue < prof) history.go(profRue - prof); else aller("resultats", etape, null); },
+  oublier() { const id = autre.id; partis.add(id); moi.copains = moi.copains.filter(c => c.id !== id); if (profRue && profRue < prof) history.go(profRue - prof); else aller("resultats", etape, null); },
   voisin() { aller("voisin"); }, signaler() { moi.motif = ""; aller("signaler"); }, signale() { if (moi.motif) aller("signale"); },
   bloquer() { const id = autre.id; if (moi.bloques.includes(id)) return; moi.bloques.push(id); if (autre.ami) { moi.nomsB[id] = autre.nom; remis[id] = autre; moi.copains = moi.copains.filter(c => c.id !== id); }
     if (profRue && profRue < prof) { bloqueId = id; history.go(profRue - prof); } else { aller("resultats", etape, null); vientDe = id; rendre(); }
@@ -1180,7 +1212,8 @@ document.addEventListener("visibilitychange", () => { if (document.hidden || cop
 addEventListener("storage", ev => { if (!moi.garde || copie || (ev.key !== CLE && ev.key !== null)) return; const avant = moi.cid; if (ev.newValue === null) moi.garde = false; else relire(); recu = true; try { if (moi.cid !== avant) { demandeH = false; ideeVue = null; aller("resultats", 0, null); return; } if (["jour", "carnet", "fiche", "resultats", "carte"].includes(ecran)) rendre(false); } finally { recu = false; } });
 batirScene();
 history.replaceState(lieu(0), "");
-if (QS.every(pret)) aller(empeche() ? "jour" : "resultats"); else rendre(false);
+const invite = ouvrirLien();
+if (QS.every(pret)) { if (invite) montrerInvite(invite); else aller(empeche() ? "jour" : "resultats"); } else rendre(false);
 setTimeout(() => [...EXEMPLES.flatMap(tetePoils), ...ROBES.flatMap(q => ["t", "d"].flatMap(o => corpsPoils({ ...q, o })))].forEach(prevoir), 900);
 </script>
 </body>
