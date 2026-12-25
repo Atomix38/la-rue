@@ -141,7 +141,7 @@ input[type=range]{flex:1;min-width:0;height:48px;accent-color:var(--encre)}
 .neuf>.duo{animation:none}.neuf .tt.a{animation:entreg .6s cubic-bezier(.2,.9,.3,1.2) backwards}.neuf .tt.b{animation:entred .6s .08s cubic-bezier(.2,.9,.3,1.2) backwards}
 @keyframes entreg{from{transform:translate(-70%,30%)}}@keyframes entred{from{transform:translate(70%,30%)}}
 .feuille{position:relative;z-index:4;margin-top:-34px;background:#fffaf1;border-radius:36px 36px 0 0;padding:24px 20px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -14px 34px #1a143040}
-.feuille h2{font-size:33px}
+.feuille h2{font-size:30px;text-align:center}[data-ecran=detail] .duo{height:min(31vh,300px)}[data-ecran=detail] .duo .tt{width:calc(min(43%,190px)*var(--s,1));bottom:34px}
 .face:not(.pret),.corpsb:not(.pret){visibility:hidden}
 .cote{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .tu{--ac:#1a143010;background:#fff;border-radius:26px;padding:14px;box-shadow:0 12px 24px -16px #1a143066,inset 0 0 0 1.5px var(--ac);min-width:0}
@@ -160,7 +160,11 @@ input[type=range]{flex:1;min-width:0;height:48px;accent-color:var(--encre)}
 :is([data-ecran=fiche],[data-ecran=voisin],[data-ecran=signaler],[data-ecran=carnet],[data-ecran=carte]) #panneau{max-height:78%}:is([data-ecran=jour],[data-ecran=groupe]) #panneau{max-height:70%}
 [data-solo="1"] #ami{opacity:0!important}
 .idee{background:#fff;border-radius:26px;padding:16px;margin-top:12px;box-shadow:0 14px 26px -16px #1a143066}.idee h3{font:750 22px/1.12 var(--titre);letter-spacing:-.02em}.idee p{margin-top:7px}.idee .zone{align-items:flex-start;margin-top:9px;font-weight:500;line-height:1.3}
-.amis{position:relative;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px -20px 10px;padding:2px 20px;overscroll-behavior-x:contain}.amis span.t{flex:none;font-weight:650}.amis button{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 15px 4px 5px;border-radius:24px;background:#fff;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1.5px #1a14301f}.amis .plus{padding:4px 17px;color:var(--act)}.amis .n{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.amis button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--act)}
+.choixb{position:sticky;bottom:0;z-index:3;margin:16px -20px 0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#fffaf100,#fffaf1 16px);display:grid;gap:8px;justify-items:center;text-align:center}.vigi{margin-top:10px}.vigi p{margin:0 0 4px}.choixb p{font-weight:650;margin:0}.ouinon{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;width:100%}.ouinon .s{background:#fff;box-shadow:inset 0 0 0 1.5px #1a143033}
+.jge{position:relative;width:196px;margin:6px auto 0;text-align:center}.jge svg{display:block;width:100%}.jge path{fill:none;stroke-width:17;stroke-linecap:round;stroke:#1a143014}.jge .r{stroke:var(--j);stroke-dasharray:var(--v) 200}.neuf .jge .r{animation:remplir .9s .15s cubic-bezier(.2,.8,.3,1) backwards}@keyframes remplir{from{stroke-dasharray:0 200}}
+.jge b{position:absolute;left:0;right:0;bottom:29px;font:800 40px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}.jge .niv{position:relative;margin-top:-22px}
+.raisons{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}.raisons li{display:grid;grid-template-columns:88px 1fr minmax(92px,auto);gap:10px;align-items:center;font-size:16px}.raisons i{height:10px;border-radius:5px;background:linear-gradient(var(--c),var(--c)) 0/var(--v) 100% no-repeat,#1a143014}.raisons b{font-weight:650}
+.plusd{margin-top:18px}.plusd summary{min-height:48px;display:flex;align-items:center;font-weight:650;color:var(--act);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.plusd .cote{margin-top:6px}.rep{font-weight:650;color:var(--act)}
 .veut .mini{margin-right:10px;vertical-align:-7px}
 .meute{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.meute button{display:flex;align-items:center;gap:8px;min-height:48px;max-width:100%;padding:4px 15px 4px 5px;border-radius:24px;background:#fff;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1.5px #1a14301f}.meute button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--act)}.pied .meute{margin:0;justify-content:center}.meute .plus{padding:4px 17px;color:var(--act)}
 .sorties{list-style:none;padding:0;display:grid;gap:9px;margin-top:12px}.sorties li{background:#fff;border-radius:20px;padding:11px 15px;box-shadow:0 8px 16px -10px #1a143055}.sorties b{display:block;font-weight:650}.copain{display:flex;align-items:center;gap:10px;width:100%;margin-top:9px}.copain b{flex:1;font-weight:650;text-align:left}
@@ -190,7 +194,7 @@ label.photo{display:grid;place-items:center;align-content:center;gap:4px;text-al
 fieldset{border:0;padding:0;margin-top:16px;min-width:0}legend{font-weight:650;padding:0}fieldset .choix{margin-top:8px}
 .msg{margin-top:6px;font:600 19px/1.32 var(--titre);letter-spacing:-.01em;background:#fff;border-radius:6px 22px 22px 22px;padding:14px 16px;box-shadow:0 2px 0 #1a14301a}
 #app.menu #panneau{bottom:calc(70px + env(safe-area-inset-bottom));padding-bottom:18px;max-height:calc(76% - 70px)}#app.menu:is([data-ecran=fiche],[data-ecran=carnet],[data-ecran=carte]) #panneau{max-height:calc(84% - 70px)}
-@media(max-height:640px){h1,.ent h1{font-size:29px}h2{font-size:23px}#panneau{padding-top:15px;max-height:72%}.choix button{min-height:46px}.pied{margin-top:12px}.p,.s{min-height:50px}.duo{height:270px}}
+@media(max-height:640px){h1,.ent h1{font-size:29px}h2{font-size:23px}#panneau{padding-top:15px;max-height:72%}.choix button{min-height:46px}.pied{margin-top:12px}.p,.s{min-height:50px}.duo{height:270px}[data-ecran=detail] .duo{height:136px}[data-ecran=detail] .feuille{padding-top:16px}.jge{width:164px}.jge b{font-size:32px;bottom:35px}.jge .niv{margin-top:-20px}.raisons{gap:3px;margin-top:8px}.choixb{padding-top:10px;gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -246,10 +250,22 @@ function comparer(a, b) {
   return { niveau, points, point: points[0] || null, plus: plus.slice(0, 2), communs: plus, manque: [...manque] };
 }
 
+// Le taux d'entente : quatre raisons visibles à l'écran. La santé n'entre jamais dans le taux : elle l'arrête.
+// Le taux reste dans la zone de l'avis : une prudence ne dépasse pas 59, un bon accord ne descend pas sous 70, et rien ne dépasse 95 : ce sont des animaux, pas une promesse. Hypothèses à faire relire.
+function entente(r, a, b) {
+  if (r.niveau === "2" || r.manque.includes("vacChiot")) return null;
+  const ec = (l, k) => Math.abs(l.indexOf(a[k]) - l.indexOf(b[k])), q = Math.max(a.kg, b.kg) / Math.min(a.kg, b.kg), so = [a.social, b.social];
+  const e = ec(["calme", "joueur", "infatigable"], "energie"), g = q < SEUIL.proche ? 0 : q < SEUIL.ecart ? 1 : 2, c = so.includes("reactif") ? 2 : so.includes("timide") ? 1 : 0, v = Math.min(2, ec(["chiot", "jeune", "adulte", "senior"], "age"));
+  const l = [["energie", [100, 60, 15][e], e], ["kg", [100, 70, 25][g], g], ["social", [100, 70, 25][c], c], ["age", [100, 75, 40][v], v]];
+  const portee = r.points.some(p => p.k === "portee");
+  const brut = Math.round(l[0][1] * .3 + l[1][1] * .25 + l[2][1] * .3 + l[3][1] * .15), [bas, haut] = r.niveau === "1" ? [0, 59] : r.plus.length ? [70, 95] : [60, 69];
+  return { taux: Math.min(haut, Math.max(bas, brut)), l: portee ? [["portee", 25, 2], ...l] : l };
+}
+
 /* ---------- Textes ---------- */
 const T = {
 fr: {
-  autre: "Português", retour: "Retour", menu: "Menu", onglets: ["La rue", "Balade", "Carnet", "Sa fiche"], nePasGarder: "Ne pas garder", mesChiens: "Mes chiens", tesAmis: "Tes amis", gardeTous: "Tes chiens sont gardés sur ce téléphone, sans les photos.", surTous: "Oublier tous tes chiens en quittant ?", plusChien: "+ Ajouter un chien", effacerUn: n => `Effacer ${n}`, surUn: n => `Effacer ${n} pour toujours ?`, sonOn: "Couper la musique", sonOff: "Mettre la musique", sonNon: "La musique ne charge pas. Réessaie plus tard.", suite: "Continuer", sur: (a, b) => `Question ${a} sur ${b}`,
+  autre: "Português", retour: "Retour", menu: "Menu", onglets: ["La rue", "Balade", "Carnet", "Sa fiche"], nePasGarder: "Ne pas garder", mesChiens: "Mes chiens", gardeTous: "Tes chiens sont gardés sur ce téléphone, sans les photos.", surTous: "Oublier tous tes chiens en quittant ?", plusChien: "+ Ajouter un chien", effacerUn: n => `Effacer ${n}`, surUn: n => `Effacer ${n} pour toujours ?`, sonOn: "Couper la musique", sonOff: "Mettre la musique", sonNon: "La musique ne charge pas. Réessaie plus tard.", suite: "Continuer", sur: (a, b) => `Question ${a} sur ${b}`,
   h1: "Trouve le bon copain pour ton chien", intro: "On t’explique pourquoi deux chiens peuvent s’entendre, et à quoi faire attention. On ne te demande pas ton adresse.",
   go: "Présenter mon chien", sans: "Essai sans compte : sa fiche reste sur ton téléphone. Les chiens de la rue sont inventés, sauf ceux que tu ajoutes.",
   qnom: "Comment s’appelle ton chien ?", qage: "Quel est son âge ?", qkg: "Quel est son poids, à peu près ?", qenergie: "En promenade, ton chien…", qsocial: "Quand ton chien en croise un autre…", qevite: "Qu’est-ce que ton chien n’aime pas ?", plusieurs: "Plusieurs réponses possibles.",
@@ -283,6 +299,9 @@ fr: {
   et: "et", voirDeux: "Voir", l: { energie: "Énergie", kg: "Poids", social: "Avec les autres", age: "Âge", ster: "Stérilisation", vac: "Vaccins à jour", sexe: "Sexe", evite: "N’aime pas" },
   c: { oui: "Oui", non: "Non", nsp: "À préciser" },
   declare: "Ce sont les maîtres qui déclarent ces informations. L’appli ne les a pas vérifiées.",
+  entente: "Entente estimée", estime: "Le taux est une estimation d’après les réponses, pas une garantie.", lc: { energie: "Énergie", kg: "Gabarit", social: "Caractère", age: "Âge", portee: "Portée" }, rai: { portee: ["", "", "Possible"], energie: ["La même", "Différente", "Opposée"], kg: ["Proche", "Un peu d’écart", "Grand écart"], social: ["À l’aise", "En douceur", "Prudence"], age: ["Proche", "Un peu d’écart", "Éloigné"] },
+  comparerR: "Comparer leurs réponses", question: "À ton avis, ça matche ?", oui: "Match", non: "Pas match", etToi: "Et toi ?", changer: "Changer d’avis", ditOui: "Tu as choisi « Match ».", ditNon: n => `Tu as choisi « Pas match » pour ${n}.`, passe: n => `Pas match avec ${n}, c’est noté. L’appli ne prévient pas son maître.`, aDitOui: (a, m) => `Le maître ${de_(a)} veut un match avec ${m} !`, finirOui: "Encore quelques réponses sur sa santé, et tu peux l’envoyer.",
+  envoyerOui: "Envoyer ma demande", voirMatch: "Voir le match", matchCourt: "C’est un match !", matchEx: "Match d’essai", matchH: "C’est un match !", matchP: (a, b) => `Vous voulez tous les deux que ${a} et ${b} se rencontrent. Ton prochain message l’annoncera à son maître.`, pasLui: n => `${n} veut un match avec un chien qui n’est pas ici. Ouvre le lien dans le navigateur où tu l’as créé.`, matchEx2: n => `${n} est un exemple : ici, on fait comme si son maître avait choisi « Match » aussi.`, ouiH: n => `Tu veux un match avec ${n}`, ouiP: n => `Envoie ta demande au maître ${de_(n)}. S’il choisit « Match » aussi, c’est gagné.`, ouiMsg: (a, b, l) => `${a} aimerait rencontrer ${b} ! Touche le lien pour voir leur entente et répondre « Match » ou « Pas match » : ${l}`,
   proposer: "Proposer une balade", completer: n => `Compléter la fiche ${de_(n)}`,
   cH: n => `Encore quelques détails sur ${n}`, cP: n => `Ces réponses servent à éviter les maladies, les portées imprévues et les tensions : certains chiens n’aiment pas les mâles ou les femelles.`,
   sexe: "Sexe", mf: { m: "Mâle", f: "Femelle" }, ster: "Stérilisation faite", vac: "Vaccins à jour", chal: "En chaleur en ce moment", onn: { oui: "Oui", non: "Non", nsp: "Je ne sais pas" },
@@ -319,7 +338,7 @@ fr: {
   scene: "Une rue colorée où les chiens sortent de chez eux", robe: "Sa couleur", robes: ["Caramel", "Brun", "Blanc", "Gris", "Noir"], oreilles: "Ses oreilles", O2: { t: "Tombantes", d: "Dressées" }, rang: (i, n) => `Exemple ${i} sur ${n}. Ce chien n’existe pas.`, exemple: n => `${n} est un exemple inventé pour cet essai.`, rienDit: "Rien de signalé", enChal: "Femelle, en chaleur", avant: "Maison précédente", ensuite: "Maison suivante", glisse: "Fais glisser la rue", aboie: "Ouaf !", mien: "Ton chien", deuxTimides: (a, b) => `${a} et ${b} ont besoin de temps. Commencez par marcher ensemble, en laisse.`
 },
 pt: {
-  autre: "Français", retour: "Voltar", menu: "Menu", onglets: ["A rua", "Passeio", "Diário", "Ficha"], nePasGarder: "Não guardar", mesChiens: "Meus cachorros", tesAmis: "Seus amigos", gardeTous: "Seus cachorros estão guardados neste celular, sem as fotos.", surTous: "Esquecer todos os cachorros ao sair?", plusChien: "+ Adicionar cachorro", effacerUn: n => `Apagar ${n}`, surUn: n => `Apagar ${n} para sempre?`, sonOn: "Desligar a música", sonOff: "Ligar a música", sonNon: "A música não carregou. Tente mais tarde.", suite: "Continuar", sur: (a, b) => `Pergunta ${a} de ${b}`,
+  autre: "Français", retour: "Voltar", menu: "Menu", onglets: ["A rua", "Passeio", "Diário", "Ficha"], nePasGarder: "Não guardar", mesChiens: "Meus cachorros", gardeTous: "Seus cachorros estão guardados neste celular, sem as fotos.", surTous: "Esquecer todos os cachorros ao sair?", plusChien: "+ Adicionar cachorro", effacerUn: n => `Apagar ${n}`, surUn: n => `Apagar ${n} para sempre?`, sonOn: "Desligar a música", sonOff: "Ligar a música", sonNon: "A música não carregou. Tente mais tarde.", suite: "Continuar", sur: (a, b) => `Pergunta ${a} de ${b}`,
   h1: "Encontre o amigo certo para o seu cachorro", intro: "A gente explica por que dois cachorros podem se dar bem e no que prestar atenção. A gente não pede seu endereço.",
   go: "Apresentar meu cachorro", sans: "Teste sem cadastro: a ficha fica no seu celular. Os cachorros da rua são inventados, menos os que você adicionar.",
   qnom: "Qual é o nome do seu cachorro?", qage: "Qual é a idade?", qkg: "Qual é o peso, mais ou menos?", qenergie: "No passeio, seu cachorro…", qsocial: "Quando seu cachorro encontra outro…", qevite: "Do que seu cachorro não gosta?", plusieurs: "Pode marcar mais de uma.",
@@ -353,6 +372,9 @@ pt: {
   et: "e", voirDeux: "Ver", l: { energie: "Energia", kg: "Peso", social: "Com outros cachorros", age: "Idade", ster: "Castração", vac: "Vacinas em dia", sexe: "Sexo", evite: "Não gosta de" },
   c: { oui: "Sim", non: "Não", nsp: "A confirmar" },
   declare: "Quem informa esses dados são os tutores. O app não verificou.",
+  entente: "Afinidade estimada", estime: "A porcentagem é uma estimativa a partir das respostas, não uma garantia.", lc: { energie: "Energia", kg: "Porte", social: "Jeito", age: "Idade", portee: "Ninhada" }, rai: { portee: ["", "", "Possível"], energie: ["A mesma", "Diferente", "Oposta"], kg: ["Parecido", "Um pouco diferente", "Bem diferente"], social: ["À vontade", "Com calma", "Atenção"], age: ["Próxima", "Um pouco distante", "Distante"] },
+  comparerR: "Comparar as respostas", question: "E aí, dá match?", oui: "Dá match", non: "Não dá", etToi: "E você?", changer: "Mudar de ideia", ditOui: "Você escolheu “Dá match”.", ditNon: n => `Você escolheu “Não dá” para ${n}.`, passe: n => `Anotado: não dá match com ${n}. O app não avisa o tutor.`, aDitOui: (a, m) => `O tutor de ${a} quer um match com ${m}!`, finirOui: "Faltam só algumas respostas de saúde, e você já pode enviar.",
+  envoyerOui: "Enviar meu pedido", voirMatch: "Ver o match", matchCourt: "Deu match!", matchEx: "Match de teste", matchH: "Deu match!", matchP: (a, b) => `Os dois lados querem que ${a} e ${b} se conheçam. Sua próxima mensagem vai avisar o tutor.`, pasLui: n => `${n} quer um match com um cachorro que não está aqui. Abra o link no navegador onde você criou a ficha.`, matchEx2: n => `${n} é um exemplo: aqui, fazemos de conta que o tutor também escolheu “Dá match”.`, ouiH: n => `Você quer um match com ${n}`, ouiP: n => `Envie seu pedido ao tutor de ${n}. Se a resposta também for “Dá match”, pronto.`, ouiMsg: (a, b, l) => `${a} gostaria de conhecer ${b}! Toque no link para ver a afinidade e responder “Dá match” ou “Não dá”: ${l}`,
   proposer: "Propor um passeio", completer: n => `Completar a ficha de ${n}`,
   cH: n => `Só mais alguns detalhes sobre ${n}`, cP: n => `Essas respostas ajudam a evitar doenças, ninhadas inesperadas e brigas: alguns cachorros não gostam de machos ou de fêmeas.`,
   sexe: "Sexo", mf: { m: "Macho", f: "Fêmea" }, ster: "Castração feita", vac: "Vacinas em dia", chal: "No cio agora", onn: { oui: "Sim", non: "Não", nsp: "Não sei" },
@@ -401,7 +423,7 @@ const ROBES = [{ c: "#e3a550", d: "#ac7227", m: "#fae3b6" }, { c: "#a75a2c", d: 
 
 /* ---------- État ---------- */
 const LIEN = "https://atomix38.github.io/la-rue/"; // adresse de l'essai
-const NEUF = () => ({ id: "moi", cid: [...crypto.getRandomValues(new Uint8Array(4))].map(o => o.toString(16).padStart(2, "0")).join(""), vacLe: "", chalLe: "", nomsB: {}, nom: "", age: "", kg: 12, kgOk: false, energie: "", social: "", evite: [], sexe: "", ster: "", vac: "", chaleur: "", quand: "sam", ou: "parc", robe: 0, o: "t", k: "#ff3d5a", photos: [], quartier: "", race: "", bloques: [], motif: "", copains: [], ville: "", carnet: [], saut: 0, groupe: "", garde: false });
+const NEUF = () => ({ id: "moi", cid: [...crypto.getRandomValues(new Uint8Array(4))].map(o => o.toString(16).padStart(2, "0")).join(""), vacLe: "", chalLe: "", nomsB: {}, nom: "", age: "", kg: 12, kgOk: false, energie: "", social: "", evite: [], sexe: "", ster: "", vac: "", chaleur: "", quand: "sam", ou: "parc", robe: 0, o: "t", k: "#ff3d5a", photos: [], quartier: "", race: "", bloques: [], choix: {}, ouis: [], motif: "", copains: [], ville: "", carnet: [], saut: 0, groupe: "", garde: false });
 let moi = NEUF(), lg = /^fr/i.test(navigator.language) ? "fr" : "pt", ecran = "accueil", autre = null, etape = 0, edite = false, vientDe = null;
 let copie = null, sort = false, bloqueId = null, profRue = 0, retrait = 0; // copie : la fiche avant modification
 const CHAMPS = ["quartier", "race"];
@@ -458,8 +480,8 @@ const ideeVisible = () => demandeH === true && ideeVue ? ideeVue.i : ideeDuJour(
 const V = { age: ["chiot", "jeune", "adulte", "senior"], energie: ["calme", "joueur", "infatigable"], social: ["aise", "timide", "reactif"], evite: ["grands", "chiots", "males", "femelles", "bruit", "rien"], sexe: ["", "m", "f"], onn: ["", "oui", "non", "nsp"], o: ["t", "d"] };
 const nomPropre = v => { const n = String(v).replace(/[<>&"`]|\p{C}/gu, "").replace(/'/g, "’").trim().slice(0, 20); return /\p{L}/u.test(n) && !/\d{5}/.test(n) ? n : ""; };
 const somme = v => { let h = 7; for (const c of v) h = (h * 31 + c.charCodeAt(0)) % 1296; return h.toString(36).padStart(2, "0"); };
-function faireCode(m) {
-  const a = [nomPropre(m.nom), V.age.indexOf(m.age), m.kg, V.energie.indexOf(m.energie), V.social.indexOf(m.social), V.evite.reduce((n, v, i) => n + (m.evite.includes(v) ? 1 << i : 0), 0), V.sexe.indexOf(m.sexe), V.onn.indexOf(m.ster), V.onn.indexOf(m.vac), V.onn.indexOf(m.chaleur), m.robe, V.o.indexOf(m.o), [m.vacLe, m.sexe === "f" && m.ster !== "oui" ? m.chalLe : ""].filter(Boolean).sort()[0] || cleJour(), m.cid];
+function faireCode(m, pour = "") { // pour : le chien à qui on dit oui
+  const a = [nomPropre(m.nom), V.age.indexOf(m.age), m.kg, V.energie.indexOf(m.energie), V.social.indexOf(m.social), V.evite.reduce((n, v, i) => n + (m.evite.includes(v) ? 1 << i : 0), 0), V.sexe.indexOf(m.sexe), V.onn.indexOf(m.ster), V.onn.indexOf(m.vac), V.onn.indexOf(m.chaleur), m.robe, V.o.indexOf(m.o), [m.vacLe, m.sexe === "f" && m.ster !== "oui" ? m.chalLe : ""].filter(Boolean).sort()[0] || cleJour(), m.cid, ...(pour ? [pour] : [])];
   const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   return `PATA1.${b}.${somme(b)}`;
 }
@@ -470,7 +492,7 @@ function lireCode(txt) {
     const a = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(q[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
     const ent = (v, max, min = 0) => { if (!Number.isInteger(v) || v < min || v > max) throw 0; return v; }, nom = nomPropre(a[0]); if (!nom || !jourOk(a[12]) || !/^[0-9a-f]{8}$/.test(a[13])) return null;
     const bits = ent(a[5], 63), n = parseInt(a[13], 16), [mur, porte] = DECORS[n % DECORS.length];
-    const d = { id: "ami" + a[13], code: q[0], ami: true, jour: a[12], nom, age: V.age[ent(a[1], 3)], kg: ent(a[2], 90, 1), energie: V.energie[ent(a[3], 2)], social: V.social[ent(a[4], 2)], evite: V.evite.filter((v, i) => bits >> i & 1), sexe: V.sexe[ent(a[6], 2)], ster: V.onn[ent(a[7], 3)], vac: V.onn[ent(a[8], 3)], chaleur: V.onn[ent(a[9], 3)], ...ROBES[ent(a[10], 4)], o: V.o[ent(a[11], 1)], k: "#ffd23b", mur, porte, h: 340 + n % 50 };
+    const d = { id: "ami" + a[13], code: q[0], ami: true, jour: a[12], oui: /^[0-9a-f]{8}$/.test(a[14]) ? a[14] : "", nom, age: V.age[ent(a[1], 3)], kg: ent(a[2], 90, 1), energie: V.energie[ent(a[3], 2)], social: V.social[ent(a[4], 2)], evite: V.evite.filter((v, i) => bits >> i & 1), sexe: V.sexe[ent(a[6], 2)], ster: V.onn[ent(a[7], 3)], vac: V.onn[ent(a[8], 3)], chaleur: V.onn[ent(a[9], 3)], ...ROBES[ent(a[10], 4)], o: V.o[ent(a[11], 1)], k: "#ffd23b", mur, porte, h: 340 + n % 50 };
     if (d.evite.length > 1) d.evite = d.evite.filter(v => v !== "rien"); if (d.sexe !== "f" || d.ster === "oui") d.chaleur = ""; else if (vieux(d.jour, 30)) d.chaleur = "nsp"; if (vieux(d.jour, 180)) d.vac = "nsp";
     return d;
   } catch (e) { return null; }
@@ -484,7 +506,7 @@ let dernier = null; // dernière version complète du chien regardé
 const partis = new Set(); // amis retirés ici : la mémoire d'un autre onglet ne les ramène pas
 const effaces = new Set(); // effacés ici : ils ne reviennent pas
 let meute = [], nouveau = false; // nouveau : on présente un chien de plus, rien n'est enregistré avant la fin
-const PLACES = 5, COMMUN = ["garde", "ville", "quartier", "bloques", "nomsB", "copains"], suivre = m => { if (m.ville !== moi.ville) m.groupe = ""; COMMUN.forEach(k => m[k] = moi[k]); return m; };
+const PLACES = 5, COMMUN = ["garde", "ville", "quartier", "bloques", "nomsB", "copains", "ouis"], suivre = m => { if (m.ville !== moi.ville) m.groupe = ""; COMMUN.forEach(k => m[k] = moi[k]); return m; };
 const entier = m => !!(nomPropre(m.nom) && m.age && m.kgOk && m.energie && m.social && m.evite.length);
 const plier = ({ photos, copains, motif, ...reste }) => ({ ...reste, copains: copains.map(c => c.code) });
 function sauver(debut) {
@@ -513,6 +535,7 @@ function fusionner(brut, debut) {
   }
   // ami ajouté par un lien ouvert dans un autre onglet
   if (!debut && b) moi.copains = [...moi.copains, ...b.copains.filter(c => !partis.has(c.id) && !moi.copains.some(d => d.id === c.id))].filter(c => !moi.bloques.includes(c.id)).slice(0, 6);
+  if (b) moi.ouis = [...new Set([...moi.ouis, ...b.ouis])].filter(v => moi.copains.some(c => v.startsWith(c.id + ":")));
   meute = [...meute.map(m => la.find(n => n.cid === m.cid) || (debut ? m : null)).filter(Boolean), ...la.filter(n => n.cid !== moi.cid && !meute.some(m => m.cid === n.cid))];
 }
 function relire() {
@@ -529,6 +552,7 @@ function deplier(o) {
     if (Number.isInteger(o.kg) && o.kg > 0 && o.kg <= 90) { m.kg = o.kg; m.kgOk = !!o.kgOk; }
     m.evite = V.evite.filter(v => liste(o.evite).includes(v)); m.quartier = String(o.quartier || "").slice(0, 30); m.race = String(o.race || "").slice(0, 30); m.groupe = /^20\d\d-[01]\d-[0-3]\d$/.test(o.groupe) ? o.groupe : ""; m.saut = Number.isInteger(o.saut) && o.saut >= 0 ? o.saut : 0;
     m.copains = liste(o.copains).map(lireCode).filter(Boolean).slice(0, 6); m.bloques = liste(o.bloques).filter(id => EXEMPLES.some(d => d.id === id) || /^ami[0-9a-f]{8}$/.test(id)); m.bloques.forEach(id => { if (id.startsWith("ami")) m.nomsB[id] = nomPropre(o.nomsB && o.nomsB[id]) || "?"; });
+    const connu = id => EXEMPLES.some(d => d.id === id) || /^ami[0-9a-f]{8}$/.test(id); if (o.choix && typeof o.choix === "object") Object.keys(o.choix).filter(id => connu(id) && ["oui", "non"].includes(o.choix[id])).slice(0, 60).forEach(id => m.choix[id] = o.choix[id]); m.ouis = liste(o.ouis).filter(v => /^ami[0-9a-f]{8}:[0-9a-f]{8}$/.test(v)).slice(0, 60);
     m.carnet = liste(o.carnet).filter(c => c && jourOk(c.j) && Number.isInteger(c.i) && IDEES[c.i] && ["bien", "moyen", "dur"].includes(c.h)).map(({ j, i, h }) => ({ j, i, h })).slice(0, 120); m.garde = true; return m;
 }
 function prendre(m) { suivre(m); moi = m; autre = null; demandeH = false; ideeVue = null; vientDe = null; but = 0; perimer(); }
@@ -600,6 +624,11 @@ let attendu = []; // pelage du chien de la rue en préparation
 const urgent = new Map(), avance = new Map(), moitie = new Map(); let pompe = 0;
 const besoin = ([cle, f]) => { if (!cache[cle]) { avance.delete(cle); urgent.set(cle, f); pomperBientot(); } };
 const prevoir = ([cle, f]) => { if (!cache[cle] && !urgent.has(cle)) { avance.set(cle, f); pomperBientot(); } };
+// les deux chiens que l'on regarde passent avant le reste de la rue
+function devant() {
+  const cles = ["#panneau", "#moi", "#ami"].flatMap(z => $$(z + " canvas[data-p]").map(e => e.dataset.p)).filter(k => urgent.has(k)), reste = [...urgent];
+  const tete = [...new Set(cles)].map(k => [k, urgent.get(k)]); urgent.clear(); [...tete, ...reste].forEach(([k, f]) => { if (!urgent.has(k)) urgent.set(k, f); });
+}
 function pomperBientot() { if (!pompe) pompe = setTimeout(pomper, urgent.size ? 0 : 40); }
 function pomper() {
   pompe = 0; const file = urgent.size ? urgent : avance, u = file.entries().next().value; if (!u) return;
@@ -671,7 +700,7 @@ let rue = [], pos = 0, but = 0, vit = 0, prise = null, pas = 0, pasAmi = 0, defi
 function voisins(m) {
   const ordre = { 0: 0, e: 1, x: 2, 1: 3, 2: 4 };
   // à avis égal, le plus proche d'abord
-  return (m === DEMO ? EXEMPLES : TOUS()).filter(d => m === DEMO || !m.bloques.includes(d.id)).map(d => ({ d, r: comparer(m, d) })).sort((a, b) => !!b.d.ami - !!a.d.ami || ordre[a.r.niveau] - ordre[b.r.niveau] || (m.quartier && !a.d.ami ? a.d.zone - b.d.zone : 0) || b.r.plus.length - a.r.plus.length);
+  return (m === DEMO ? EXEMPLES : TOUS()).filter(d => m === DEMO || !m.bloques.includes(d.id)).map(d => ({ d, r: comparer(m, d) })).sort((a, b) => ((m.choix || {})[a.d.id] === "non") - ((m.choix || {})[b.d.id] === "non") || !!b.d.ami - !!a.d.ami || ordre[a.r.niveau] - ordre[b.r.niveau] || (m.quartier && !a.d.ami ? a.d.zone - b.d.zone : 0) || b.r.plus.length - a.r.plus.length);
 }
 const plante = (x, s) => `<svg class="pot" style="left:${x}px" width="${50 * s}" height="${84 * s}" viewBox="0 0 50 84"><g fill="#126b46"><path d="M25 56C6 46 0 26 4 8C18 18 27 36 25 56Z"/><path d="M25 56C44 46 50 26 46 10C32 20 23 38 25 56Z"/></g><path d="M25 58C16 38 17 14 25 0C33 14 34 38 25 58Z" fill="#23a066"/><path d="M8 54H42L37 84H13Z" fill="#c65a31"/><path d="M5 52H45V60H5Z" fill="#e27849"/></svg>`;
 function maison(m, i, e) {
@@ -724,7 +753,7 @@ function majMoi() {
 }
 // chaque réponse fait réagir le chien
 function jouer() {
-  const q = ecran === "question" ? QS[etape] : "", duo = ecran === "demande" || ecran === "suivi";
+  const q = ecran === "question" ? QS[etape] : "", duo = ["accord", "demande", "suivi"].includes(ecran);
   app.dataset.ecran = ecran; const solo = ecran === "jour" && !!moi.ville && !empeche() && !(moi.age === "chiot" && moi.vac !== "oui"); app.dataset.duo = duo || solo ? 1 : 0; app.dataset.solo = solo ? 1 : 0; app.dataset.lieu = solo ? IDEES[ideeVisible()].l : moi.ou; app.dataset.heure = duo && moi.quand === "sem" ? "soir" : "jour";
   majMoi();
   refs.corps.classList.toggle("saute", q === "energie" && moi.energie === "infatigable");
@@ -842,7 +871,7 @@ function portrait(d = moi) {
 const point = q => q ? (q.k === "gene" ? t().gene[q.g] : t().pt[q.k])(esc(q.x.nom), esc(q.y.nom)) : "";
 function pourquoi(r, d, tout) {
   const x = t(), p = r.plus.map(k => x.plus[k]).join(", "), out = [];
-  if (p && r.niveau !== "2") out.push(p[0].toUpperCase() + p.slice(1) + ".");
+  if (p && r.niveau !== "2" && !(tout && entente(r, moi, d))) out.push(p[0].toUpperCase() + p.slice(1) + ".");
   const deux = tout && r.points.filter(q => q.k === "timide").length === 2;
   out.push(...(tout ? r.points.filter(q => !deux || q.k !== "timide") : r.points.slice(0, 1)).map(point));
   if (deux) out.push(x.deuxTimides(esc(moi.nom), d.nom));
@@ -895,29 +924,36 @@ const ECRANS = {
     const avis = vientDe && moi.bloques.includes(vientDe) ? `<p>${x.bloque(nomDe(vientDe))} ${btn("lien", "debloquer:" + vientDe, x.annuler)}</p>` : "";
     if (!rue.length) return `<h1 tabindex="-1">${x.resH(n)}</h1><p class="txt">${x.vide}</p><div class="pied">${moi.bloques.map(id => btn("s", "debloquer:" + id, x.debloquer(nomDe(id)))).join("")}</div><div class="amis2">${btn("s", "carte", x.invitUn)}</div>`;
     const { d, r } = rue[but];
-    // les amis d'abord, toujours au même endroit : on les retrouve d'un toucher
-    const amis = moi.copains.map(c => rue.find(e => e.d.id === c.id)).filter(Boolean), bande = `<div class="amis" role="group" aria-label="${x.tesAmis}"><span class="t">${x.tesAmis}</span>${btn("plus", "carte", amis.length ? "+" : "+ " + x.invitUn, amis.length ? `aria-label="${x.invitUn}"` : "")}${amis.map(e => btn("", "ami:" + e.d.id, mini(e.d) + `<span class="n">${e.d.nom}</span>`, `aria-pressed="${e.d === d}"`)).join("")}</div>`;
-    return `${avis}${bande}<p class="gris">${d.ami ? x.rangAmi(dateLue(d.jour)) : x.rang(rue.slice(0, but + 1).filter(e => !e.d.ami).length, rue.filter(e => !e.d.ami).length)}</p><div class="ent"><h1 tabindex="-1">${mini(d)}${d.nom}</h1>${badge(r.niveau)}</div>${d.ami ? "" : `<p style="margin-top:4px">${zone(d)}</p>`}<p class="txt" style="margin-top:4px">${pourquoi(r, d)}</p>${rue.every(e => e.r.niveau === "2") ? `<p class="txt" style="min-height:0"><b>${x.aucun}</b></p>` : ""}<div class="nav">${btn("s f", "vers:-1", "←", `aria-label="${x.avant}" ${but ? "" : "disabled"}`)}${btn("p", "voir:" + d.id, `${x.voirDeux} ${n} ${x.et} ${d.nom}`)}${btn("s f", "vers:1", "→", `aria-label="${x.ensuite}" ${but < rue.length - 1 ? "" : "disabled"}`)}</div>${d.ami ? `<div class="amis2">${btn("s", "carte", x.maCarte)}</div>` : ""}${gardeDit === "non" ? `<p class="refus" style="margin-top:10px">${x.pasGarde}</p>` : ""}`;
+    const c = moi.choix[d.id], dit = r.niveau === "2" ? "" : mutuel(d) && d.ami ? x.matchCourt : mutuel(d) ? x.matchEx : c === "oui" ? x.ditOui : c === "non" ? x.ditNon(d.nom) : d.ami && aDit(d) ? x.aDitOui(d.nom, n) : "";
+    return `${avis}<p class="gris">${d.ami ? x.rangAmi(dateLue(d.jour)) : x.rang(rue.slice(0, but + 1).filter(e => !e.d.ami).length, rue.filter(e => !e.d.ami).length)}</p><div class="ent"><h1 tabindex="-1">${mini(d)}${d.nom}</h1>${badge(r.niveau)}</div>${d.ami ? "" : `<p style="margin-top:4px">${zone(d)}</p>`}${dit ? `<p class="rep" style="margin-top:4px">${dit}</p>` : ""}<p class="txt" style="margin-top:4px">${pourquoi(r, d)}</p>${rue.every(e => e.r.niveau === "2") ? `<p class="txt" style="min-height:0"><b>${x.aucun}</b></p>` : ""}<div class="nav">${btn("s f", "vers:-1", "←", `aria-label="${x.avant}" ${but ? "" : "disabled"}`)}${btn("p", "voir:" + d.id, `${x.voirDeux} ${n} ${x.et} ${d.nom}`)}${btn("s f", "vers:1", "→", `aria-label="${x.ensuite}" ${but < rue.length - 1 ? "" : "disabled"}`)}</div>${d.ami ? "" : `<div class="amis2">${btn("s", "carte", x.invitUn)}</div>`}${gardeDit === "non" ? `<p class="refus" style="margin-top:10px">${x.pasGarde}</p>` : ""}`;
   },
   detail: () => {
     const x = t(), r = comparer(moi, autre), n = r.niveau;
+    const c = moi.choix[autre.id], e = entente(r, moi, autre), nn = esc(moi.nom);
     const act = empeche() ? refus(x)
-      : n === "2" ? btn("p", "liste", x.autres) + (complet() ? btn("s", "completer", x.modifier) : "")
-      : !complet() ? btn("p", "completer", x.completer(esc(moi.nom)))
-      : r.manque.length && autre.ami && flou(autre) ? `<p>${x.manqueA(autre.nom)}</p>` + btn("p", "demanderRep", x.demander) + `<p class="fait" id="partage" role="status"></p>` + btn("s", "completer", x.modifier)
-      : r.manque.length ? `<p>${x.encore}</p>` + btn("p", "liste", x.autres) + btn("s", "completer", x.modifier)
-      : btn("p", "demande", x.proposer) + btn("s", "completer", x.modifier);
+      : n === "2" ? btn("p", "liste", x.autres)
+      : c === "oui" ? (complet() ? btn("p", "accord", mutuel(autre) ? x.voirMatch : x.envoyerOui) : `<p>${x.finirOui}</p>` + btn("p", "completer", x.completer(nn))) + btn("lien", "changer", x.changer)
+      : c === "non" ? `<p>${x.ditNon(autre.nom)}</p><div class="ouinon">${btn("s", "changer", x.changer)}${btn("p", "liste", x.autres)}</div>`
+      : `<p>${autre.ami && aDit(autre) ? x.aDitOui(autre.nom, nn) + " " + x.etToi : x.question}</p><div class="ouinon">${btn("s", "non", x.non)}${btn("p", "oui", x.oui)}</div>`;
+    const COUL = ["#0b7a4b", "#e0a100", "#c2452d"], jge = e ? `<div class="jge" style="--j:${{ 0: "#0b7a4b", 1: "#e0a100", e: "#2b35f5", x: "#4a86c5" }[n]};--v:${e.taux}" role="img" aria-label="${x.entente} : ${e.taux} %. ${x.niv[n]}"><svg viewBox="0 0 216 118" aria-hidden="true"><path d="M16 106A92 92 0 0 1 200 106" pathLength="100"/><path class="r" d="M16 106A92 92 0 0 1 200 106" pathLength="100"/></svg><b aria-hidden="true">${e.taux} %</b>${badge(n)}</div>` : `<div style="text-align:center;margin-top:12px">${badge(n)}</div>`;
+    const raisons = e ? `<ul class="raisons">${e.l.map(([k, v, i]) => `<li><span>${x.lc[k]}</span><i style="--v:${v}%;--c:${COUL[i]}"></i><b>${x.rai[k][i]}</b></li>`).join("")}</ul>` : "";
     const gros = Math.max(moi.kg, autre.kg), tt = (d, c) => `<span class="tt ${c}" aria-hidden="true" style="--s:${borne(Math.sqrt(large(d.kg, 90) / large(gros, 90)), .62, 1).toFixed(2)}"><span>${face(d)}</span></span>`;
-    return `<div class="duo v${n}" style="--f:${autre.mur};--p:${autre.porte}"><div class="baie"></div><div class="rayon"></div>${tt(autre, "b")}${n === "2" ? `<div class="porte"></div>` : ""}${tt(moi, "a")}</div><div class="feuille"><div class="ent"><h2 tabindex="-1">${esc(moi.nom)} ${x.et} ${autre.nom}</h2>${badge(n)}</div><div class="avis"><p>${pourquoi(r, autre, true)}</p><p>${"01e".includes(n) && moi.evite.includes("bruit") ? x.calme + " " : ""}${"01e".includes(n) && [moi, autre].every(d => d.vac === "oui" && d.ster === "oui") ? x.bilan : ""}</p></div><div class="pied">${act}</div>${cote(r)}<p class="gris" style="margin-top:16px">${autre.ami ? x.declAmi(autre.nom, dateLue(autre.jour)) : x.exemple(autre.nom)} ${x.declare} ${x.carnet}</p><div class="liens">${btn("lien", "voisin", x.voirFiche(autre.nom))}${btn("lien", "signaler", x.probleme)}</div>${offreGarde()}</div>`;
+    return `<div class="duo v${n}" style="--f:${autre.mur};--p:${autre.porte}"><div class="baie"></div><div class="rayon"></div>${tt(autre, "b")}${n === "2" ? `<div class="porte"></div>` : ""}${tt(moi, "a")}</div><div class="feuille"><h2 tabindex="-1">${nn} ${x.et} ${autre.nom}</h2>${jge}<div class="avis vigi"><p>${pourquoi(r, autre, true)}</p></div>${raisons}<div class="avis"><p>${"01e".includes(n) && moi.evite.includes("bruit") ? x.calme + " " : ""}${"01e".includes(n) && [moi, autre].every(d => d.vac === "oui" && d.ster === "oui") ? x.bilan : ""}</p></div><details class="plusd"><summary>${x.comparerR}</summary>${cote(r)}</details><p class="gris" style="margin-top:10px">${e ? x.estime + " " : ""}${autre.ami ? x.declAmi(autre.nom, dateLue(autre.jour)) : x.exemple(autre.nom)} ${x.declare} ${x.carnet}</p><div class="liens">${btn("lien", "voisin", x.voirFiche(autre.nom))}${complet() ? btn("lien", "completer", x.modifier) : ""}${btn("lien", "signaler", x.probleme)}</div>${offreGarde()}<div class="choixb">${act}</div></div>`;
   },
   completer: () => {
     const x = t(), o = Object.entries(x.onn), f = (l, c, v, cls) => `<fieldset><legend>${l}</legend>${listeChoix(c, v, cls)}</fieldset>`;
     return `<h2 tabindex="-1">${x.cH(esc(moi.nom))}</h2><p class="gris" style="margin-top:8px">${x.cP(esc(moi.nom))}</p><div>${f(x.sexe, "sexe", Object.entries(x.mf), "deux")}${f(x.ster, "ster", o, "trois")}${moi.sexe === "f" && moi.ster && moi.ster !== "oui" ? f(x.chal, "chaleur", o, "trois") : ""}${f(x.vac, "vac", o, "trois")}</div><div class="pied colle">${btn("p", edite ? "enregistrer" : "detail", edite ? x.garder1 : x.resultat, complet() ? "" : "disabled")}</div>`;
   },
+  accord: () => {
+    const x = t(), n = esc(moi.nom), a = autre.nom, ok = mutuel(autre);
+    if (!ok) return `<h2 tabindex="-1">${x.ouiH(a)}</h2><p style="margin-top:8px">${x.ouiP(a)}</p><p class="gris" style="margin-top:8px">${x.carteP}</p><p class="fait" id="partage" role="status"></p><div class="pied">${btn("p", "partagerOui", x.envoyerOui)}${btn("s", "liste", x.autres)}</div>`;
+    const suite = permis() ? btn("p", "demande", x.proposer) : autre.ami && flou(autre) ? `<p>${x.manqueA(a)}</p><p class="gris">${x.carteP}</p>` + btn("p", "demanderRep", x.demander) : `<p>${x.encore}</p>` + btn("p", "completer", x.modifier);
+    return `<h2 tabindex="-1">${x.matchH}</h2><p style="margin-top:8px">${autre.ami ? x.matchP(n, a) : x.matchEx2(a)}</p><p class="fait" id="partage" role="status"></p><div class="pied">${suite}${btn("s", "liste", x.autres)}</div>`;
+  },
   demande: () => {
     const x = t(), v = { quand: k => `<span class="ciel2 ${k}"></span>`, ou: k => `<svg viewBox="${{ parc: "150 -250 260 250", place: "160 -190 200 190", calme: "60 -270 280 270" }[k]}" preserveAspectRatio="xMidYMax slice" style="background:linear-gradient(#37b9d0,#ffe2a4)" aria-hidden="true">${LIEUX[k]}</svg>` };
     const f = (l, c, o) => `<fieldset><legend>${l}</legend>${listeChoix(c, Object.entries(o).map(([k, z]) => [k, v[c](k) + z]), "trois vign")}</fieldset>`;
-    return `<h2 tabindex="-1">${x.dH}</h2><p style="margin-top:6px" class="gris">${x.rien}</p><p style="margin-top:8px">${autre.ami ? x.dPA(autre.nom) : x.dP(autre.nom)}</p><div class="parle">${mini(moi)}<p class="msg">${x.msg(esc(moi.nom), autre.nom, x.q[moi.quand], x.o[moi.ou])}</p></div>${autre.ami ? "" : `<p style="margin-top:16px">${x.verra(autre.nom)}</p><div class="vu">${mini(moi)}<p style="flex:1"><b>${esc(moi.nom)}</b><br><span class="gris">${moi.photos.length ? "" : x.sansPhoto + "<br>"}${moi.quartier ? x.zone[autre.zone] : x.quartier + " : ?"}</span></p>${moi.photos.length && moi.quartier ? "" : btn("lien", "fiche", x.maFiche)}</div>`}<div>${f(x.quand, "quand", x.Q)}${f(x.ou, "ou", x.O)}</div>${autre.ami ? `<p class="fait" id="partage" role="status"></p><div class="pied colle">${btn("p", "envoyerInvit", x.invitA)}${btn("lien", "suivi", x.voirSuite)}</div>` : `<div class="pied colle">${btn("p", "suivi", x.voirSuite)}</div>`}`;
+    return `<h2 tabindex="-1">${x.dH}</h2><p style="margin-top:6px" class="gris">${x.rien}</p><p style="margin-top:8px">${autre.ami ? x.dPA(autre.nom) : x.dP(autre.nom)}</p><div class="parle">${mini(moi)}<p class="msg">${x.msg(esc(moi.nom), autre.nom, x.q[moi.quand], x.o[moi.ou])}</p></div>${autre.ami ? "" : `<p style="margin-top:16px">${x.verra(autre.nom)}</p><div class="vu">${mini(moi)}<p style="flex:1"><b>${esc(moi.nom)}</b><br><span class="gris">${moi.photos.length ? "" : x.sansPhoto + "<br>"}${moi.quartier ? x.zone[autre.zone] : x.quartier + " : ?"}</span></p>${moi.photos.length && moi.quartier ? "" : btn("lien", "fiche", x.maFiche)}</div>`}<div>${f(x.quand, "quand", x.Q)}${f(x.ou, "ou", x.O)}</div>${autre.ami ? `<p class="fait" id="partage" role="status"></p><p class="gris" style="margin-top:12px">${x.carteP}</p><div class="pied colle">${btn("p", "envoyerInvit", x.invitA)}${btn("lien", "suivi", x.voirSuite)}</div>` : `<div class="pied colle">${btn("p", "suivi", x.voirSuite)}</div>`}`;
   },
   suivi: () => { const x = t(); return `<h2 tabindex="-1">${x.sH}</h2><p style="margin-top:6px" class="gris">${x.rien}</p><ol class="etapes">${(autre.ami ? x.sLA : x.sL(autre.nom)).map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ol><div class="pied">${btn("p", "jour", x.jour)}${btn("s", "liste", x.autres)}${btn("lien", "recommencer", x.recom)}${btn("lien", "signaler", x.probleme)}</div>`; }
 };
@@ -993,7 +1029,12 @@ Object.assign(ECRANS, {
     return `<h2 tabindex="-1">${x.signaleH}</h2>${u ? `<p style="margin-top:10px;font-weight:650">${u}</p>` : ""}<p style="margin-top:10px">${x.signaleP}</p><div class="pied">${btn("p", "bloquer", x.bloquer(autre.nom))}${btn("s", "liste", x.autres)}</div>`;
   }
 });
-const permis = () => { if (!autre || !complet() || empeche()) return false; const n = comparer(moi, autre).niveau; return n !== "2" && n !== "x"; };
+const aDit = d => !d.ami || moi.ouis.includes(d.id + ":" + moi.cid); // les exemples disent toujours oui, et l'écran le dit
+const sansOui = id => { delete moi.choix[id]; moi.ouis = moi.ouis.filter(v => !v.startsWith(id + ":")); };
+const mutuel = d => moi.choix[d.id] === "oui" && aDit(d);
+const peutOui = d => !!d && !empeche() && comparer(moi, d).niveau !== "2";
+const lienOui = () => `${LIEN}#${faireCode(moi, autre.id.slice(3))}`;
+const permis = () => { if (!autre || !complet() || empeche()) return false; const n = comparer(moi, autre).niveau; return n !== "2" && n !== "x" && mutuel(autre); };
 function dessinerCarte() {
   const c = $("#carte"); if (!c) return;
   const d = robe(moi), couches = corpsPoils(d); if (couches.some(([k]) => !cache[k])) { couches.forEach(besoin); setTimeout(dessinerCarte, 80); return; }
@@ -1036,6 +1077,7 @@ async function partager(text) {
 function accueillir(d) {
   const x = t(); if (!d) return x.codeNon; if ([moi, ...meute].some(m => d.id === "ami" + m.cid)) return x.codeMien; if (moi.bloques.includes(d.id)) return x.codeBloque(nomDe(d.id));
   const i = moi.copains.findIndex(c => c.id === d.id); if (i >= 0) { if (d.jour >= moi.copains[i].jour) moi.copains[i] = d; } else if (moi.copains.length >= 6) return x.codePlein; else moi.copains.unshift(d);
+  if (d.oui && !moi.ouis.includes(d.id + ":" + d.oui)) moi.ouis = [...moi.ouis, d.id + ":" + d.oui]; // son maître veut un match
   partis.delete(d.id); return "";
 }
 /* Le lien d'invitation porte la carte après le « # » : cette partie n'est jamais envoyée au serveur. */
@@ -1054,14 +1096,22 @@ function ouvrirLien() {
   });
   invitation(complet_ ? "" : bons.join(" ")); return montre;
 }
-const montrerInvite = d => { aller("resultats", 0, d); if (empeche()) avis(t().lienAttend(d.nom)); };
-// lien touché alors que l'appli est déjà ouverte ici : on ne jette jamais une réponse en cours
+function pourQui(d) { // la demande vise un autre de mes chiens : on passe à lui
+  const i = d.oui ? meute.findIndex(m => m.cid === d.oui) : -1;
+  if (i >= 0) { const [m] = meute.splice(i, 1); meute.unshift(moi); prendre(m); }
+  if (d.oui && d.oui !== moi.cid) avis(t().pasLui(d.nom));
+  return moi.copains.find(c => c.id === d.id) || d;
+}
+const montrerInvite = d0 => {
+  const d = pourQui(d0); aller("resultats", 0, d);
+  if (empeche()) avis(t().lienAttend(d.nom)); else if (d.oui === moi.cid) aller(mutuel(d) && complet() && peutOui(d) ? "accord" : "detail", 0, d);
+};
 function lienTouche() {
   prof++; const d = ouvrirLien(); history.replaceState(lieu(pan.scrollTop), "");
   if (copie || nouveau || ecran === "question") { if (d) avis(t().lienApres(d.nom)); } else if (d && entier(moi)) montrerInvite(d); else if (d) rendre();
 }
 const messageCarte = () => t().carteMsg(moi.nom, faireCode(moi));
-const AVEC = ["detail", "voisin", "signaler", "signale", "demande", "suivi"], CHEZ = ["question", "completer", "fiche", "champ", "jour", "groupe", "carnet", "carte", "code"];
+const AVEC = ["detail", "accord", "voisin", "signaler", "signale", "demande", "suivi"], CHEZ = ["question", "completer", "fiche", "champ", "jour", "groupe", "carnet", "carte", "code"];
 const pret = q => q === "nom" ? !!nomPropre(moi.nom) : q === "kg" ? moi.kgOk : q === "evite" ? moi.evite.length > 0 : !!moi[q];
 const ONGLETS = [["resultats", '<path class="plein" d="M4 11l8-7 8 7v9H4z"/>'], ["jour", '<circle class="plein" cx="6" cy="11" r="1.700"/><circle class="plein" cx="10" cy="6.500" r="1.700"/><circle class="plein" cx="14.500" cy="6.500" r="1.700"/><circle class="plein" cx="18.500" cy="11" r="1.700"/><path class="plein" d="M12.200 11c-2.600 0-5 3.300-5 5.700 0 3 3 2.300 5 2.300s5 .7 5-2.300c0-2.400-2.400-5.700-5-5.700z"/>'], ["carnet", '<path class="plein" d="M6 4h12v16H6z"/><path d="M3.500 8H6M3.500 12H6M3.500 16H6"/>'], ["fiche", '<path class="plein" d="M7 7c3-2.500 7-2.500 10 0v7c0 3.500-2.500 6-5 6s-5-2.500-5-6z"/><path d="M7 7L3.500 9.500 5 14M17 7l3.500 2.500L19 14"/>']];
 const SOUS = { groupe: "jour", carte: "resultats", code: "carnet" };
@@ -1076,16 +1126,15 @@ function rendre(neuf = true) {
   if (ecran === "accueil") but = borne(but, 0, rue.length - 1);
   if (AVEC.includes(ecran) || (ecran === "resultats" && neuf === true && autre)) but = Math.max(0, rue.findIndex(e => e.d.id === autre.id));
   if (ecran === "resultats") but = borne(Math.round(but), 0, rue.length - 1);
-  const h = ECRANS[ecran](), y = pan.scrollTop, baAv = $(".amis") ? $(".amis").scrollLeft : 0;
+  const h = ECRANS[ecran](), y = pan.scrollTop;
   pan.innerHTML = lg === "fr" ? h.replace(/ ([:?!;»])/g, " $1").replace(/« /g, "« ") : h;
   $("#haut").innerHTML = `<div class="g">${ecran === "accueil" ? "" : btn("", "retour", x.retour)}${btn("son", "son", NOTE, "")}</div>` + btn("", "langue", x.autre, `lang="${lg === "fr" ? "pt-BR" : "fr"}"`);
-  // la bande des amis ne bouge que si le nom choisi n'est pas entièrement visible : un deuxième toucher tombe sur le même
-  const ba = $(".amis"), ch = ba && $("[aria-pressed=true]", ba); if (ba) { ba.scrollLeft = baAv; if (ch) { const g = ch.offsetLeft, dr = g + ch.offsetWidth; if (g < baAv + 8 || dr > baAv + ba.clientWidth - 8) ba.scrollLeft = ch.previousElementSibling.matches("button") ? g - 60 : 0; } }
   majMenu(); if (!rue.length) app.classList.remove("neufrue");
   $("#indice").textContent = x.glisse;
   pan.classList.remove("neuf"); if (neuf) { void pan.offsetWidth; pan.classList.add("neuf"); }
   pan.scrollTop = neuf ? 0 : y; $("#haut").classList.remove("cache"); majSon();
   if (neuf === true) { const c = pan.querySelector("h1,h2"); c && c.focus({ preventScroll: true }); }
+  if (AVEC.includes(ecran)) devant();
   jouer(); sauver(); if (entier(moi) && !copie && !nouveau) dernier = { ...moi }; if (ecran === "carte") dessinerCarte();
   if (meute.length && ecran !== "question") [moi, ...meute].flatMap(m => tetePoils(robe(m))).forEach(prevoir); // visages de « Mes chiens », prêts avant qu'on ouvre la fiche
   if (ecran === "question" && etape && etape < 4) tetePoils(robe(moi)).forEach(prevoir);
@@ -1110,7 +1159,7 @@ addEventListener("popstate", ev => {
   else {
     const d = TOUS().find(d => d.id === l.id && !moi.bloques.includes(d.id)); ecran = l.ecran; etape = l.etape; autre = d || (ecran === "resultats" ? autre : null);
     if (!autre && AVEC.includes(ecran)) ecran = "resultats";
-    if (["demande", "suivi"].includes(ecran) && !permis()) ecran = "detail";
+    if (["demande", "suivi"].includes(ecran) && !permis() || ecran === "accord" && !(moi.choix[autre.id] === "oui" && complet() && peutOui(autre))) ecran = "detail";
   }
   rendre(); pan.scrollTop = l && l.y || 0;
 });
@@ -1119,7 +1168,6 @@ const ACTIONS = {
   son() { if (sonne()) { son = joue = false; taire(); } else { son = true; rate = false; musique(true); } garderSon(); majSon(); },
   langue() { lg = lg === "fr" ? "pt" : "fr"; rendre(false); $("[data-a=langue]")?.focus({ preventScroll: true }); },
   commencer() { aller("question", 0); },
-  ami(id) { const i = rue.findIndex(e => e.d.id === id); if (i < 0) return; if (Math.abs(i - pos) > 1.5) pos = i - Math.sign(i - pos) * 1.2; /* on arrive près de sa porte, sans traverser toute la rue */ viser(i); const b = $(`[data-a="ami:${id}"]`); if (b) b.focus({ preventScroll: true }); },
   nouveauChien() { if (nouveau || meute.length >= PLACES - 1) return; meute.unshift(moi); prendre(NEUF()); nouveau = true; aller("question", 0); },
   chien(cid) { const i = meute.findIndex(m => m.cid === cid); if (i >= 0) { const [m] = meute.splice(i, 1); meute.unshift(moi); prendre(m); } if (ecran === "accueil") aller("resultats", 0, null); else { rendre(); dis(moi.nom); } },
   onglet(e) { if (e === "jour") demandeH = false; if (e !== ecran) aller(e, etape, null); else pan.scrollTo({ top: 0, behavior: "smooth" }); },
@@ -1129,8 +1177,12 @@ const ACTIONS = {
   vers(n) { viser(borne(but + +n, 0, rue.length - 1)); ($(`[data-a="vers:${n}"]:not(:disabled)`) || $("h1", pan)).focus({ preventScroll: true }); },
   liste() {
     const v = voisins(moi), i = v.findIndex(e => autre && e.d.id === autre.id), suite = [...v.slice(i + 1), ...v.slice(0, Math.max(i, 0))];
-    aller("resultats", etape, (suite.find(e => e.r.niveau !== "2") || suite[0] || {}).d || null);
-  }, detail() { aller(autre ? "detail" : "resultats"); }, completer() { aller("completer"); }, demande() { aller(permis() ? "demande" : "detail"); },
+    const bon = e => e.r.niveau !== "2"; // d'abord ceux à qui on n'a pas encore répondu
+    aller("resultats", etape, (suite.find(e => bon(e) && !moi.choix[e.d.id]) || suite.find(e => bon(e) && moi.choix[e.d.id] !== "non") || suite.find(bon) || suite[0] || {}).d || null);
+  }, detail() { if (!autre) return aller("resultats"); if (moi.choix[autre.id] === "oui" && complet()) { if (peutOui(autre)) return aller("accord"); delete moi.choix[autre.id]; } aller("detail"); },
+  oui() { if (!peutOui(autre)) return; moi.choix[autre.id] = "oui"; aller(complet() ? "accord" : "completer"); }, accord() { if (peutOui(autre) && complet() && moi.choix[autre.id] === "oui") aller("accord"); else aller("detail"); },
+  non() { moi.choix[autre.id] = "non"; const n = autre.nom; ACTIONS.liste(); avis(t().passe(n)); }, changer() { delete moi.choix[autre.id]; rendre(false); $(".ouinon button")?.focus({ preventScroll: true }); },
+  partagerOui() { partager(t().ouiMsg(moi.nom, autre.nom, lienOui())); }, completer() { aller("completer"); }, demande() { aller(permis() ? "demande" : "detail"); },
   recommencer() {
     // la première touche demande confirmation dans le bouton, la seconde efface
     const b = $("[data-a=recommencer]");
@@ -1154,17 +1206,17 @@ const ACTIONS = {
     const b = $("[data-a=garder]"); if (moi.garde && meute.length && b && !b.dataset.sur) { b.dataset.sur = 1; b.textContent = t().surTous.replace(" ?", "\u00a0?"); dis(b.textContent); return; }
     moi.garde = !moi.garde; nonGarde = !moi.garde; gardeDit = false; const ok = moi.garde ? sauver(true) : (oublierTout(), true); if (!ok) moi.garde = false; justeGarde = moi.garde; rendre(false); if (!ok) $("#refus").textContent = t().pasGarde; else dis(moi.garde ? t().garde : t().garder); ($("[data-a=garder]") || $("h1,h2", pan)).focus({ preventScroll: true }); },
   partagerCarte() { partager(messageCarte()); }, copierCarte() { copierTexte(messageCarte()); },
-  envoyerInvit() { partager($(".msg").textContent.replace(/^[«“"\s]+|[»”"\s]+$/g, "")); }, demanderRep() { partager(t().demandeMsg(autre.nom)); },
+  envoyerInvit() { partager($(".msg").textContent.replace(/^[«“"\s]+|[»”"\s]+$/g, "") + " " + lienOui()); }, demanderRep() { partager(t().demandeMsg(autre.nom) + " " + lienOui()); },
   ajouterChien() {
     const d = lireCode($("#codeTxt").value), m = accueillir(d) || (d && d.jour < moi.copains.find(c => c.id === d.id).jour ? t().codeVieux : ""); if (m) { $("#refus").textContent = m; $("#codeTxt").focus(); return; }
-    if (QS.every(pret)) { batirRue(moi); ecran = "resultats"; autre = null; but = Math.max(0, rue.findIndex(e => e.d.id === d.id)); profRue = prof; aller("detail", etape, d); /* « Retour » mène à lui dans la rue, pas à la case vide */ } else aller("question", 0);
+    if (QS.every(pret)) { const vu = pourQui(d); batirRue(moi); ecran = "resultats"; autre = null; but = Math.max(0, rue.findIndex(e => e.d.id === d.id)); profRue = prof; aller("detail", etape, vu); /* « Retour » mène à lui dans la rue, pas à la case vide */ } else aller("question", 0);
   },
-  oublier() { const id = autre.id; partis.add(id); moi.copains = moi.copains.filter(c => c.id !== id); if (profRue && profRue < prof) history.go(profRue - prof); else aller("resultats", etape, null); },
+  oublier() { const id = autre.id; partis.add(id); sansOui(id); moi.copains = moi.copains.filter(c => c.id !== id); if (profRue && profRue < prof) history.go(profRue - prof); else aller("resultats", etape, null); },
   voisin() { aller("voisin"); }, signaler() { moi.motif = ""; aller("signaler"); }, signale() { if (moi.motif) aller("signale"); },
-  bloquer() { const id = autre.id; if (moi.bloques.includes(id)) return; moi.bloques.push(id); if (autre.ami) { moi.nomsB[id] = autre.nom; remis[id] = autre; moi.copains = moi.copains.filter(c => c.id !== id); }
+  bloquer() { const id = autre.id; if (moi.bloques.includes(id)) return; moi.bloques.push(id); if (autre.ami) { sansOui(id); moi.nomsB[id] = autre.nom; remis[id] = autre; moi.copains = moi.copains.filter(c => c.id !== id); }
     if (profRue && profRue < prof) { bloqueId = id; history.go(profRue - prof); } else { aller("resultats", etape, null); vientDe = id; rendre(); }
     dis(t().bloque(nomDe(id))); },
-  debloquer(id) { moi.bloques = moi.bloques.filter(b => b !== id); delete moi.nomsB[id]; if (remis[id] && moi.copains.length < 6) moi.copains.unshift(remis[id]); delete remis[id]; vientDe = null; rendre(); },
+  debloquer(id) { moi.bloques = moi.bloques.filter(b => b !== id); delete moi.nomsB[id]; if (remis[id] && moi.copains.length < 6) accueillir(remis[id]); delete remis[id]; vientDe = null; rendre(); },
   retirer(i) { if (performance.now() - retrait < 600) return; retrait = performance.now(); const [u] = moi.photos.splice(+i, 1); URL.revokeObjectURL(u); rendre(false); $("#photos").focus({ preventScroll: true }); },
   voir(id) { aller("detail", etape, TOUS().find(d => d.id === id)); }
 };
@@ -1215,7 +1267,7 @@ pan.addEventListener("scroll", () => { const y = pan.scrollTop; { const h = $("#
 relire();
 let jourVu = cleJour();
 document.addEventListener("visibilitychange", () => { if (document.hidden || copie) return; perimer(); if (jourVu !== cleJour() && demandeH !== true) demandeH = false; jourVu = cleJour(); if (["jour", "groupe", "carnet"].includes(ecran)) rendre(false); });
-addEventListener("storage", ev => { if (!moi.garde || copie || (ev.key !== CLE && ev.key !== null)) return; const avant = moi.cid; if (ev.newValue === null) moi.garde = false; else relire(); recu = true; try { if (moi.cid !== avant) { demandeH = false; ideeVue = null; aller("resultats", 0, null); return; } if (["jour", "carnet", "fiche", "resultats", "carte"].includes(ecran)) rendre(false); } finally { recu = false; } });
+addEventListener("storage", ev => { if (!moi.garde || copie || (ev.key !== CLE && ev.key !== null)) return; const avant = moi.cid; if (ev.newValue === null) moi.garde = false; else relire(); recu = true; try { if (moi.cid !== avant) { demandeH = false; ideeVue = null; aller("resultats", 0, null); return; } if (["jour", "carnet", "fiche", "resultats", "carte"].includes(ecran)) rendre(false); else if (["detail", "accord"].includes(ecran) && autre) { autre = TOUS().find(d => d.id === autre.id && !moi.bloques.includes(d.id)) || null; if (autre) rendre(false); else aller("resultats", 0, null); } } finally { recu = false; } });
 batirScene();
 history.replaceState(lieu(0), "");
 const invite = ouvrirLien();
@@ -1224,7 +1276,7 @@ setTimeout(() => [...EXEMPLES.flatMap(tetePoils), ...ROBES.flatMap(q => ["t", "d
 // Relancer la page sans rien perdre : jamais au milieu d'une saisie, ni si une photo disparaîtrait.
 const peutRelancer = () => !nouveau && !copie && !["question", "champ", "completer", "code"].includes(ecran) && ![moi, ...meute].some(m => m.photos.length) && (moi.garde ? sauver() : !moi.nom);
 /* ---------- Mise à jour automatique ---------- */
-const VERSION = "4b9993ee4e", sienne = () => new URLSearchParams(location.search).get("v");
+const VERSION = "a900c1003a", sienne = () => new URLSearchParams(location.search).get("v");
 let derniereVue = 0;
 async function aJour() {
   if (document.hidden || Date.now() - derniereVue < 5000) return; derniereVue = Date.now();
