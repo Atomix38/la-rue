@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Encontre o amigo certo para o seu cachorro</title>
+<meta name="description" content="Seis perguntas sobre o seu cachorro, e a gente explica com quem ele pode se dar bem. Versão de teste.">
+<meta property="og:title" content="Encontre o amigo certo para o seu cachorro">
+<meta property="og:description" content="Seis perguntas, sem cadastro. Versão de teste, com cachorros inventados.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Outfit:wght@400..700&display=swap">
+<style>
+:root{--act:#2b35f5;--encre:#1a1430;--gris:#575069;--doux:#efe6da;--titre:"Bricolage Grotesque",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#17191d;color:var(--encre);font:17px/1.38 Outfit,system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--encre);outline-offset:2px}h1:focus,h2:focus{outline:0}
+svg{display:block;overflow:visible}
+#app{position:relative;max-width:430px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;overflow:clip;background:#d2bc98;user-select:none;-webkit-user-select:none}
+/* ciel */
+.ciel{position:absolute;inset:0 0 25%;transition:opacity .8s}
+.jour{background:linear-gradient(#37b9d0,#9fe0d2 46%,#ffe2a4 78%)}
+.soir{background:linear-gradient(#2b2a78,#a8437f 48%,#ff9a56 78%);opacity:0}
+[data-heure=soir] .soir{opacity:1}
+/* monde : 375 de large, posé sur la ligne du sol, mis à l'échelle de l'écran */
+#scene{position:absolute;inset:0;touch-action:pan-y}
+[data-ecran=resultats] #scene{cursor:grab}[data-ecran=resultats] #scene:active{cursor:grabbing}
+#monde{position:absolute;left:0;top:0;width:375px;height:0;transform-origin:0 0;transition:transform .55s cubic-bezier(.22,.9,.3,1)}
+.couche{position:absolute;left:0;bottom:0;will-change:transform}
+.soleil{position:absolute;width:150px;height:150px;border-radius:50%;left:216px;bottom:252px;background:radial-gradient(#fff6cf 48%,#fff0b888 50%,#fff0b800 70%);scale:1.7;transition:translate .8s}
+[data-heure=soir] .soleil{translate:0 150px}
+.maison{position:absolute;bottom:0;width:300px}
+.mur{position:absolute;inset:0;background:var(--grain),linear-gradient(90deg,#fff3,#fff0 12%,#0000 82%,#0004),var(--m)}
+.toit{position:absolute;left:-9px;right:-9px;top:-22px;height:28px;background:radial-gradient(circle at 10px 2px,#c4552d 9px,#8f3517 10px 12px,#0000 13px) 0 0/20px 28px,linear-gradient(#8f3517 55%,#0000 56%)}
+.corniche{position:absolute;left:0;right:0;top:6px;height:12px;background:linear-gradient(#0005,#fff8ea 5px);box-shadow:0 4px 0 #0002}
+.fen{position:absolute;top:46px;width:52px;height:78px;border:6px solid #fff8ea;background:linear-gradient(135deg,#29415c 46%,#5a86a1 47% 58%,#29415c 59%)}
+.fen::before,.fen::after{content:"";position:absolute;top:-6px;width:25px;height:78px;background:repeating-linear-gradient(#0000 0 6px,#0003 6px 8px),var(--p)}
+.fen::before{right:100%;margin-right:6px}.fen::after{left:100%;margin-left:6px}
+.pot{position:absolute;bottom:-3px}
+.cadre{position:absolute;left:100px;bottom:0;width:124px;height:214px;border:9px solid #fff8ea;border-bottom:0;border-radius:62px 62px 0 0;overflow:hidden;background:radial-gradient(circle at 50% 78%,#fff0b5,#ffb640 44%,#833010 100%);perspective:520px}
+.batt{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#0003,#fff2 30%,#0000 60%,#0003),var(--p)}
+.batt::before,.batt::after{content:"";position:absolute;left:9px;right:9px;border:3px solid #0004;box-shadow:inset 2px 2px #fff4}.batt::before{top:44px;bottom:96px}.batt::after{top:128px;bottom:12px}
+.batt.g{left:0;transform-origin:0 50%}.batt.d{right:0;transform-origin:100% 50%}
+.plaque{position:absolute;left:92px;width:140px;bottom:calc(var(--eb,261px) - 39px);text-align:center}
+.plaque span{display:inline-block;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff8ea;border:2px solid #1a1430;border-radius:7px;padding:1px 10px;font:700 17px/1.25 var(--titre)}
+.plaque span:empty{display:none}
+.hote{position:absolute;bottom:-24px;transform-origin:50% 100%;will-change:transform,opacity}.batt,#moi{will-change:transform}
+.hote.dedans{bottom:4px}
+.etiq{position:absolute;left:162px;bottom:var(--eb,261px);translate:-50% 0;white-space:nowrap;opacity:0;scale:.6;transition:opacity .2s,scale .35s cubic-bezier(.2,.9,.3,1.6)}
+[data-ecran=accueil] .maison.ici .etiq{opacity:1;scale:1}
+.court .plaque{visibility:hidden}.court[data-ecran=accueil] .plaque{visibility:inherit}.court .etiq{left:118px}.court .plaque{left:48px}
+.sol{position:absolute;left:-10px;width:395px;top:0;height:900px;background:linear-gradient(#d9c5a4,#a98a66 340px)}
+#moi{position:absolute;left:4px;bottom:-42px}
+#moi .t,#passant .t{transform-origin:0 100%;transition:scale .45s cubic-bezier(.2,.9,.3,1.5)}
+#passant{position:absolute;left:214px;bottom:-34px;opacity:0;translate:190px 0;transition:translate 1.1s cubic-bezier(.2,.9,.3,1.1),opacity .3s}
+#passant.la{opacity:1;translate:0 0}
+.bulle{position:absolute;left:78%;bottom:92%;background:#fff;border-radius:14px 14px 14px 2px;padding:4px 11px;font:800 17px var(--titre);white-space:nowrap;opacity:0;scale:.4;transform-origin:0 100%;transition:.25s cubic-bezier(.2,.9,.3,1.7)}
+.aboie .bulle{opacity:1;scale:1}
+.ombre{position:absolute;left:14%;right:14%;bottom:-3%;height:11%;border-radius:50%;background:#0004}
+.chien{position:relative}
+.queue{transform-origin:20% 48.75%;will-change:transform;animation:queue var(--vq,.5s) ease-in-out infinite alternate}
+@keyframes queue{from{transform:rotate(-9deg)}to{transform:rotate(17deg)}}
+.corpsb{position:relative}.corpsb>*{position:absolute;left:0;top:0;width:100%}.corpsb>canvas{top:-3.75%}
+.pat,.tib{position:absolute;left:0;top:0;width:100%;height:100%}.pat canvas{position:absolute}
+/* longueur des pattes (--jb) : le pied reste au sol, le corps descend ou monte avec la hanche ; taille de la tête (--tt) */
+.pat{scale:1 var(--jb,1);translate:0 calc((1 - var(--jb,1))*var(--hh))}.corpsb{--bas:calc((1 - var(--jb,1))*42.8%)}.corpsb>:not(.pat){translate:0 var(--bas)}.corpsb>canvas{--bas:calc((1 - var(--jb,1))*40.3%)}
+.tetec{height:100%;scale:var(--tt,1);transform-origin:69% 38.8%}.tetec>*{position:absolute;left:0;top:0;width:100%}.tetec>canvas{top:-3.75%;-webkit-mask:radial-gradient(ellipse 22.9% 28.2% at 79% 21.2%,#000 81%,#0000);mask:radial-gradient(ellipse 22.9% 28.2% at 79% 21.2%,#000 81%,#0000)}
+.saute{animation:saute .62s cubic-bezier(.3,0,.4,1) infinite alternate}@keyframes saute{from{transform:translateY(0) rotate(0)}to{transform:translateY(-17px) rotate(-5deg)}}
+/* balade à deux */
+.lieu{opacity:0;transition:opacity .5s;pointer-events:none}
+#ami{position:absolute;left:176px;bottom:-30px;opacity:0;translate:120px 0;transition:.6s cubic-bezier(.2,.9,.3,1)}
+[data-duo="1"] #ami{opacity:1;translate:0 0}
+[data-duo="1"] #maisons{opacity:0}#maisons{transition:opacity .5s}
+[data-duo="1"][data-lieu=parc] #l-parc,[data-duo="1"][data-lieu=place] #l-place,[data-duo="1"][data-lieu=calme] #l-calme{opacity:1}
+.lueurs{position:absolute;left:-10px;width:395px;pointer-events:none;opacity:0;transition:opacity .8s}
+[data-heure=soir] :is(.lieu,.sol,#pave,#loin,#moi,#ami){filter:brightness(.88) sepia(.22) saturate(1.1) hue-rotate(-10deg)}
+.lueurs{bottom:-64px;height:330px;background:radial-gradient(circle at 60px 72px,#fff3b8 0 9px,#ffd36b88 10px,#ffc44d00 90px),radial-gradient(circle at 330px 72px,#fff3b8 0 9px,#ffd36b88 10px,#ffc44d00 90px),linear-gradient(#2a2036,#2a2036) 57px 82px/6px 220px no-repeat,linear-gradient(#2a2036,#2a2036) 327px 82px/6px 220px no-repeat}[data-heure=soir] .lueurs{opacity:1}
+/* barre du haut */
+#haut{position:absolute;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none;z-index:3}
+#haut button{pointer-events:auto;background:#fffdf8;min-height:44px;padding:0 17px;border-radius:22px;font-weight:650;box-shadow:0 3px 0 #0002}
+#haut>*{transition:translate .25s}#haut.cache>*,#haut.cache [data-a=retour]{translate:0 -90px}#haut.cache>.g{translate:0 0}
+#sonMsg{position:absolute;top:calc(64px + env(safe-area-inset-top));left:14px;max-width:250px;background:#1a1430;color:#fff;border-radius:16px;padding:10px 14px;z-index:4}#sonMsg:empty{display:none}
+#haut .g{display:flex;gap:8px;transition:none}#haut .son{width:44px;padding:0;display:grid;place-items:center;transition:translate .25s}#haut.cache .son{translate:var(--rx,0px) 0}#haut .son svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#haut .son:not(.on){color:var(--gris)}
+#indice{position:absolute;left:50%;translate:-50% 0;background:#1a1430;color:#fff;border-radius:18px;padding:7px 16px;font-weight:600;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+[data-ecran=resultats].neufrue #indice{opacity:1;animation:indice 1.5s ease-in-out infinite alternate}@keyframes indice{from{margin-left:22px}to{margin-left:-22px}}
+/* panneau */
+#panneau{position:absolute;left:8px;right:8px;bottom:8px;max-height:min(68%,560px);overflow-y:auto;overscroll-behavior:contain;background:#fffaf1;border-radius:36px;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 18px 40px -8px #1a143073,0 2px 0 #fff inset;overflow-wrap:anywhere;scrollbar-width:none;z-index:2}
+#panneau::-webkit-scrollbar{display:none}
+#menu{position:absolute;left:0;right:0;bottom:0;z-index:3;display:none;padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:#fffaf1;box-shadow:0 -1px 0 #1a14301a}
+.menu #menu{display:grid;grid-template-columns:repeat(4,1fr)}#menu button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:52px;border-radius:16px;font-size:14px;font-weight:600;color:var(--gris)}#menu svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#menu button{position:relative}#menu .point{position:absolute;top:5px;left:calc(50% + 11px);width:11px;height:11px;border-radius:50%;background:#e0264f;border:2px solid #fffaf1}#menu [aria-current]{color:var(--act)}#menu [aria-current] .plein{fill:currentColor}
+[data-ecran=completer] #panneau{max-height:78%}
+[data-ecran=detail] #panneau{inset:0;max-height:none;border-radius:0;padding:0;background:var(--piece,#333);box-shadow:none}
+[data-ecran=demande] #panneau{max-height:64%}
+.neuf>*{animation:monte .44s cubic-bezier(.2,.9,.25,1.12) backwards}.neuf>*:nth-child(2){animation-delay:.04s}.neuf>*:nth-child(3){animation-delay:.08s}.neuf>*:nth-child(n+4){animation-delay:.12s}
+@keyframes monte{from{opacity:0;transform:translateY(20px)}}
+h1,h2{font-family:var(--titre);font-weight:750;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+h1{font-size:35px}h2{font-size:27px}
+.gris{color:var(--gris);font-size:16px}
+.p,.s{min-height:54px;border-radius:27px;font-weight:650;padding:0 20px;transition:scale .15s,background .2s}.p:active,.s:active,.choix button:active{scale:.96}
+.p{background:linear-gradient(#5560ff,var(--act) 55%);color:#fff;width:100%;box-shadow:0 12px 22px -10px #2b35f5b0,inset 0 1.5px #ffffff70}.p:disabled{background:#e3dace;color:#625b6b;cursor:default;box-shadow:none}
+.s{background:var(--doux);width:100%}
+.lien{min-height:44px;color:var(--encre);text-decoration:underline;text-underline-offset:3px;padding:0 6px;font-weight:550}
+.pied{margin-top:16px;display:grid;gap:9px;justify-items:center}
+.colle{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));margin:10px -20px calc(-18px - env(safe-area-inset-bottom));padding:14px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(#fffaf100,#fffaf1 14px);z-index:2}
+.portrait{color:var(--gris);font-size:16px;min-height:22px}.portrait b{color:var(--encre)}
+.jauge[hidden]{display:none!important}.jauge{display:flex;gap:5px;margin-bottom:12px}.jauge i{height:5px;flex:1;border-radius:3px;background:#1a143022}.jauge i.f{background:var(--encre)}
+.choix{display:grid;gap:8px;margin-top:13px}.choix.deux{grid-template-columns:1fr 1fr}.choix.trois{grid-template-columns:repeat(3,1fr)}
+.choix button{background:#fff;box-shadow:0 1px 0 #1a14301f,0 8px 16px -10px #1a143055,inset 0 0 0 1.5px #1a143012;border-radius:20px;min-height:52px;padding:8px 16px;text-align:left;line-height:1.2;transition:scale .15s,background .2s}.trois button{padding:8px 6px!important;text-align:center!important}
+.choix button[aria-pressed=true]{background:linear-gradient(#5560ff,var(--act) 55%);color:#fff;font-weight:600;box-shadow:0 10px 18px -10px #2b35f5,inset 0 1.5px #ffffff70}
+.robes{display:flex;gap:11px;align-items:center;margin-top:7px}.robes button{width:46px;height:46px;border-radius:50%;border:3px solid #fffaf1;outline:2px solid #1a143030;background:var(--c)}.robes button[aria-pressed=true]{outline:3px solid var(--encre)}
+.appar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;margin-top:14px}.appar .choix{margin-top:7px;gap:6px}.appar .choix button{min-height:46px;padding:6px 12px}
+.leg{font-weight:600;font-size:16px}
+input[type=text]{width:100%;height:56px;border:2.5px solid var(--encre);border-radius:18px;padding:0 17px;margin-top:12px;font-size:20px;background:#fff;user-select:text;-webkit-user-select:text}
+.regle{display:flex;gap:12px;align-items:center;margin-top:4px}.regle .s{width:50px;min-height:50px;padding:0;flex:none;font-size:24px}
+input[type=range]{flex:1;min-width:0;height:48px;accent-color:var(--encre)}
+.kg{font:800 46px/1 var(--titre);letter-spacing:-.04em;margin-top:12px}
+.niv{display:inline-block;font-weight:650;padding:6px 14px;border-radius:20px;font-size:16px;white-space:nowrap}
+.n0{background:#0b7a4b;color:#fff}.n1{background:#ffc22e;color:#331f00}.n2{background:#b3202f;color:#fff}.nx{background:#cfe3f5;color:#12304c}.ne{background:#fff;color:var(--encre);box-shadow:inset 0 0 0 2px var(--encre)}
+.ent{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px}.ent h1{font-size:35px;display:flex;align-items:center;gap:10px}
+.txt{margin:9px 0 14px;min-height:47px}
+.nav{display:flex;gap:9px}.nav .p{flex:1;width:auto;padding:0 10px}.nav .f{width:54px;flex:none;padding:0;font-size:21px}.f:disabled{opacity:.35;cursor:default}
+/* page d'un chien : une pièce éclairée, les têtes devant */
+.duo{position:sticky;top:0;height:min(54vh,430px);overflow:hidden;background:radial-gradient(circle at 74% 8%,#fff8,#fff0 46%),linear-gradient(#0000 40%,#1a143066),var(--f);touch-action:pan-y;--x:0;--y:0}
+.duo .baie{position:absolute;left:50%;top:-34px;width:230px;height:330px;margin-left:-115px;border-radius:115px 115px 0 0;background:linear-gradient(#5fd0e0,#ffe7b0 72%,#ffc56b);box-shadow:inset 0 0 0 11px #fff8ea,inset 14px 16px 26px #0005,0 0 90px 20px #fff3c070;transform:translate(calc(var(--x)*-9px),calc(var(--y)*-5px));transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.duo .rayon{position:absolute;inset:-20%;background:linear-gradient(112deg,#fff0 42%,#fff6c84d 43% 52%,#fff0 53% 57%,#fff6c833 58% 63%,#fff0 64%);transform:translate(calc(var(--x)*14px),0);transition:transform .7s ease-out;pointer-events:none}
+.duo .tt{position:absolute;bottom:38px;width:calc(min(57%,250px)*var(--s,1));padding:0;transform-origin:50% 100%;transition:translate .5s,scale .35s cubic-bezier(.2,.9,.3,1.7);-webkit-tap-highlight-color:transparent}
+.duo .tt:active{scale:1.07}
+.duo .tt.a{left:-2%;z-index:2}.duo .tt.b{right:-2%;bottom:30px}
+.duo .tt>span{display:block;animation:souffle 3.4s ease-in-out infinite alternate}.duo .tt.b>span{animation-delay:-1.7s}
+@keyframes souffle{from{transform:translateY(3px) rotate(-1.3deg)}to{transform:translateY(-4px) rotate(1.3deg)}}
+.duo.v0 .a{rotate:4deg}.duo.v0 .b{rotate:-5deg}
+.duo.v1 .tt,.duo.vx .tt{width:calc(min(50%,220px)*var(--s,1))}
+.duo.v2{background:linear-gradient(#1a143033,#1a143099),var(--f)}.duo.v2 .tt{width:calc(min(50%,220px)*var(--s,1))}.duo.v2 .b{right:-1%;}
+.duo .porte{position:absolute;left:53%;top:-20px;bottom:0;width:27%;z-index:1;background:linear-gradient(90deg,#fff5,#0000 8% 70%,#0006),var(--p);transform:perspective(500px) rotateY(38deg);transform-origin:0 50%;box-shadow:-14px 0 26px #0006}
+.duo .porte::before,.duo .porte::after{content:"";position:absolute;left:16%;right:16%;border:4px solid #0003;box-shadow:inset 3px 3px #fff3,3px 3px #fff2;border-radius:4px}.duo .porte::before{top:14%;height:34%}.duo .porte::after{top:55%;height:36%}
+.face{display:block;position:relative;width:100%;aspect-ratio:240/270}.face>span,.face>span>*{position:absolute;left:0;top:0;width:100%}.face>span{height:100%}.duo .face::before{content:"";position:absolute;inset:16% -9% -4%;border-radius:50%;background:radial-gradient(closest-side,#1a14307a,#1a143000)}
+.duo .tt>span{will-change:transform}
+.duo span[class^=l],.duo .oeil{transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.duo .l0{transform:translate(calc(var(--x)*-3px),calc(var(--y)*-2px))}.duo .l1{transform:translate(calc(var(--x)*4px),calc(var(--y)*3px))}.duo .l2{transform:translate(calc(var(--x)*10px),calc(var(--y)*7px))}.duo .oeil{transform:translate(calc(var(--x)*3.6px),calc(var(--y)*3px))}
+.neuf>.duo{animation:none}.neuf .tt.a{animation:entreg .6s cubic-bezier(.2,.9,.3,1.2) backwards}.neuf .tt.b{animation:entred .6s .08s cubic-bezier(.2,.9,.3,1.2) backwards}
+@keyframes entreg{from{transform:translate(-70%,30%)}}@keyframes entred{from{transform:translate(70%,30%)}}
+.feuille{position:relative;z-index:4;margin-top:-34px;background:#fffaf1;border-radius:36px 36px 0 0;padding:24px 20px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -14px 34px #1a143040}
+.feuille h2{font-size:33px}
+.face:not(.pret),.corpsb:not(.pret){visibility:hidden}
+.cote{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.tu{--ac:#1a143010;background:#fff;border-radius:26px;padding:14px;box-shadow:0 12px 24px -16px #1a143066,inset 0 0 0 1.5px var(--ac);min-width:0}
+.tu.large{grid-column:1/-1}.tu h3{font:650 16px/1.2 Outfit,sans-serif;display:flex;justify-content:space-between;gap:6px}
+.tu.t0{background:#e2f6ea}.tu.t1{background:#fff0c4}.tu.t2{background:#ffe0e1}.tu.tx{background:#e1eefb}
+.mini{display:inline-block;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--b);flex:none;box-shadow:inset 0 -5px 9px #0003,0 3px 6px -2px #0005}.mini .face{width:36px;margin:3px 2px 0}
+.lg{display:flex;align-items:center;gap:9px;margin-top:10px;font-weight:600;font-size:16px;line-height:1.2}
+.piste{position:relative;height:52px;margin:16px 24px 0}.piste::before{content:"";position:absolute;left:-10px;right:-10px;top:21px;height:12px;border-radius:6px;background:linear-gradient(90deg,#8ad7e6,#ffd45c 50%,#ff7a45)}
+.piste .mini{position:absolute;top:2px;width:48px;height:48px;margin-left:-24px;border:3px solid #fff;transition:left .5s}.piste .mini .face{width:39px;margin:3px 1.5px 0}
+.deux2{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-weight:600;font-size:16px;line-height:1.2}.deux2 span:last-child{text-align:right}.tu small{display:block;font:500 14px/1.25 Outfit,sans-serif;color:var(--gris);letter-spacing:0}
+.pese{display:flex;justify-content:space-around;align-items:flex-end;border-bottom:4px solid #1a14301f;padding:4px 0 2px;min-height:86px}.pese>div:last-child .chien{transform:scaleX(-1)}
+.cote .queue,.verre .queue{animation:none;will-change:auto}.mini .paup{animation:none}
+.poids2{text-align:center;display:flex;justify-content:space-around;font:750 25px/1 var(--titre);margin-top:9px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* fiche, photos, quartier */
+:is([data-ecran=fiche],[data-ecran=voisin],[data-ecran=signaler],[data-ecran=carnet],[data-ecran=carte]) #panneau{max-height:78%}:is([data-ecran=jour],[data-ecran=groupe]) #panneau{max-height:70%}
+[data-solo="1"] #ami{opacity:0!important}
+.idee{background:#fff;border-radius:26px;padding:16px;margin-top:12px;box-shadow:0 14px 26px -16px #1a143066}.idee h3{font:750 22px/1.12 var(--titre);letter-spacing:-.02em}.idee p{margin-top:7px}.idee .zone{align-items:flex-start;margin-top:9px;font-weight:500;line-height:1.3}
+.meute{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.meute button{display:flex;align-items:center;gap:8px;min-height:48px;max-width:100%;padding:4px 15px 4px 5px;border-radius:24px;background:#fff;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1.5px #1a14301f}.meute button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--act)}.pied .meute{margin:0;justify-content:center}.meute .plus{padding:4px 17px;color:var(--act)}
+.sorties{list-style:none;padding:0;display:grid;gap:9px;margin-top:12px}.sorties li{background:#fff;border-radius:20px;padding:11px 15px;box-shadow:0 8px 16px -10px #1a143055}.sorties b{display:block;font-weight:650}.copain{display:flex;align-items:center;gap:10px;width:100%;margin-top:9px}.copain b{flex:1;font-weight:650;text-align:left}
+.carte{display:block;width:min(100%,250px);aspect-ratio:4/5;margin:14px auto 0;border-radius:26px;background:var(--doux);box-shadow:0 18px 30px -16px #1a143099}
+.refus{margin-top:8px;font-weight:650;color:#b3202f}.refus:empty,.fait:empty{display:none}.fait{margin-top:10px;font-weight:650;color:#0b6b42}
+.mini img{width:100%;height:100%;object-fit:cover;display:block}
+button.tu{text-align:left;width:100%;font-weight:600;font-size:16px;line-height:1.25;transition:scale .15s}button.tu:active{scale:.97}
+.tu small.dec{color:#6a4a00;margin-top:4px}
+.photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -20px 0;padding:0 20px 6px;scrollbar-width:none}.photos::-webkit-scrollbar{display:none}
+.photo{position:relative;flex:0 0 60%;aspect-ratio:4/3;border-radius:28px;overflow:hidden;scroll-snap-align:center;background:var(--f,#ffd9b8);box-shadow:0 14px 24px -16px #1a143088}.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .face{width:58%;margin:5% auto 0}.photo:only-child{flex-basis:100%}
+.photo button{position:absolute;right:8px;top:8px;min-height:44px;padding:0 14px;border-radius:22px;background:#fffdf8;font-weight:650;font-size:15px}
+label.photo{display:grid;place-items:center;align-content:center;gap:4px;text-align:center;padding:16px;background:#fff;box-shadow:inset 0 0 0 2.5px #1a143040;font-weight:650;cursor:pointer}label.photo b{font:800 40px/1 var(--titre);color:var(--act)}label.photo:not(:only-child){padding:8px;flex-basis:36%;aspect-ratio:auto}label.photo:not(:only-child) .gris{display:none}label.photo:focus-within{outline:3px solid var(--encre);outline-offset:2px}
+.zone{display:inline-flex;align-items:center;gap:6px;min-height:28px;font-weight:600;font-size:16px}.zone svg{flex:none}
+.amis2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.amis2 .s{min-height:48px;padding:4px 8px;font-size:16px;line-height:1.15;background:#fff;box-shadow:inset 0 0 0 1.5px #1a143026}
+.envoi{display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center;margin-top:12px}.envoi .carte{width:100%;margin:0}.envoi p{font-size:15px;line-height:1.3}
+.liens{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin-top:10px}
+.vu{display:flex;gap:12px;align-items:center;background:#fff;border-radius:24px;padding:12px 14px;margin-top:14px;box-shadow:0 12px 24px -16px #1a143066}.vu .mini{width:58px;height:58px}.vu .mini .face{width:52px;margin:4px 3px 0}
+/* vignettes, message et étapes */
+.vign button{display:flex;flex-direction:column;align-items:center;padding:0 0 9px!important;overflow:hidden;font-size:15px}.vign svg,.vign .ciel2{display:block;flex:none;width:100%;height:50px;margin-bottom:7px;overflow:hidden}
+.ciel2{position:relative;background:linear-gradient(#37b9d0,#ffe2a4)}.ciel2::after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:#fff6cf;left:50%;margin-left:-17px;top:12px;box-shadow:0 0 18px 6px #fff6cf90}
+.ciel2.dim{background:linear-gradient(#58c6c4,#ffd27d)}.ciel2.sem{background:linear-gradient(#2b2a78,#a8437f 55%,#ff9a56)}.ciel2.sem::after{top:32px;background:#ffd08a}
+.parle{display:flex;gap:9px;align-items:flex-end;margin-top:8px}.parle .msg{margin:0;font-size:18px;flex:1;border-radius:22px 22px 22px 5px;background:linear-gradient(#5560ff,var(--act) 60%);color:#fff;box-shadow:0 12px 22px -12px #2b35f5}
+.etapes{list-style:none;padding:0;margin-top:14px}.etapes li{position:relative;padding:0 0 16px 38px}.etapes li::before{content:"";position:absolute;left:4px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;border:5px solid var(--act);box-sizing:border-box}.etapes li:not(:last-child)::after{content:"";position:absolute;left:10.500px;top:22px;bottom:-1px;width:3px;border-radius:2px;background:#2b35f533}.etapes b{display:block;font-weight:650}
+.oeil{transition:transform .12s ease-out}.paup{transform-box:fill-box;transform-origin:center;animation:cligne 4.6s infinite}@keyframes cligne{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.avis p{margin-top:9px}.avis p:empty{display:none}.avis p:first-child{font-weight:600}
+fieldset{border:0;padding:0;margin-top:16px;min-width:0}legend{font-weight:650;padding:0}fieldset .choix{margin-top:8px}
+.msg{margin-top:6px;font:600 19px/1.32 var(--titre);letter-spacing:-.01em;background:#fff;border-radius:6px 22px 22px 22px;padding:14px 16px;box-shadow:0 2px 0 #1a14301a}
+#app.menu #panneau{bottom:calc(70px + env(safe-area-inset-bottom));padding-bottom:18px;max-height:calc(76% - 70px)}#app.menu:is([data-ecran=fiche],[data-ecran=carnet],[data-ecran=carte]) #panneau{max-height:calc(84% - 70px)}
+@media(max-height:640px){h1,.ent h1{font-size:29px}h2{font-size:23px}#panneau{padding-top:15px;max-height:72%}.choix button{min-height:46px}.pied{margin-top:12px}.p,.s{min-height:50px}.duo{height:270px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" data-ecran="accueil"><div id="scene"></div><div id="haut"></div><div id="sonMsg" role="status"></div><main id="panneau"></main><nav id="menu"></nav><div id="annonce" class="sr" aria-live="polite"></div></div>
+<script>
+"use strict";
+const de_ = n => (/^(<[^>]*>)*[aeiouy]/i.test(String(n).normalize("NFD")) ? "d’" : "de ") + n; // « d’Atom », « de Rex »
+/* ---------- Règles de compatibilité. Seuils provisoires, à valider par un vétérinaire. ---------- */
+const SEUIL = { ecart: 2, proche: 1.5, grand: 25 };
+// chien : { age:'chiot|jeune|adulte|senior', kg, energie:'calme|joueur|infatigable', social:'aise|timide|reactif', evite:[], sexe:'m|f', ster:'oui|non|nsp', vac:'oui|non|nsp', chaleur:'oui|non|nsp' }
+function gene(a, b) { // ce que a n'aime pas et que b est ; null si on ne sait pas
+  const e = a.evite || [];
+  if (e.includes("grands") && b.kg >= SEUIL.grand) return "grands";
+  if (e.includes("chiots") && b.age === "chiot") return "chiots";
+  if (e.includes("males") && b.sexe === "m") return "males";
+  if (e.includes("femelles") && b.sexe === "f") return "femelles";
+  if ((e.includes("males") || e.includes("femelles")) && !b.sexe) return null;
+  return "";
+}
+function comparer(a, b) {
+  const stop = [], attention = [], conseils = [], manque = new Set(), plus = [];
+  for (const [x, y] of [[a, b], [b, a]]) {
+    if (x.vac === "non" || (x.age === "chiot" && x.vac === "nsp")) stop.push({ k: x.vac === "nsp" ? "chiotNsp" : x.age === "chiot" ? "chiotVac" : "vac", x, y });
+    else if (x.vac !== "oui") manque.add(x.age === "chiot" ? "vacChiot" : "vac");
+    if (x.sexe === "f" && x.ster !== "oui") {
+      if (x.chaleur === "oui") stop.push({ k: "chaleur", x, y });
+      else if (x.ster && x.chaleur !== "non") manque.add("chaleur");
+    }
+    const g = gene(x, y);
+    if (g === null) manque.add("sexe");
+    else if (g) stop.push({ k: "gene", g, x, y });
+  }
+  if (a.social === "reactif" && b.social === "reactif") stop.push({ k: "deuxReactifs", x: a, y: b });
+  if (!a.sexe || !b.sexe) manque.add("sexe");
+  if (!a.ster || !b.ster || a.ster === "nsp" || b.ster === "nsp") manque.add("ster");
+  if (a.sexe && b.sexe && a.sexe !== b.sexe && a.ster !== "oui" && b.ster !== "oui") attention.unshift({ k: "portee", x: a, y: b });
+  const r = Math.max(a.kg, b.kg) / Math.min(a.kg, b.kg);
+  for (const [x, y] of [[a, b], [b, a]]) if (x.social === "reactif") attention.push({ k: "reactif", x, y });
+  if (r >= SEUIL.ecart) attention.push(a.kg > b.kg ? { k: "poids", x: a, y: b } : { k: "poids", x: b, y: a });
+  for (const [x, y] of [[a, b], [b, a]]) if (x.social === "timide") conseils.push({ k: "timide", x, y });
+  const en = [a.energie, b.energie];
+  if (en.includes("calme") && en.includes("infatigable")) attention.push(a.energie === "calme" ? { k: "energie", x: a, y: b } : { k: "energie", x: b, y: a });
+  if (a.energie === b.energie) plus.push("energie");
+  if (r < SEUIL.proche) plus.push("gabarit");
+  if (a.age === b.age) plus.push("age");
+  if (a.social === "aise" && b.social === "aise") plus.push("aise");
+  if (!stop.length && !attention.length && !plus.length && !manque.size) conseils.unshift({ k: "rien", x: a, y: b });
+  // un chiot dont on ignore les vaccins : rien d'autre ne compte tant que ce n'est pas su
+  if (manque.has("vacChiot") && !stop.length) { attention.length = 0; conseils.length = 0; plus.length = 0; }
+  const niveau = stop.length ? "2" : attention.length ? "1" : manque.size ? "x" : plus.length ? "0" : "e";
+  const points = stop.length ? stop : [...attention, ...conseils];
+  return { niveau, points, point: points[0] || null, plus: plus.slice(0, 2), communs: plus, manque: [...manque] };
+}
+
+/* ---------- Textes ---------- */
+const T = {
+fr: {
+  autre: "Português", retour: "Retour", menu: "Menu", onglets: ["La rue", "Balade", "Carnet", "Sa fiche"], nePasGarder: "Ne pas garder", mesChiens: "Mes chiens", gardeTous: "Tes chiens sont gardés sur ce téléphone, sans les photos.", surTous: "Oublier tous tes chiens en quittant ?", plusChien: "+ Ajouter un chien", effacerUn: n => `Effacer ${n}`, surUn: n => `Effacer ${n} pour toujours ?`, sonOn: "Couper la musique", sonOff: "Mettre la musique", sonNon: "La musique ne charge pas. Réessaie plus tard.", suite: "Continuer", sur: (a, b) => `Question ${a} sur ${b}`,
+  h1: "Trouve le bon copain pour ton chien", intro: "On t’explique pourquoi deux chiens peuvent s’entendre, et à quoi faire attention. On ne te demande pas ton adresse.",
+  go: "Présenter mon chien", sans: "Essai sans compte : sa fiche reste sur ton téléphone. Les chiens de la rue sont inventés, sauf ceux que tu ajoutes.",
+  qnom: "Comment s’appelle ton chien ?", qage: "Quel est son âge ?", qkg: "Quel est son poids, à peu près ?", qenergie: "En promenade, ton chien…", qsocial: "Quand ton chien en croise un autre…", qevite: "Qu’est-ce que ton chien n’aime pas ?", plusieurs: "Plusieurs réponses possibles.",
+  age: { chiot: "Moins d’un an", jeune: "1 à 2 ans", adulte: "3 à 7 ans", senior: "8 ans et plus" },
+  energie: { calme: "Aime le calme", joueur: "Aime jouer", infatigable: "Ne se fatigue jamais" },
+  social: { aise: "Tout se passe bien", timide: "Il lui faut du temps", reactif: "Aboie ou tire sur la laisse" },
+  evite: { grands: "Les grands chiens", chiots: "Les chiots", males: "Les mâles", femelles: "Les femelles", bruit: "Le bruit", rien: "Rien de tout ça" },
+  pAge: { chiot: "moins d’un an", jeune: "1 à 2 ans", adulte: "3 à 7 ans", senior: "8 ans et plus" },
+  pEnergie: { calme: "Aime le calme", joueur: "Aime jouer", infatigable: "Déborde d’énergie" },
+  pSocial: { aise: "à l’aise avec les autres", timide: "prend son temps avec les autres", reactif: "réagit vite face aux autres" },
+  pEvite: "N’aime pas : ", voir: "Voir ses copains possibles",
+  resH: n => `Qui pour ${n} ?`,
+  niv: { 0: "Bon accord", 1: "Prudence", 2: "Déconseillé", x: "À préciser", e: "À essayer" },
+  plus: { energie: "Même énergie", gabarit: "tailles proches", age: "âges proches", aise: "à l’aise avec les autres" },
+  moins: "Un kilo de moins", plusKg: "Un kilo de plus", toucher: "Règle le poids pour continuer.", aConfirmer: (a, b, m) => `${a} n’aime pas les ${m ? "mâles" : "femelles"} : dis-nous le sexe ${de_(b)}.`, bilan: "Vaccins à jour et stérilisation faite, d’après les maîtres.", carnet: "Avant la balade, demande à voir le carnet de vaccins.", compris: "J’ai compris", erreur: "Corriger une erreur", apres: "Reviens quand le vétérinaire a donné son accord.", aucun: "Aucun de nos exemples ne convient.", fiche: n => `Modifier la fiche ${de_(n)}`, calme: "Choisissez un endroit calme.",
+  manque: l => `Il manque : ${l}.`, m: { vac: "les vaccins", vacChiot: "ses vaccins, qui doivent être complets avant toute rencontre à cet âge", ster: "la stérilisation", sexe: "le sexe", chaleur: "les chaleurs" },
+  pt: {
+    vac: (x, y) => `Les vaccins ${de_(x)} ne sont pas à jour. Vois d’abord un vétérinaire.`,
+    chiotVac: x => `${x} est jeune et ses vaccins ne sont pas complets. Attends l’accord du vétérinaire.`,
+    chiotNsp: x => `${x} est jeune et on ne sait pas si ses vaccins sont complets. Demande d’abord à ton vétérinaire.`,
+    chaleur: x => `${x} est en chaleur. Attends la fin avant une rencontre.`,
+    deuxReactifs: (x, y) => `${x} et ${y} réagissent vite. Mieux vaut chercher un chien plus posé.`,
+    portee: (x, y) => `${x} et ${y} pourraient avoir une portée. Gardez-les toujours en laisse et parlez-en à un vétérinaire.`,
+    reactif: x => `${x} réagit vite. Commencez de loin, en laisse, et avancez doucement.`,
+    timide: x => `${x} a besoin de temps. Commencez par marcher ensemble, en laisse.`,
+    poids: (x, y) => `${x} pèse bien plus que ${y}. Surveillez le jeu de près.`,
+    energie: (x, y) => `${x} aime le calme, ${y} beaucoup moins. Prévoyez une rencontre courte.`,
+    rien: () => "Peu de points communs. Une courte balade suffira pour voir."
+  },
+  gene: { grands: (x, y) => `${x} n’aime pas les grands chiens, et ${y} en est un.`, chiots: (x, y) => `${x} n’aime pas les chiots, et ${y} a moins d’un an.`, males: (x, y) => `${x} n’aime pas les mâles, et ${y} en est un.`, femelles: (x, y) => `${x} n’aime pas les femelles, et ${y} en est une.` },
+  et: "et", voirDeux: "Voir", l: { energie: "Énergie", kg: "Poids", social: "Avec les autres", age: "Âge", ster: "Stérilisation", vac: "Vaccins à jour", sexe: "Sexe", evite: "N’aime pas" },
+  c: { oui: "Oui", non: "Non", nsp: "À préciser" },
+  declare: "Ce sont les maîtres qui déclarent ces informations. L’appli ne les a pas vérifiées.",
+  proposer: "Proposer une balade", completer: n => `Compléter la fiche ${de_(n)}`,
+  cH: n => `Encore quelques détails sur ${n}`, cP: n => `Ces réponses servent à éviter les maladies, les portées imprévues et les tensions : certains chiens n’aiment pas les mâles ou les femelles.`,
+  sexe: "Sexe", mf: { m: "Mâle", f: "Femelle" }, ster: "Stérilisation faite", vac: "Vaccins à jour", chal: "En chaleur en ce moment", onn: { oui: "Oui", non: "Non", nsp: "Je ne sais pas" },
+  resultat: "Voir le résultat", encore: "Il manque encore une réponse sûre. Ton vétérinaire peut te la donner.", modifier: "Modifier les réponses",
+  dH: "Ton invitation", dP: n => `Le maître ${de_(n)} recevrait ce message :`, quand: "Quand ?", ou: "Où ?", Q: { sam: "Samedi matin", dim: "Dimanche matin", sem: "Un soir de semaine" }, O: { parc: "Au parc", place: "Sur une place", calme: "Dans une rue calme" }, q: { sam: "samedi matin", dim: "dimanche matin", sem: "un soir de semaine, avant la nuit," }, o: { parc: "au parc", place: "sur une place", calme: "dans une rue calme" }, voirSuite: "Voir la suite", sH: "Et après ?", sL: n => [["En attente", `Tu vois que ta demande est partie. Tu peux l’annuler à tout moment.`], [`Si le maître ${de_(n)} accepte`, "Vous vous écrivez dans l’appli pour fixer l’heure et l’endroit. Ton numéro reste caché."], ["Si c’est non, ou sans réponse", "On te le dit simplement, et tu peux proposer une balade à un autre chien."], ["Après la balade", "Tu dis en privé comment ça s’est passé, et la fiche de ton chien devient plus juste."]], sur1: "Tout effacer et recommencer ?",
+  msg: (a, b, q, o) => `« Bonjour ! ${a} aimerait rencontrer ${b}. On se retrouve ${q} ${o}, les deux en laisse ? »`,
+  rien: "Ceci est un essai : l’appli n’envoie rien toute seule.", autres: "Voir les autres chiens", recom: "Recommencer",
+  jour: "Balade du jour", jourH: n => `La balade du jour ${de_(n)}`, fini: "C’est fait", autreIdee: "Une autre idée", minutes: m => `Environ ${m} minutes, à son rythme.`, commentH: "Comment ça s’est passé ?", humeur: { bien: "Bien", moyen: "Moyen", dur: "Difficile" },
+  apresH: { bien: "Noté dans son carnet.", moyen: "Noté. Demain, on change d’idée.", dur: "Noté. Demain, on propose plus calme." }, dejaFait: "La balade d’aujourd’hui est dans son carnet.",
+  villeH: "Où vous promenez-vous ?", villeP: "La balade du jour marche partout. À Fortaleza, on connaît déjà quelques lieux précis.", ville: { fortaleza: "À Fortaleza", ailleurs: "Dans une autre ville" }, changerVille: "Changer de ville",
+  lieuF: { parc: "Parque do Cocó, côté pelouses. Les chiens sont interdits sur les sentiers.", place: "Parque Bisão, à la Beira-Mar : un espace pour chiens y a ouvert en 2023.", calme: "Une rue calme de ton quartier." }, lieuA: { parc: "Un parc où les chiens sont admis.", place: "Une place avec un banc.", calme: "Une rue calme de ton quartier." },
+  chaud: { fortaleza: "Tôt le matin ou en fin d’après-midi. ", ailleurs: "S’il fait chaud, évite le milieu de la journée. " }, sol: "Sol trop chaud pour ta main ? Trop chaud pour ses pattes.", loi: "À Fortaleza, la loi demande collier et muselière aux chiens moyens et grands.",
+  maisonH: "Aujourd’hui, on joue à la maison", maisonP: "Cache trois friandises dans une pièce et laisse son nez les trouver.", santeDabord: n => `Avant de sortir, dis-nous si les vaccins ${de_(n)} sont à jour.`,
+  carnet2: "Son carnet", carnetH: n => `Le carnet ${de_(n)}`, semaine: n => n ? `${n} balade${n > 1 ? "s" : ""} cette semaine.` : "Aucune balade notée cette semaine. Rien ne presse.", carnetVide: "Sa première balade apparaîtra ici.", copainsH: "Ses copains", garder: "Garder sur ce téléphone", garderP: "Pour l’instant, tout s’efface quand tu fermes. Tu peux garder sa fiche, son carnet et ses copains, sur ce téléphone seulement et sans les photos.", garde: "Gardé sur ce téléphone, sans les photos.", plusGarder: "Ne plus garder", pasGarde: "Ce navigateur ne permet pas de garder la fiche.",
+  groupe: "Balade de groupe", groupeH: "Et si on marchait à plusieurs ?", groupeQ: { fortaleza: "Le samedi, 7 h", ailleurs: "Le dimanche, 10 h" }, groupeO: { fortaleza: "Parque do Cocó, côté pelouses", ailleurs: "Au parc que vous choisirez ensemble" }, groupeP: "Propose à tes amis le même rendez-vous chaque semaine. Tous en laisse, et chacun vient quand il veut.", groupeEx: "C’est une proposition : personne ne l’organise encore. Mets-toi d’accord avec les autres avant d’y aller.", groupeNon: n => `${n} réagit vite avec les autres. Commence plutôt par une balade à deux.`, inviter: "Inviter des amis", noter: "Noter dans son carnet", note: "C’est dans son carnet", dansJ: n => n === 0 ? "Aujourd’hui" : n === 1 ? "Demain" : `Dans ${n} jours`,
+  groupeMsg: v => v === "fortaleza" ? "Une balade avec nos chiens samedi à 7 h, au Parque do Cocó, côté pelouses, ça te dit ? Tous en laisse." : "Une balade avec nos chiens dimanche à 10 h, ça te dit ? Dans quel parc ? Tous en laisse.", alors: "Alors, cette balade de groupe ?", pasCette: "Pas cette fois",
+  rueCalme: "On reste dans une rue calme tant que sa fiche santé n’est pas complète et sûre.", corriger: "Changer ma réponse", invitUn: "Inviter un ami", siCode: "Si le code n’est pas arrivé avec l’image, touche « Copier le message » et colle-le.",
+  groupeEvite: n => `${n} n’aime pas certains chiens, et un groupe ne se choisit pas. Commence plutôt par une balade à deux.`, groupeChal: n => `Vérifie d’abord avec un vétérinaire si ${n} est en chaleur.`,
+  codeBloque: n => `Tu as bloqué ${n}. Débloque ce chien dans la fiche du tien, puis recommence.`, codeVieux: "Ce code est plus ancien que celui que tu as déjà.",
+  dPA: n => `Envoie ce message au maître ${de_(n)} :`, sLA: [["Vous vous répondez directement", "Par WhatsApp ou autrement. L’appli ne voit pas votre conversation."], ["Avant d’y aller", "Choisissez un lieu public, et gardez les chiens en laisse au début."]], bloquerA: "Ce chien disparaît de ta rue et ses réponses s’effacent d’ici. Son maître garde le message que tu lui as envoyé.",
+  manqueA: n => `Il manque des réponses sur la santé ${de_(n)}. Demande-les à son maître.`, demander: "Demander à son maître", demandeMsg: n => `Pour savoir si nos chiens peuvent se rencontrer, il me manque la santé ${de_(n)} : vaccins, stérilisation, sexe et, pour une femelle, chaleurs. Tu peux compléter sa fiche et me renvoyer sa carte ?`,
+  tAttend: n => `${n} t’attend dans la rue. Et ton chien ?`, invente: "exemple inventé", finChal: "Reviens quand ses chaleurs sont finies.", pasEncore: "Pas encore de balade",
+  carte: "Sa carte", carteH: n => `La carte ${de_(n)}`, carteT: n => `${n} cherche un copain`, carteP: "Le message contient un code avec son prénom et ses réponses, dont son sexe, ses vaccins, sa stérilisation et ses chaleurs. Ni photo, ni quartier.", partager: "Partager", copier: "Copier le message", copie: "Copié. Colle-le dans WhatsApp.", pasCopie: "Copie ce message à la main :", carteMsg: (n, c) => `Voici ${n}, qui cherche un copain. Pour voir si nos chiens s’entendraient, ouvre l’appli${LIEN && " " + LIEN}, touche « J’ai un code » et colle ce message. Puis envoie-moi le code du tien ! ${c}`,
+  code: "J’ai un code", codeH: "Colle le message reçu", codeP: "On ajoute ce chien à ta rue et on te dit s’il s’entendrait avec le tien.", ajouterChien: "Ajouter ce chien", codeNon: "On ne trouve pas de code complet. Copie tout le message et recommence.", codeMien: "C’est le code de ton chien. Il te faut celui d’un ami.", codePlein: "Six copains au plus. Retires-en un d’abord.",
+  rangAmi: j => `Ajouté avec un code. Réponses du ${j}.`, ami: "Distance inconnue", dessinAmi: n => `${n} est dessiné d’après les réponses de son maître. Le code ne contient pas de photo.`, declAmi: (n, j) => `${n} a été ajouté avec un code. Réponses du ${j}.`, oublier: "Retirer ce chien", invitA: "Envoyer ce message", retrouver: n => `Retrouver ${n}`, autreChien: "Effacer et recommencer",
+  nomRobe: "Changer son nom ou son dessin", ficheH: n => `La fiche ${de_(n)}`, ajout: "Ajouter ses photos", ajoutP: "Cinq au plus. Évite les visages, ta maison et les plaques.", photoNon: n => n > 1 ? `${n} photos ne s’ouvrent pas. Essaie avec d’autres.` : "Une photo ne s’ouvre pas. Essaie avec une autre.", photoTrop: n => `Cinq photos au plus : ${n} n’${n > 1 ? "ont" : "a"} pas été ajoutée${n > 1 ? "s" : ""}.`, prepare: "Tes photos se préparent…", retirer: "Retirer", photoDe: (n, i) => `Photo ${i} ${de_(n)}`, local: "Dans cet essai, tes photos restent sur ce téléphone et s’effacent quand tu quittes.",
+  quartier: "Quartier", pasRue: "Écris seulement le nom du quartier, sans rue ni numéro.", qQuartier: "Dans quel quartier vit ton chien ?", quartierP: "Le quartier seulement, jamais la rue ni le numéro. Les autres voient une distance approximative, comptée de quartier à quartier.", mettreQ: "Ajoute ton quartier", race: "Race ou mélange", qRace: "Quelle est sa race ?", raceP: "« Sans race » ou « je ne sais pas », c’est très bien aussi. La race ne change jamais l’avis.", ajouter: "À ajouter", garder1: "Enregistrer",
+  zone: ["Dans ton quartier", "Quartier voisin", "À 3 km environ", "À plus de 5 km"], zoneEx: "Distance inventée pour l’exemple.",
+  voirFiche: n => `Voir la fiche ${de_(n)}`, dessin: n => `${n} est un exemple, donc un dessin. Ici, tu verrais ses vraies photos.`, dec: "déclaré, pas vérifié",
+  probleme: "Signaler ou bloquer", probH: n => `Un problème avec ${n} ?`, bloquer: n => `Bloquer ${n}`, bloquerP: "Une fois ce chien bloqué, vous ne pourrez plus vous voir ni vous écrire. Son maître ne sera pas prévenu.",
+  signalP: "Dis-nous ce qui ne va pas :", motif: { faux: "La fiche ou les photos sont fausses", mien: "Ce sont mes photos ou mon chien", vente: "On propose une vente ou une saillie", argent: "On me demande de l’argent", menace: "Je me sens en danger", accident: "Un chien a été blessé" }, envoyer: "Signaler",
+  signaleH: "Merci, c’est noté", signaleP: "Ceci est un essai : rien n’est envoyé. Dans la vraie appli, une personne lirait ton signalement, et le maître ne saurait pas qu’il vient de toi.", urgence: { menace: "Si tu es en danger maintenant, appelle la police (190).", accident: "Occupe-toi d’abord du chien : appelle un vétérinaire." },
+  bloque: n => `Tu ne verras plus ${n}.`, annuler: "Annuler", vide: "Il n’y a plus aucun chien à te montrer.", bloquesH: "Chiens bloqués", debloquer: n => `Débloquer ${n}`, verra: n => `Le maître ${de_(n)} verrait :`, sansPhoto: "Sans photo pour l’instant", maFiche: "Compléter",
+  scene: "Une rue colorée où les chiens sortent de chez eux", robe: "Sa couleur", robes: ["Caramel", "Brun", "Blanc", "Gris", "Noir"], oreilles: "Ses oreilles", O2: { t: "Tombantes", d: "Dressées" }, rang: (i, n) => `Exemple ${i} sur ${n}. Ce chien n’existe pas.`, exemple: n => `${n} est un exemple inventé pour cet essai.`, rienDit: "Rien de signalé", enChal: "Femelle, en chaleur", avant: "Maison précédente", ensuite: "Maison suivante", glisse: "Fais glisser la rue", aboie: "Ouaf !", mien: "Ton chien", deuxTimides: (a, b) => `${a} et ${b} ont besoin de temps. Commencez par marcher ensemble, en laisse.`
+},
+pt: {
+  autre: "Français", retour: "Voltar", menu: "Menu", onglets: ["A rua", "Passeio", "Diário", "Ficha"], nePasGarder: "Não guardar", mesChiens: "Meus cachorros", gardeTous: "Seus cachorros estão guardados neste celular, sem as fotos.", surTous: "Esquecer todos os cachorros ao sair?", plusChien: "+ Adicionar cachorro", effacerUn: n => `Apagar ${n}`, surUn: n => `Apagar ${n} para sempre?`, sonOn: "Desligar a música", sonOff: "Ligar a música", sonNon: "A música não carregou. Tente mais tarde.", suite: "Continuar", sur: (a, b) => `Pergunta ${a} de ${b}`,
+  h1: "Encontre o amigo certo para o seu cachorro", intro: "A gente explica por que dois cachorros podem se dar bem e no que prestar atenção. A gente não pede seu endereço.",
+  go: "Apresentar meu cachorro", sans: "Teste sem cadastro: a ficha fica no seu celular. Os cachorros da rua são inventados, menos os que você adicionar.",
+  qnom: "Qual é o nome do seu cachorro?", qage: "Qual é a idade?", qkg: "Qual é o peso, mais ou menos?", qenergie: "No passeio, seu cachorro…", qsocial: "Quando seu cachorro encontra outro…", qevite: "Do que seu cachorro não gosta?", plusieurs: "Pode marcar mais de uma.",
+  age: { chiot: "Menos de 1 ano", jeune: "1 a 2 anos", adulte: "3 a 7 anos", senior: "8 anos ou mais" },
+  energie: { calme: "Gosta de calma", joueur: "Gosta de brincar", infatigable: "Não cansa nunca" },
+  social: { aise: "Fica à vontade", timide: "Precisa de tempo", reactif: "Late ou puxa a guia" },
+  evite: { grands: "Cães grandes", chiots: "Filhotes", males: "Machos", femelles: "Fêmeas", bruit: "Barulho", rien: "Nada disso" },
+  pAge: { chiot: "menos de 1 ano", jeune: "1 a 2 anos", adulte: "3 a 7 anos", senior: "8 anos ou mais" },
+  pEnergie: { calme: "Gosta de calma", joueur: "Gosta de brincar", infatigable: "Tem energia de sobra" },
+  pSocial: { aise: "fica à vontade com outros cachorros", timide: "leva um tempo com outros cachorros", reactif: "reage rápido a outros cachorros" },
+  pEvite: "Não gosta de: ", voir: "Ver possíveis amigos",
+  resH: n => `Quem combina com ${n}?`,
+  niv: { 0: "Combinam bem", 1: "Atenção", 2: "Não recomendado", x: "Falta confirmar", e: "Vale tentar" },
+  plus: { energie: "Mesma energia", gabarit: "tamanhos parecidos", age: "idades próximas", aise: "à vontade com outros cachorros" },
+  moins: "Um quilo a menos", plusKg: "Um quilo a mais", toucher: "Ajuste o peso para continuar.", aConfirmer: (a, b, m) => `${a} não gosta de ${m ? "machos" : "fêmeas"}: informe o sexo de ${b}.`, bilan: "Vacinas em dia e castração feita, segundo os tutores.", carnet: "Antes do passeio, peça para ver a carteira de vacinação.", compris: "Entendi", erreur: "Corrigir um erro", apres: "Volte quando o veterinário liberar.", aucun: "Nenhum dos nossos exemplos combina.", fiche: n => `Mudar a ficha de ${n}`, calme: "Escolham um lugar tranquilo.",
+  manque: l => `Falta informar: ${l}.`, m: { vac: "as vacinas", vacChiot: "as vacinas, que precisam estar completas antes de qualquer encontro nessa idade", ster: "a castração", sexe: "o sexo", chaleur: "o cio" },
+  pt: {
+    vac: x => `As vacinas de ${x} não estão em dia. Fale antes com um veterinário.`,
+    chiotVac: x => `${x} ainda não completou as vacinas. Espere a liberação do veterinário.`,
+    chiotNsp: x => `${x} é filhote e não se sabe se as vacinas estão completas. Pergunte antes ao veterinário.`,
+    chaleur: x => `${x} está no cio. Espere passar antes de um encontro.`,
+    deuxReactifs: (x, y) => `${x} e ${y} reagem rápido. Melhor procurar um cachorro mais tranquilo.`,
+    portee: (x, y) => `${x} e ${y} podem ter filhotes. Mantenham os dois sempre na guia e falem com um veterinário.`,
+    reactif: x => `${x} reage rápido. Comecem de longe, na guia, e se aproximem devagar.`,
+    timide: x => `${x} precisa de tempo. Comecem caminhando juntos, na guia.`,
+    poids: (x, y) => `${x} pesa bem mais que ${y}. Fiquem de olho na brincadeira.`,
+    energie: (x, y) => `${x} prefere sossego, ${y} nem tanto. Prefiram um encontro curto.`,
+    rien: () => "Poucos pontos em comum. Um passeio curto já mostra se dá certo."
+  },
+  gene: { grands: (x, y) => `${x} não gosta de cachorros grandes, e ${y} é grande.`, chiots: (x, y) => `${x} não gosta de filhotes, e ${y} tem menos de 1 ano.`, males: (x, y) => `${x} não gosta de machos, e ${y} é macho.`, femelles: (x, y) => `${x} não gosta de fêmeas, e ${y} é fêmea.` },
+  et: "e", voirDeux: "Ver", l: { energie: "Energia", kg: "Peso", social: "Com outros cachorros", age: "Idade", ster: "Castração", vac: "Vacinas em dia", sexe: "Sexo", evite: "Não gosta de" },
+  c: { oui: "Sim", non: "Não", nsp: "A confirmar" },
+  declare: "Quem informa esses dados são os tutores. O app não verificou.",
+  proposer: "Propor um passeio", completer: n => `Completar a ficha de ${n}`,
+  cH: n => `Só mais alguns detalhes sobre ${n}`, cP: n => `Essas respostas ajudam a evitar doenças, ninhadas inesperadas e brigas: alguns cachorros não gostam de machos ou de fêmeas.`,
+  sexe: "Sexo", mf: { m: "Macho", f: "Fêmea" }, ster: "Castração feita", vac: "Vacinas em dia", chal: "No cio agora", onn: { oui: "Sim", non: "Não", nsp: "Não sei" },
+  resultat: "Ver o resultado", encore: "Ainda falta uma resposta certa. Seu veterinário pode ajudar.", modifier: "Mudar as respostas",
+  dH: "Seu convite", dP: n => `O tutor de ${n} receberia esta mensagem:`, quand: "Quando?", ou: "Onde?", Q: { sam: "Sábado de manhã", dim: "Domingo de manhã", sem: "Fim de tarde, dia de semana" }, O: { parc: "No parque", place: "Em uma praça", calme: "Em uma rua tranquila" }, q: { sam: "no sábado de manhã", dim: "no domingo de manhã", sem: "em um fim de tarde durante a semana" }, o: { parc: "no parque", place: "em uma praça", calme: "em uma rua tranquila" }, voirSuite: "Ver o que vem depois", sH: "E depois?", sL: n => [["Aguardando", "Você vê que o convite foi enviado e pode cancelar quando quiser."], [`Se o tutor de ${n} aceitar`, "Vocês conversam no app para combinar a hora e o lugar. Seu número fica escondido."], ["Se não aceitar ou não responder", "A gente avisa, e você pode convidar outro cachorro."], ["Depois do passeio", "Você conta em particular como foi, e a ficha do seu cachorro fica mais precisa."]], sur1: "Apagar tudo e recomeçar?",
+  msg: (a, b, q, o) => `“Oi! ${a} quer conhecer ${b}. Vamos nos encontrar ${q} ${o}, com os dois na guia?”`,
+  rien: "Isto é um teste: o app não envia nada sozinho.", autres: "Ver os outros cachorros", recom: "Recomeçar",
+  jour: "Passeio do dia", jourH: n => `O passeio do dia de ${n}`, fini: "Já fizemos", autreIdee: "Outra ideia", minutes: m => `Uns ${m} minutos, no ritmo do cachorro.`, commentH: "Como foi?", humeur: { bien: "Bom", moyen: "Mais ou menos", dur: "Difícil" },
+  apresH: { bien: "Anotado no diário.", moyen: "Anotado. Amanhã a ideia muda.", dur: "Anotado. Amanhã vem algo mais calmo." }, dejaFait: "O passeio de hoje já está no diário.",
+  villeH: "Onde vocês passeiam?", villeP: "O passeio do dia funciona em qualquer lugar. Em Fortaleza, já conhecemos alguns lugares.", ville: { fortaleza: "Em Fortaleza", ailleurs: "Em outra cidade" }, changerVille: "Mudar de cidade",
+  lieuF: { parc: "Parque do Cocó, na área do gramado. Cachorros são proibidos nas trilhas.", place: "Parque Bisão, na Beira-Mar: um espaço para cachorros abriu lá em 2023.", calme: "Uma rua tranquila do seu bairro." }, lieuA: { parc: "Um parque que aceite cachorros.", place: "Uma praça com banco.", calme: "Uma rua tranquila do seu bairro." },
+  chaud: { fortaleza: "De manhã cedo ou no fim da tarde. ", ailleurs: "Se fizer calor, evite o meio do dia. " }, sol: "Chão quente demais para a sua mão? Para as patas também.", loi: "Em Fortaleza, a lei pede coleira e focinheira para cães médios e grandes.",
+  maisonH: "Hoje a brincadeira é em casa", maisonP: "Esconda três petiscos em um cômodo e deixe o faro trabalhar.", santeDabord: n => `Antes de sair, conte se as vacinas de ${n} estão em dia.`,
+  carnet2: "Diário", carnetH: n => `O diário de ${n}`, semaine: n => n ? `${n} passeio${n > 1 ? "s" : ""} nesta semana.` : "Nenhum passeio anotado nesta semana. Sem pressa.", carnetVide: "O primeiro passeio vai aparecer aqui.", copainsH: "Amigos", garder: "Guardar neste celular", garderP: "Por enquanto, tudo se apaga quando você fecha. Você pode guardar a ficha, o diário e os amigos, só neste celular e sem as fotos.", garde: "Guardado neste celular, sem as fotos.", plusGarder: "Não guardar mais", pasGarde: "Este navegador não permite guardar a ficha.",
+  groupe: "Passeio em grupo", groupeH: "Que tal um passeio em grupo?", groupeQ: { fortaleza: "Sábado, 7h", ailleurs: "Domingo, 10h" }, groupeO: { fortaleza: "Parque do Cocó, na área do gramado", ailleurs: "No parque que vocês escolherem" }, groupeP: "Proponha aos amigos o mesmo encontro toda semana. Todos na guia, e cada um vai quando quiser.", groupeEx: "É uma proposta: ninguém organiza ainda. Combine com os outros antes de ir.", groupeNon: n => `${n} reage rápido a outros cachorros. Melhor começar com um passeio a dois.`, inviter: "Convidar amigos", noter: "Anotar no diário", note: "Está no diário", dansJ: n => n === 0 ? "Hoje" : n === 1 ? "Amanhã" : `Em ${n} dias`,
+  groupeMsg: v => v === "fortaleza" ? "Vamos passear com os cachorros no sábado às 7h, no gramado do Parque do Cocó? Todos na guia." : "Vamos passear com os cachorros no domingo às 10h? Em qual parque? Todos na guia.", alors: "E aí, como foi o passeio em grupo?", pasCette: "Não fomos desta vez",
+  rueCalme: "Melhor ficar em uma rua tranquila até a ficha de saúde estar completa e certa.", corriger: "Mudar minha resposta", invitUn: "Convidar um amigo", siCode: "Se o código não chegou com a imagem, toque em “Copiar a mensagem” e cole.",
+  groupeEvite: n => `${n} não gosta de certos cachorros, e em grupo não dá para escolher. Melhor começar com um passeio a dois.`, groupeChal: n => `Confirme antes com um veterinário se ${n} está no cio.`,
+  codeBloque: n => `Você bloqueou ${n}. Desbloqueie na ficha do seu cachorro e tente de novo.`, codeVieux: "Este código é mais antigo do que o que você já tem.",
+  dPA: n => `Envie esta mensagem ao tutor de ${n}:`, sLA: [["Vocês conversam direto", "Pelo WhatsApp ou de outro jeito. O app não vê a conversa."], ["Antes de ir", "Escolham um lugar público e mantenham os cachorros na guia no começo."]], bloquerA: "Este cachorro sai da sua rua e as respostas dele são apagadas daqui. O tutor continua com a mensagem que você enviou.",
+  manqueA: n => `Faltam respostas sobre a saúde de ${n}. Peça ao tutor.`, demander: "Pedir ao tutor", demandeMsg: n => `Para saber se nossos cachorros podem se encontrar, falta a saúde de ${n}: vacinas, castração, sexo e, se for fêmea, cio. Você pode completar a ficha e me mandar o cartão de novo?`,
+  tAttend: n => `${n} já está esperando na rua. E o seu cachorro?`, invente: "exemplo inventado", finChal: "Volte quando o cio acabar.", pasEncore: "Nenhum passeio ainda",
+  carte: "Cartão", carteH: n => `O cartão de ${n}`, carteT: n => `${n} procura um amigo`, carteP: "A mensagem leva um código com o nome e as respostas, incluindo sexo, vacinas, castração e cio. Sem foto e sem bairro.", partager: "Compartilhar", copier: "Copiar a mensagem", copie: "Copiado. Cole no WhatsApp.", pasCopie: "Copie esta mensagem à mão:", carteMsg: (n, c) => `Conheça ${n}, que procura um amigo. Para ver se nossos cachorros combinam, abra o app${LIEN && " " + LIEN}, toque em “Tenho um código” e cole esta mensagem. Depois me mande o código do seu! ${c}`,
+  code: "Tenho um código", codeH: "Cole a mensagem recebida", codeP: "Esse cachorro entra na sua rua, e a gente diz se ele combina com o seu.", ajouterChien: "Adicionar cachorro", codeNon: "Não achamos um código completo. Copie a mensagem inteira e tente de novo.", codeMien: "Este é o código do seu cachorro. Você precisa do código de um amigo.", codePlein: "No máximo seis amigos. Remova um antes.",
+  rangAmi: j => `Adicionado com um código. Respostas de ${j}.`, ami: "Distância desconhecida", dessinAmi: n => `O desenho de ${n} segue as respostas do tutor. O código não traz foto.`, declAmi: (n, j) => `${n} chegou por um código. Respostas de ${j}.`, oublier: "Remover este cachorro", invitA: "Enviar esta mensagem", retrouver: n => `Voltar para ${n}`, autreChien: "Apagar e recomeçar",
+  nomRobe: "Mudar o nome ou o desenho", ficheH: n => `A ficha de ${n}`, ajout: "Adicionar fotos", ajoutP: "Até cinco. Evite rostos, sua casa e placas.", photoNon: n => n > 1 ? `Não deu para abrir ${n} fotos. Tente outras.` : "Não deu para abrir uma foto. Tente outra.", photoTrop: n => `No máximo cinco fotos: ${n} ${n > 1 ? "ficaram" : "ficou"} de fora.`, prepare: "Preparando suas fotos…", retirer: "Remover", photoDe: (n, i) => `Foto ${i} de ${n}`, local: "Neste teste, suas fotos ficam só neste celular e somem quando você sai.",
+  quartier: "Bairro", pasRue: "Escreva só o nome do bairro, sem rua nem número.", qQuartier: "Em que bairro seu cachorro mora?", quartierP: "Só o bairro, nunca a rua nem o número. Os outros veem uma distância aproximada, contada de bairro a bairro.", mettreQ: "Informe seu bairro", race: "Raça ou vira-lata", qRace: "Qual é a raça?", raceP: "Vira-lata ou “não sei” também valem. A raça nunca muda a avaliação.", ajouter: "Adicionar", garder1: "Salvar",
+  zone: ["No seu bairro", "Bairro vizinho", "A uns 3 km", "A mais de 5 km"], zoneEx: "Distância inventada para o exemplo.",
+  voirFiche: n => `Ver a ficha de ${n}`, dessin: n => `${n} é um exemplo, por isso é um desenho. Aqui você veria as fotos de verdade.`, dec: "declarado, não verificado",
+  probleme: "Denunciar ou bloquear", probH: n => `Algum problema com ${n}?`, bloquer: n => `Bloquear ${n}`, bloquerP: "Depois de bloquear, vocês não vão mais se ver nem trocar mensagens. O tutor não será avisado.",
+  signalP: "Qual é o problema?", motif: { faux: "A ficha ou as fotos são falsas", mien: "São minhas fotos ou meu cachorro", vente: "Oferecem venda ou cruzamento", argent: "Pediram dinheiro", menace: "Estou me sentindo em perigo", accident: "Um cachorro se machucou" }, envoyer: "Denunciar",
+  signaleH: "Obrigado, anotado", signaleP: "Isto é um teste: nada é enviado. No app de verdade, uma pessoa leria sua denúncia, e o tutor não saberia que foi você.", urgence: { menace: "Se você está em perigo agora, ligue para a polícia (190).", accident: "Cuide primeiro do cachorro: ligue para um veterinário." },
+  bloque: n => `Você não verá mais ${n}.`, annuler: "Desfazer", vide: "Não há mais nenhum cachorro para mostrar.", bloquesH: "Cachorros bloqueados", debloquer: n => `Desbloquear ${n}`, verra: n => `O tutor de ${n} veria:`, sansPhoto: "Ainda sem foto", maFiche: "Completar",
+  scene: "Uma rua colorida onde os cachorros saem de casa", robe: "A cor", robes: ["Caramelo", "Marrom", "Branco", "Cinza", "Preto"], oreilles: "As orelhas", O2: { t: "Caídas", d: "Em pé" }, rang: (i, n) => `Exemplo ${i} de ${n}. Este cachorro não existe.`, exemple: n => `${n} é um exemplo inventado para este teste.`, rienDit: "Nada informado", enChal: "Fêmea, no cio", avant: "Casa anterior", ensuite: "Próxima casa", glisse: "Deslize a rua", aboie: "Au au!", mien: "Seu cachorro", deuxTimides: (a, b) => `${a} e ${b} precisam de tempo. Comecem caminhando juntos, na guia.`
+} };
+
+
+/* ---------- Chiens d'exemple ---------- */
+const EXEMPLES = [
+  { id: "luna", zone: 1, nom: "Luna", age: "adulte", kg: 10, energie: "joueur", social: "aise", evite: [], sexe: "f", ster: "oui", vac: "oui", o: "d", c: "#fff8ec", d: "#d8c7ae", m: "#ffffff", k: "#ff4a2f", mur: "#ff4f7d", porte: "#1446c8", h: 372 },
+  { id: "max", zone: 0, nom: "Max", age: "adulte", kg: 36, energie: "infatigable", social: "aise", evite: [], sexe: "m", ster: "oui", vac: "oui", o: "t", c: "#94532d", d: "#5f2f14", m: "#efcfa8", k: "#ffd23b", mur: "#11a896", porte: "#d8332b", h: 396 },
+  { id: "mel", zone: 2, nom: "Mel", age: "senior", kg: 7, energie: "calme", social: "timide", evite: ["grands"], sexe: "f", ster: "oui", vac: "oui", o: "t", c: "#6b5d53", d: "#3b312b", m: "#bfa995", k: "#ff5fa0", mur: "#ffc022", porte: "#0c7f6d", h: 338 },
+  { id: "bento", zone: 3, nom: "Bento", age: "jeune", kg: 18, energie: "infatigable", social: "reactif", evite: ["males"], sexe: "m", ster: "non", vac: "oui", o: "d", c: "#3a3535", d: "#1d1a1b", m: "#8a7468", k: "#ff7a1a", mur: "#4267e8", porte: "#ffb71f", h: 352 }
+];
+const ROBES = [{ c: "#e3a550", d: "#ac7227", m: "#fae3b6" }, { c: "#a75a2c", d: "#6f3416", m: "#f0cfa6" }, { c: "#fff8ec", d: "#d8c7ae", m: "#ffffff" }, { c: "#94908d", d: "#5a5553", m: "#ddd8d3" }, { c: "#3a3535", d: "#1d1a1b", m: "#8a7468" }];
+
+/* ---------- État ---------- */
+const LIEN = location.origin + location.pathname;
+const NEUF = () => ({ id: "moi", cid: [...crypto.getRandomValues(new Uint8Array(4))].map(o => o.toString(16).padStart(2, "0")).join(""), vacLe: "", chalLe: "", nomsB: {}, nom: "", age: "", kg: 12, kgOk: false, energie: "", social: "", evite: [], sexe: "", ster: "", vac: "", chaleur: "", quand: "sam", ou: "parc", robe: 0, o: "t", k: "#ff3d5a", photos: [], quartier: "", race: "", bloques: [], motif: "", copains: [], ville: "", carnet: [], saut: 0, groupe: "", garde: false });
+let moi = NEUF(), lg = /^fr/i.test(navigator.language) ? "fr" : "pt", ecran = "accueil", autre = null, etape = 0, edite = false, vientDe = null;
+let copie = null, sort = false, bloqueId = null, profRue = 0, retrait = 0; // copie : la fiche avant modification
+const CHAMPS = ["quartier", "race"];
+const TOUS = () => [...moi.copains, ...EXEMPLES];
+
+/* ---------- Balades du jour : idées simples, choisies selon le chien. À faire relire par un vétérinaire. ---------- */
+const vif = m => ["joueur", "infatigable"].includes(m.energie) && !["chiot", "senior"].includes(m.age), prudent = m => m.social !== "aise" || m.evite.includes("bruit") || m.energie === "calme" || m.age === "senior";
+const IDEES = [
+  { l: "calme", doux: 1, fr: ["Le chien choisit le chemin", "Laisse-le renifler tout ce qu’il veut pendant dix minutes. Pour lui, c’est comme lire le journal."], pt: ["O cachorro escolhe o caminho", "Deixe cheirar tudo o que quiser por dez minutos. Para ele, é como ler o jornal."] },
+  { l: "parc", si: m => m.social !== "reactif", fr: ["Cap sur l’herbe", "Un tour sur l’herbe, plus douce que le trottoir, avec une pause à l’ombre et de l’eau."], pt: ["Rumo ao gramado", "Uma volta na grama, mais macia que a calçada, com pausa na sombra e água."] },
+  { l: "calme", doux: 1, fr: ["Le même tour, à l’envers", "Ton trajet habituel, dans l’autre sens. Les odeurs n’arrivent plus dans le même ordre."], pt: ["O mesmo trajeto, ao contrário", "O caminho de sempre, no outro sentido. Os cheiros chegam em outra ordem."] },
+  { l: "parc", si: m => m.social !== "aise", fr: ["Des chiens, mais de loin", "Regarde passer d’autres chiens, à bonne distance. Tout est calme ? Félicite ton chien. Ça se tend ? Éloigne-toi."], pt: ["Outros cachorros, de longe", "Observem outros cachorros a uma boa distância. Se ficar calmo, elogie. Se ficar tenso, afastem-se."] },
+  { l: "place", min: 10, si: m => m.social !== "reactif" && !m.evite.includes("bruit"), fr: ["Dix minutes sur un banc", "Assieds-toi et laisse-le regarder passer les gens. Apprendre à ne rien faire, ça compte aussi."], pt: ["Dez minutos no banco", "Sente e deixe ele ver as pessoas passarem. Aprender a não fazer nada também conta."] },
+  { l: "calme", fr: ["Une rue jamais prise", "Tourne là où tu ne tournes jamais. Un seul coin nouveau suffit."], pt: ["Uma rua nova", "Virem onde nunca viram. Uma esquina nova já basta."] },
+  { l: "parc", si: vif, fr: ["Vite, puis lentement", "Une minute d’un bon pas, une minute tranquille, cinq fois. Arrête si ton chien halète beaucoup."], pt: ["Rápido, depois devagar", "Um minuto em passo firme, um minuto tranquilo, cinco vezes. Parem se ele ofegar muito."] },
+  { l: "calme", fr: ["Son nom, trois fois", "Dis son nom une fois, au calme. S’il te regarde, une friandise. Trois fois dans la balade, pas plus."], pt: ["O nome, três vezes", "Diga o nome uma vez, com calma. Se olhar para você, um petisco. Três vezes no passeio, não mais."] },
+  { l: "calme", doux: 1, si: prudent, fr: ["La balade la plus calme", "L’heure et la rue où tu croises le moins de monde. Court, lent, et on rentre content."], pt: ["O passeio mais calmo", "Na hora e na rua com menos movimento. Curto, devagar, e todo mundo volta feliz."] },
+  { l: "calme", doux: 1, fr: ["Sans téléphone", "Garde-le en poche jusqu’au retour. Regarde ce que ton chien regarde."], pt: ["Sem celular", "Deixe no bolso até a volta. Olhe para o que o cachorro está olhando."] },
+  { l: "calme", doux: 1, fr: ["Trois sols différents", "Herbe, terre, pavés : cherche trois sols sous ses pattes, et laisse le temps de sentir chacun."], pt: ["Três pisos diferentes", "Grama, terra, pedra: procure três pisos para as patas, com tempo para cheirar cada um."] },
+  { l: "calme", fr: ["Cinq arrêts surprise", "Arrête-toi sans rien dire. Dès que ton chien te regarde, félicite-le et repars. Cinq fois."], pt: ["Cinco paradas surpresa", "Pare sem dizer nada. Quando o cachorro olhar para você, elogie e siga. Cinco vezes."] },
+  { l: "calme", doux: 1, fr: ["La photo du jour", "Trouve un joli mur ou une belle lumière, et prends ton chien en photo au même endroit la prochaine fois."], pt: ["A foto do dia", "Ache um muro bonito ou uma luz boa, e repita a foto no mesmo lugar da próxima vez."] },
+  { l: "parc", si: m => m.social !== "reactif", fr: ["D’un arbre à l’autre", "Choisis cinq arbres et passe une fois à gauche, une fois à droite. Doucement, sans tirer."], pt: ["De árvore em árvore", "Escolha cinco árvores e passe uma pela esquerda, outra pela direita. Devagar, sem puxar."] },
+  { l: "place", si: m => m.social !== "reactif" && !m.evite.includes("bruit"), fr: ["Le tour de la place", "Fais un tour complet, sans te presser, et laisse ton chien décider des pauses."], pt: ["A volta na praça", "Dê uma volta completa, sem pressa, e deixe o cachorro escolher as pausas."] },
+  { l: "parc", si: () => false, fr: ["Balade de groupe", ""], pt: ["Passeio em grupo", ""] } // jamais proposée : sert à noter un rendez-vous tenu
+];
+const GRP = IDEES.length - 1;
+const cleJour = (d = new Date()) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+const numJour = c => Math.round(Date.UTC(...c.split("-").map((v, i) => i === 1 ? v - 1 : +v)) / 864e5);
+const dateLue = c => new Date(...c.split("-").map((v, i) => i === 1 ? v - 1 : +v)).toLocaleDateString(lg === "fr" ? "fr-FR" : "pt-BR", { day: "numeric", month: "long" });
+function ideeDuJour() {
+  const auj = cleJour(), fait = moi.carnet.find(c => c.j === auj && c.i !== GRP); if (fait) return fait.i;
+  const hier = moi.carnet.find(c => c.i !== GRP && numJour(c.j) === numJour(auj) - 1), doux = hier && hier.h === "dur";
+  const l = IDEES.map((d, i) => i).filter(i => (!IDEES[i].si || IDEES[i].si(moi)) && (sure(moi) || IDEES[i].l === "calme") && (!doux || IDEES[i].doux) && !(hier && hier.i === i));
+  return l[(numJour(auj) + moi.saut) % l.length];
+}
+const duree = m => m.age === "chiot" ? 15 : m.age === "senior" ? 20 : { calme: 20, joueur: 30, infatigable: 45 }[m.energie];
+// prochain rendez-vous de groupe : samedi à Fortaleza, dimanche ailleurs
+const dansJours = () => { const d = new Date(), f = moi.ville === "fortaleza", n = ((f ? 6 : 0) - d.getDay() + 7) % 7; return n === 0 && d.getHours() >= (f ? 7 : 10) ? 7 : n; };
+const jourOk = c => /^20\d\d-\d\d-\d\d$/.test(c) && cleJour(new Date(...c.split("-").map((v, i) => i === 1 ? v - 1 : +v))) === c && numJour(c) <= numJour(cleJour()) + 1;
+const prochain = () => { const d = new Date(); d.setDate(d.getDate() + dansJours()); return cleJour(d); };
+// le rendez-vous est passé quand son heure est dépassée d'une heure ; on demande alors des nouvelles
+const groupePasse = () => { if (!moi.groupe) return false; const e = numJour(cleJour()) - numJour(moi.groupe); return e > 0 || (e === 0 && new Date().getHours() > (moi.ville === "fortaleza" ? 7 : 10)); };
+const avantGroupe = () => Math.max(0, numJour(moi.groupe) - numJour(cleJour()));
+const semaineN = () => moi.carnet.filter(c => { const n = numJour(cleJour()) - numJour(c.j); return n >= 0 && n < 7; }).length;
+// Une réponse de santé vieillit : chaleurs 30 jours, vaccins 180 jours (délais à faire valider par un vétérinaire).
+const vieux = (j, n) => !!j && numJour(cleJour()) - numJour(j) > n;
+function perimer() { if (vieux(moi.chalLe, 30)) moi.chaleur = moi.chalLe = ""; if (vieux(moi.vacLe, 180)) moi.vac = moi.vacLe = ""; moi.copains = moi.copains.map(c => lireCode(c.code)).filter(Boolean); }
+// Santé sûre : sans cela, ni parc, ni place, ni groupe.
+const chalSure = m => m.sexe === "m" || m.ster === "oui" || m.chaleur === "non", sure = m => m.vac === "oui" && !!m.sexe && chalSure(m);
+let ideeVue = null; // l'idée affichée reste la même si minuit passe pendant qu'on répond
+const ideeVisible = () => demandeH === true && ideeVue ? ideeVue.i : ideeDuJour();
+
+/* ---------- Code copain : prénom et réponses seulement, jamais les photos ni le quartier ---------- */
+const V = { age: ["chiot", "jeune", "adulte", "senior"], energie: ["calme", "joueur", "infatigable"], social: ["aise", "timide", "reactif"], evite: ["grands", "chiots", "males", "femelles", "bruit", "rien"], sexe: ["", "m", "f"], onn: ["", "oui", "non", "nsp"], o: ["t", "d"] };
+const nomPropre = v => { const n = String(v).replace(/[<>&"`]|\p{C}/gu, "").replace(/'/g, "’").trim().slice(0, 20); return /\p{L}/u.test(n) && !/\d{5}/.test(n) ? n : ""; };
+const somme = v => { let h = 7; for (const c of v) h = (h * 31 + c.charCodeAt(0)) % 1296; return h.toString(36).padStart(2, "0"); };
+function faireCode(m) {
+  const a = [nomPropre(m.nom), V.age.indexOf(m.age), m.kg, V.energie.indexOf(m.energie), V.social.indexOf(m.social), V.evite.reduce((n, v, i) => n + (m.evite.includes(v) ? 1 << i : 0), 0), V.sexe.indexOf(m.sexe), V.onn.indexOf(m.ster), V.onn.indexOf(m.vac), V.onn.indexOf(m.chaleur), m.robe, V.o.indexOf(m.o), [m.vacLe, m.sexe === "f" && m.ster !== "oui" ? m.chalLe : ""].filter(Boolean).sort()[0] || cleJour(), m.cid];
+  const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return `PATA1.${b}.${somme(b)}`;
+}
+const DECORS = [["#ff9a3d", "#0c7f6d"], ["#8f6be0", "#ffc22e"], ["#2fb7c4", "#d8332b"], ["#ff4f7d", "#1446c8"], ["#ffc022", "#0c7f6d"], ["#4267e8", "#ffb71f"]];
+function lireCode(txt) {
+  const q = /PATA1\.([\w-]{20,400})\.([0-9a-z]{2})(?![\w-])/.exec(txt); if (!q || somme(q[1]) !== q[2]) return null;
+  try {
+    const a = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(q[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
+    const ent = (v, max, min = 0) => { if (!Number.isInteger(v) || v < min || v > max) throw 0; return v; }, nom = nomPropre(a[0]); if (!nom || !jourOk(a[12]) || !/^[0-9a-f]{8}$/.test(a[13])) return null;
+    const bits = ent(a[5], 63), n = parseInt(a[13], 16), [mur, porte] = DECORS[n % DECORS.length];
+    const d = { id: "ami" + a[13], code: q[0], ami: true, jour: a[12], nom, age: V.age[ent(a[1], 3)], kg: ent(a[2], 90, 1), energie: V.energie[ent(a[3], 2)], social: V.social[ent(a[4], 2)], evite: V.evite.filter((v, i) => bits >> i & 1), sexe: V.sexe[ent(a[6], 2)], ster: V.onn[ent(a[7], 3)], vac: V.onn[ent(a[8], 3)], chaleur: V.onn[ent(a[9], 3)], ...ROBES[ent(a[10], 4)], o: V.o[ent(a[11], 1)], k: "#ffd23b", mur, porte, h: 340 + n % 50 };
+    if (d.evite.length > 1) d.evite = d.evite.filter(v => v !== "rien"); if (d.sexe !== "f" || d.ster === "oui") d.chaleur = ""; else if (vieux(d.jour, 30)) d.chaleur = "nsp"; if (vieux(d.jour, 180)) d.vac = "nsp";
+    return d;
+  } catch (e) { return null; }
+}
+
+/* ---------- Garder sur le téléphone, seulement si on le demande ---------- */
+const CLE = "la-rue-essai-1";
+// Plusieurs chiens : « moi » est celui qu'on regarde, « meute » les autres. Ce qui tient au maître (ville, amis, blocages) suit d'un chien à l'autre.
+let recu = false; // on affiche ce qu'un autre onglet vient d'écrire : ne rien réécrire, sinon les deux se répondent sans fin
+let dernier = null; // dernière version complète du chien regardé
+const effaces = new Set(); // effacés ici : ils ne reviennent pas
+let meute = [], nouveau = false; // nouveau : on présente un chien de plus, rien n'est enregistré avant la fin
+const PLACES = 5, COMMUN = ["garde", "ville", "quartier", "bloques", "nomsB", "copains"], suivre = m => { if (m.ville !== moi.ville) m.groupe = ""; COMMUN.forEach(k => m[k] = moi[k]); return m; };
+const entier = m => !!(nomPropre(m.nom) && m.age && m.kgOk && m.energie && m.social && m.evite.length);
+const plier = ({ photos, copains, motif, ...reste }) => ({ ...reste, copains: copains.map(c => c.code) });
+function sauver(debut) {
+  if (!moi.garde || copie || nouveau || recu) return true;
+  try {
+    const avant = localStorage.getItem(CLE);
+    if (!debut && avant === null) { moi.garde = false; return true; } // effacé depuis un autre onglet : on ne réécrit pas
+    if (!entier(moi)) return true; // une fiche à moitié remplie ne remplace jamais une fiche complète
+    if (avant) fusionner(avant, debut);
+    localStorage.setItem(CLE, JSON.stringify({ ...plier(moi), lg, autres: meute.map(m => plier(suivre(m))) })); return true;
+  } catch (e) { return false; }
+}
+const oublierTout = () => { try { localStorage.removeItem(CLE); } catch (e) { /* rien n'était gardé */ } };
+const liste = v => Array.isArray(v) ? v : [];
+function deplierTout(brut) {
+  let o; try { o = JSON.parse(brut); } catch (e) { return []; } if (!o || typeof o !== "object") return [];
+  const vus = new Set(), photos = Object.fromEntries([moi, ...meute].map(m => [m.cid, m.photos]));
+  return [o, ...liste(o.autres).filter(a => a && typeof a === "object").slice(0, 20)].map(deplier).filter(m => entier(m) && !effaces.has(m.cid) && !vus.has(m.cid) && vus.add(m.cid)).map(m => { m.photos = photos[m.cid] || []; return m; });
+}
+// Un autre onglet a pu ajouter ou modifier un chien : pour les autres chiens, la mémoire du téléphone fait foi.
+function fusionner(brut, debut) {
+  const la = deplierTout(brut), b = la[0];
+  if (debut && b && !la.some(m => m.cid === moi.cid)) {
+    moi.ville = moi.ville || b.ville; moi.quartier = moi.quartier || b.quartier; moi.bloques = [...new Set([...moi.bloques, ...b.bloques])]; moi.nomsB = { ...b.nomsB, ...moi.nomsB };
+    moi.copains = [...moi.copains, ...b.copains.filter(c => !moi.copains.some(d => d.id === c.id))].filter(c => !moi.bloques.includes(c.id)).slice(0, 6);
+  }
+  meute = [...meute.map(m => la.find(n => n.cid === m.cid) || (debut ? m : null)).filter(Boolean), ...la.filter(n => n.cid !== moi.cid && !meute.some(m => m.cid === n.cid))];
+}
+function relire() {
+  if (nouveau) return;
+  try {
+    const brut = localStorage.getItem(CLE), tous = brut ? deplierTout(brut) : []; if (!tous.length) return;
+    const m = tous.find(m => m.cid === moi.cid) || tous[0], o = JSON.parse(brut); // on garde à l'écran le chien qu'on regardait
+    if (["fr", "pt"].includes(o.lg)) lg = o.lg; moi = m; meute = tous.filter(a => a !== m); perimer();
+  } catch (e) { /* mémoire absente ou abîmée : on repart de zéro */ }
+}
+function deplier(o) {
+    const m = NEUF(), un = (k, l) => { if (l.includes(o[k])) m[k] = o[k]; };
+    m.nom = String(o.nom || "").slice(0, 20); if (/^[0-9a-f]{8}$/.test(o.cid)) m.cid = o.cid; ["vacLe", "chalLe"].forEach(k => { if (jourOk(o[k])) m[k] = o[k]; }); un("age", V.age); un("energie", V.energie); un("social", V.social); un("sexe", V.sexe); ["ster", "vac", "chaleur"].forEach(k => un(k, V.onn)); un("o", V.o); un("robe", [0, 1, 2, 3, 4]); un("ville", ["fortaleza", "ailleurs"]); un("quand", ["sam", "dim", "sem"]); un("ou", ["parc", "place", "calme"]);
+    if (Number.isInteger(o.kg) && o.kg > 0 && o.kg <= 90) { m.kg = o.kg; m.kgOk = !!o.kgOk; }
+    m.evite = V.evite.filter(v => liste(o.evite).includes(v)); m.quartier = String(o.quartier || "").slice(0, 30); m.race = String(o.race || "").slice(0, 30); m.groupe = /^20\d\d-[01]\d-[0-3]\d$/.test(o.groupe) ? o.groupe : ""; m.saut = Number.isInteger(o.saut) && o.saut >= 0 ? o.saut : 0;
+    m.copains = liste(o.copains).map(lireCode).filter(Boolean).slice(0, 6); m.bloques = liste(o.bloques).filter(id => EXEMPLES.some(d => d.id === id) || /^ami[0-9a-f]{8}$/.test(id)); m.bloques.forEach(id => { if (id.startsWith("ami")) m.nomsB[id] = nomPropre(o.nomsB && o.nomsB[id]) || "?"; });
+    m.carnet = liste(o.carnet).filter(c => c && jourOk(c.j) && Number.isInteger(c.i) && IDEES[c.i] && ["bien", "moyen", "dur"].includes(c.h)).map(({ j, i, h }) => ({ j, i, h })).slice(0, 120); m.garde = true; return m;
+}
+function prendre(m) { suivre(m); moi = m; autre = null; demandeH = false; ideeVue = null; vientDe = null; but = 0; perimer(); }
+const QS = ["nom", "age", "kg", "energie", "social", "evite"];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $("#app"), scn = $("#scene"), pan = $("#panneau"), t = () => T[lg];
+const calme = matchMedia("(prefers-reduced-motion:reduce)").matches, borne = (x, a, b) => Math.max(a, Math.min(b, x));
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const btn = (cls, act, txt, extra = "") => `<button type="button" class="${cls}" data-a="${act}" ${extra}>${txt}</button>`;
+
+/* ---------- Dessin des chiens ---------- */
+let uid = 0;
+const robe = d => d.id === "moi" ? { ...d, ...ROBES[d.robe] } : d;
+// un chien trois fois plus lourd n'est pas trois fois plus long : la longueur suit la racine cubique du poids
+const large = (kg, max = 60) => 194 * Math.cbrt(borne(kg, 1.5, max) / 60);
+// ce qui oblige à redessiner un chien
+const allure = d => [d.id, d.kg, d.age, d.robe, d.c, d.o].join();
+// silhouette : petit chien ou chiot, pattes courtes et grosse tête ; grand chien, longues pattes
+const forme = d => { const p = Math.log(borne(d.kg, 2, 60) / 14) / Math.log(7), c = d.age === "chiot"; return { jb: (1 + (p < 0 ? .28 : .16) * p) * (c ? .9 : 1), tt: 1 + (p < 0 ? -.3 * p : 0) + (c ? .1 : 0) }; };
+const formeCss = d => { const f = forme(d); return `--jb:${f.jb.toFixed(3)};--tt:${f.tt.toFixed(3)}`; };
+// où tombe le museau, en part de la largeur
+const nezX = d => (145 + 53 * forme(d).tt) / 210;
+// Pelage : des milliers de poils posés un à un, une fois par robe, puis gardés en image.
+const CR = "M120 28C170 28 196 64 194 108C193 142 178 156 170 182C162 212 144 228 120 228C96 228 78 212 70 182C62 156 47 142 46 108C44 64 70 28 120 28Z";
+const MASQUE = "M120 30C136 62 134 92 146 126C176 136 172 184 152 208C138 224 102 224 88 208C68 184 64 136 94 126C106 92 104 62 120 30Z";
+const OD = ["M56 86L42 -4Q82 6 108 42Z", "M184 86L198 -4Q158 6 132 42Z"], ODI = ["M66 66L54 16Q78 24 93 44Z", "M174 66L186 16Q162 24 147 44Z"];
+const OT = ["M80 38C46 30 20 62 16 112C13 150 26 178 44 172C64 164 60 120 66 92C70 72 84 56 80 38Z", "M160 38C194 30 220 62 224 112C227 150 214 178 196 172C176 164 180 120 174 92C170 72 156 56 160 38Z"];
+const COU = "M66 176C46 206 26 226 14 270H226C214 226 194 206 174 176Z", MUS = "M120 128C150 126 168 148 166 176C163 204 144 220 120 220S77 204 74 176C72 148 90 126 120 128Z";
+// le corps et les quatre pattes sont séparés : chaque patte a un haut et un bas, qui plie au jarret ou au poignet
+const CORPS = "M42 70C62 57 108 63 128 59L139 37C142 23 158 17 170 24L178 35 193 41C200 45 198 57 189 59L167 63C163 76 160 87 155 97C149 108 140 111 131 108C115 113 92 110 76 106C64 112 48 111 40 102C35 88 36 76 42 70Z";
+const PATTE = [ // 0 arrière, 1 avant : dessin et cadre [x, y, largeur, hauteur] du haut et du bas, hanche, pli
+  { haut: "M44 80C55 70 75 80 76 100C75 114 69 121 67 131Q58 139 49 131C43 120 38 108 37 96C37 89 39 84 44 80Z", bas: "M49 127Q58 121 67 127L65 147Q74 150 74 157H53Q50 156 50 148Z", ch: [30, 66, 54, 78], cb: [42, 118, 40, 46], h: [57, 90], p: [58, 130] },
+  { haut: "M135 84C142 76 157 81 157 96L155 127Q146 135 138 127L134 102Z", bas: "M138 123Q146 118 155 123L153 147Q163 149 163 157H141Q138 156 138 148Z", ch: [126, 72, 40, 68], cb: [130, 114, 40, 50], h: [146, 87], p: [146, 126] }
+];
+// les quatre pattes : dessin, au fond ou devant, décalage, moment du pas (marche, trot), pose au repos (hanche, pli)
+const MEMBRES = [{ t: 0, f: 1, x: 6, m: .5, r: .5, q: [-17, 5] }, { t: 1, f: 1, x: -5, m: .75, r: 1, q: [13, 3] }, { t: 0, f: 0, x: 0, m: 0, r: 0, q: [3, 0] }, { t: 1, f: 0, x: 0, m: .25, r: .5, q: [0, 0] }];
+const sonde = document.createElement("canvas").getContext("2d"), rvb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function* pelage(l, h, dy, k, couches, dx = 0) {
+  const c = document.createElement("canvas"); c.width = l * k; c.height = h * k; const g = c.getContext("2d"); g.scale(k, k); g.translate(-dx, dy); g.lineCap = "round";
+  let a = 7; const al = () => (a = a * 16807 % 2147483647) / 2147483647;
+  for (const { d, n, lon, dir, coul, lum, boite: [x0, y0, x1, y1], ordre } of couches) {
+    const ch = new Path2D(d), pts = [], m = coul((x0 + x1) / 2, (y0 + y1) / 2), base = g.createLinearGradient(0, y0, 0, y1);
+    [0, .5, 1].forEach(t => { const y = y0 + t * (y1 - y0), q = coul((x0 + x1) / 2 + (d === CR ? 60 : 0), y), v = .82 * lum((x0 + x1) / 2, y); base.addColorStop(t, `rgb(${teinte(q, v).map(z => Math.min(255, z) | 0)})`); }); g.fillStyle = base; g.fill(ch);
+    for (let i = 0; i < n * 3 && pts.length < n; i++) { if (i % 1500 === 1499) yield; const x = x0 + al() * (x1 - x0), y = y0 + al() * (y1 - y0); if (sonde.isPointInPath(ch, x, y)) pts.push([x, y]); }
+    if (ordre) pts.sort((p, q) => ordre(...q) - ordre(...p));
+    yield; let fait = 0;
+    for (const [x, y] of pts) {
+      if (++fait % 250 === 0) yield;
+      const an = dir(x, y) + (al() - .5) * .5, L = lon * (.6 + al() * .7), v = lum(x, y) * (.84 + al() * .34), q = coul(x + (al() - .5) * 7, y + (al() - .5) * 7), pli = (al() - .5) * L * .5;
+      const ex = x + Math.cos(an) * L, ey = y + Math.sin(an) * L;
+      g.strokeStyle = `rgba(${teinte(q, v).map(z => Math.min(255, z) | 0)},.72)`; g.lineWidth = .7 + al() * .85;
+      g.beginPath(); g.moveTo(x, y); if (lon > 9) g.quadraticCurveTo((x + ex) / 2 - Math.sin(an) * pli, (y + ey) / 2 + Math.cos(an) * pli, ex, ey); else g.lineTo(ex, ey); g.stroke();
+    }
+  }
+  return c;
+}
+// un <canvas data-p="clé"> vide reçoit son pelage dès qu'il arrive dans la page
+const toile = (cle, l, cl = "") => `<canvas class="${cl}" data-p="${cle}" data-l="${l}"></canvas>`;
+function peindre() {
+  $$("canvas[data-p]", app).forEach(e => { const o = cache[e.dataset.p]; if (!o) return; e.width = Math.min(o.width, +e.dataset.l); e.height = Math.round(e.width * o.height / o.width); const g = e.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(o, 0, 0, e.width, e.height); e.removeAttribute("data-p"); });
+  $$(".face:not(.pret),.corpsb:not(.pret)", app).forEach(e => { if (!$("canvas[data-p]", e)) e.classList.add("pret"); });
+}
+new MutationObserver(peindre).observe(app, { childList: true, subtree: true });
+const teinte = (q, v) => v < 1 ? [q[0] * v ** .62, q[1] * v ** .84, q[2] * v] : q.map(z => z * v);
+const cache = {}, garde = (cle, f) => [cle, f];
+// Ce qui manque à l'écran passe devant, le reste se prépare quand rien d'autre ne presse.
+// Chaque passage dure quelques millisecondes : l'écran reste libre.
+let attendu = []; // pelage du chien de la rue en préparation
+const urgent = new Map(), avance = new Map(), moitie = new Map(); let pompe = 0;
+const besoin = ([cle, f]) => { if (!cache[cle]) { avance.delete(cle); urgent.set(cle, f); pomperBientot(); } };
+const prevoir = ([cle, f]) => { if (!cache[cle] && !urgent.has(cle)) { avance.set(cle, f); pomperBientot(); } };
+function pomperBientot() { if (!pompe) pompe = setTimeout(pomper, urgent.size ? 0 : 40); }
+function pomper() {
+  pompe = 0; const file = urgent.size ? urgent : avance, u = file.entries().next().value; if (!u) return;
+  const [cle, f] = u, fin = performance.now() + 7; let e;
+  try { const g = moitie.get(cle) || f(); moitie.set(cle, g); do e = g.next(); while (!e.done && performance.now() < fin); }
+  catch (err) { console.error(err); e = { done: true }; } // un dessin raté ne bloque jamais les suivants
+  if (e.done) { cache[cle] = e.value || document.createElement("canvas"); file.delete(cle); moitie.delete(cle); peindre(); if (attendu.length) majMoi(); }
+  if (urgent.size || avance.size) pomperBientot();
+}
+// le haut des pattes de devant se perd dans le pelage du corps
+function* fondre(suite) { const c = yield* suite, g = c.getContext("2d"), q = g.createLinearGradient(0, 14, 0, 36); q.addColorStop(0, "#000"); q.addColorStop(1, "#0000"); g.setTransform(2, 0, 0, 2, 0, 0); g.globalCompositeOperation = "destination-out"; g.fillStyle = q; g.fillRect(-9, 0, 400, 40); return c; }
+const cleRobe = d => [d.c, d.d, d.m, d.o].join();
+// lumière du haut à gauche, ombre en bas à droite
+const boule = (cx, cy, r) => (x, y) => borne(1.13 - .30 * ((x - cx) * .55 + (y - cy) * .85) / r - .2 * (((x - cx) ** 2 + (y - cy) ** 2) / r / r), .62, 1.3);
+function tetePoils(d) {
+    const c = rvb(d.c), f = rvb(d.d), m = rvb(d.m), mq = new Path2D(MASQUE), du = (x, y) => Math.atan2(y - 146, x - 120), loin = (x, y) => Math.hypot(x - 120, y - 146), bas = () => 1.45;
+    const or = (p, i, q, o) => ({ d: p, n: 1300, lon: 13, boite: i ? [130, -6, 228, 180] : [12, -6, 110, 180], coul: () => q, lum: o === "t" ? (x, y) => borne(1.22 - (y - 40) / 330 - Math.abs(x - (i ? 200 : 40)) / 170, .55, 1.3) : boule(i ? 170 : 70, 30, 70), dir: o === "t" ? (x, y) => i ? 1.35 - (y < 80 ? .5 : 0) : 1.79 + (y < 80 ? .5 : 0) : () => i ? -1.25 : -1.9, ordre: (x, y) => o === "t" ? y : -y });
+    const Z = [240, 284, 14, 1.8], q = i => "t" + i + cleRobe(d);
+    const l0 = garde(q(0), () => pelage(...Z, [{ d: COU, n: 1900, lon: 17, boite: [10, 170, 230, 272], coul: (x, y) => Math.abs(x - 120) < 34 ? m : c, lum: (x, y) => borne(.62 + (y - 200) / 190 - (x - 120) / 600, .4, 1), dir: (x) => 1.57 - (x - 120) / 160, ordre: (x, y) => y }, ...(d.o === "d" ? OD.map((p, i) => or(p, i, c, "d")).concat(ODI.map((p, i) => ({ ...or(p, i, [226, 142, 132], "d"), n: 420, lon: 9, lum: (x, y) => borne(.62 + (60 - y) / 110, .6, 1.05) }))) : [])]));
+    const l1 = garde(q(1), () => pelage(...Z, [{ d: CR, n: 4200, lon: 11, boite: [44, 26, 196, 230], coul: (x, y) => sonde.isPointInPath(mq, x, y) ? m : c, lum: (x, y) => boule(112, 100, 104)(x, y) * (1 - .30 * Math.exp(-(((x - 88) / 17) ** 2 + ((y - 114) / 18) ** 2)) - .30 * Math.exp(-(((x - 152) / 17) ** 2 + ((y - 114) / 18) ** 2))), dir: du, ordre: loin }, ...(d.o === "t" ? OT.map((p, i) => or(p, i, f, "t")) : [])]));
+    const l2 = garde(q(2), () => pelage(...Z, [{ d: MUS, n: 2400, lon: 9, boite: [72, 126, 168, 222], coul: () => m, lum: (x, y) => boule(114, 160, 52)(x, y) , dir: (x, y) => Math.atan2(y - 146, x - 120) * .75 + .4, ordre: loin }]));
+    return [l0, l1, l2];
+}
+const nez = i => `<radialGradient id="n${i}" cx=".38" cy=".18" r=".9"><stop stop-color="#8b7d80"/><stop offset=".4" stop-color="#2c2224"/><stop offset="1" stop-color="#070405"/></radialGradient><radialGradient id="y${i}" cx=".5" cy=".75" r=".7"><stop stop-color="#b8763a"/><stop offset=".55" stop-color="#6a3816"/><stop offset="1" stop-color="#2a1208"/></radialGradient><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e0485f"/><stop offset="1" stop-color="#ff8f98"/></linearGradient>`;
+function face(d0, l = 432) {
+  const d = robe(d0), i = ++uid, vb = `<svg viewBox="0 -14 240 270">`; tetePoils(d).forEach(besoin);
+  const [a, b, c] = [0, 1, 2].map(n => toile("t" + n + cleRobe(d), l));
+  const oeil = x => `<g class="paup"><path d="M${x - 18} 116Q${x - 8} 96 ${x + 3} 97T${x + 18} 116Q${x + 8} 132 ${x} 132T${x - 18} 116Z" fill="#160c09"/><g class="oeil"><circle cx="${x}" cy="114" r="12.500" fill="url(#y${i})"/><circle cx="${x}" cy="114" r="6.800" fill="#070303"/></g><circle cx="${x - 4.5}" cy="107.500" r="4" fill="#fff"/><circle cx="${x + 5}" cy="120" r="1.900" fill="#fff" opacity=".55"/></g>`;
+  return `<span class="face" aria-hidden="true"><span class="l0">${a}${vb}<defs>${nez(i)}</defs><path d="M50 208Q120 266 190 208L197 226Q120 288 43 226Z" fill="${d.k}"/><path d="M50 208Q120 266 190 208L191.500 212Q120 270 48.500 212Z" fill="#fff" opacity=".45"/></svg></span><span class="l1">${b}${vb}${oeil(87)}${oeil(153)}</svg></span><span class="l2">${vb}<path d="M99 196Q120 206 141 196C146 230 133 244 120 244S94 230 99 196Z" fill="url(#g${i})"/><path d="M120 204V228" stroke="#c83a52" stroke-width="2.500" stroke-linecap="round"/></svg>${c}${vb}<path d="M120 164V182M86 181C94 199 114 197 120 182C126 197 146 199 154 181" fill="none" stroke="#24110d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M95 144C95 131 108 128 120 128S145 131 145 144C145 158 130 169 120 169S95 158 95 144Z" fill="url(#n${i})"/><path d="M103 146Q107 141 111 147M129 147Q133 141 137 146" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/><ellipse cx="112" cy="135" rx="9" ry="3.200" fill="#fff" opacity=".55"/></svg></span></span>`;
+}
+const visage = (d, l) => d.photos && d.photos[0] ? `<img src="${d.photos[0]}" alt="">` : face(d, l);
+const mini = d => `<span class="mini" style="--b:${d.mur || "#ff9a5c"}">${visage(d, 130)}</span>`;
+function corpsPoils(d) {
+  const c = rvb(d.c), f = rvb(d.d), m = rvb(d.m), cle = "p" + cleRobe(d);
+    const teint = (x, y) => (x > 176 && y > 42) || (x > 126 && x < 166 && y > 66 + (166 - x) * .5 && y < 106) || y > 143 ? m : c, clair = (x, y) => borne(y < 108 && x < 150 ? 1.24 - (y - 58) / 105 : 1.12 - (y - 30) / 330, .58, 1.26);
+    const os = (n, fond, bas) => { const { haut, bas: b, ch, cb } = PATTE[n], [x, y, l, h] = bas ? cb : ch; return (fond || bas ? z => z : fondre)(pelage(l, h, -y, 2, [{ d: bas ? b : haut, n: fond ? (bas ? 200 : 300) : bas ? 300 : 560, lon: fond || bas ? 6 : 7.5, boite: [x, y, x + l, y + h], coul: fond ? () => f : teint, lum: fond ? (x, y) => borne(1 - (y - 96) / 260, .6, 1) : clair, dir: (x, y) => y > 106 ? 1.65 : 2.2, ordre: (x, y) => -y }], x)); };
+    const pattes = [0, 1].flatMap(n => [1, 0].flatMap(fond => [0, 1].map(bas => [cle + "j" + n + fond + bas, () => os(n, fond, bas)])));
+    return [[cle, () => pelage(210, 170, 6, 2, [...(d.o === "d" ? [{ d: "M145 30L143 3Q155 9 163 24Z", n: 200, lon: 6, boite: [142, 2, 164, 32], coul: () => f, lum: () => 1, dir: () => -1.6 }] : []),
+      { d: CORPS, n: 2500, lon: 8, boite: [35, 18, 200, 114], coul: teint, lum: clair, dir: (x, y) => x > 164 ? 3 : 2.65, ordre: (x, y) => -x },
+      d.o === "d" ? { d: "M151 27L153 2Q165 11 168 25Z", n: 340, lon: 6, boite: [150, 0, 169, 28], coul: () => c, lum: () => 1.05, dir: () => -1.6, ordre: (x, y) => -y } : { d: "M156 23C143 21 136 34 139 52C141 59 149 57 152 50C156 42 160 32 156 23Z", n: 700, lon: 6, boite: [136, 20, 160, 58], coul: () => f, lum: (x, y) => 1.2 - (y - 22) / 90, dir: () => 1.8, ordre: (x, y) => y }])], ...pattes];
+}
+const cadrePat = ([x, y, l, h]) => `left:${x / 2.1}%;top:${y / 1.6}%;width:${l / 2.1}%;height:${h / 1.6}%`, pivot = ([x, y]) => `transform-origin:${x / 2.1}% ${y / 1.6}%`;
+// plus la hanche tourne, plus le pied monte : on descend la patte d'autant pour qu'il reste au sol
+const poseHaut = (a, plie) => `translateY(${((1 - Math.cos(a / 57.3)) * 66 * (plie ? 1 - plie : 1) / 1.6).toFixed(2)}%) rotate(${a.toFixed(2)}deg)`;
+const membre = (cle, i) => { const { t, f, x, q } = MEMBRES[i], P = PATTE[t], im = (b, c) => toile(cle + "j" + t + f + b, 200).replace("<canvas", `<canvas style="${cadrePat(c)}"`);
+  return `<div class="pat" data-m="${i}" style="left:${x / 2.1}%;--hh:${(157 - P.h[1]) / 1.6}%;${pivot(P.h)};transform:${poseHaut(q[0])}"><div class="tib" style="${pivot(P.p)};transform:rotate(${q[1]}deg)">${im(1, P.cb)}</div>${im(0, P.ch)}</div>`; };
+// Un pas : le pied reste posé et recule avec le sol, puis se lève, plie et repart devant.
+const pattesDe = e => $$(".pat", e).map(p => ({ p, b: $(".tib", p), k: MEMBRES[p.dataset.m] }));
+function marcher(pattes, phase, force, trot) {
+  const pose = .64 - .12 * trot, ampl = 17 + 8 * trot;
+  pattes.forEach(({ p, b, k }) => {
+    const t = (((phase + k.m + (k.r - k.m) * trot) % 1) + 1) % 1; let a, g = 0, leve = 0;
+    if (t < pose) a = -ampl + 2 * ampl * t / pose;
+    else { const u = (t - pose) / (1 - pose), e = u * u * (3 - 2 * u); a = ampl - 2 * ampl * e; leve = Math.sin(Math.PI * u); g = leve * (k.t ? 58 : 44); }
+    p.style.transform = poseHaut(k.q[0] + (a - k.q[0]) * force, leve * force); b.style.transform = `rotate(${(k.q[1] + (g - k.q[1]) * force).toFixed(2)}deg)`;
+  });
+}
+function profil(d0, w) {
+  const d = robe(d0), cle = "p" + cleRobe(d); corpsPoils(d).forEach(besoin);
+  const vb = `<svg viewBox="0 0 210 160" aria-hidden="true">`;
+  return `<div class="chien" style="width:${w}px;${formeCss(d0)}"><div class="ombre"></div><div class="corpsb" style="height:${w * 160 / 210}px"><svg class="queue" viewBox="0 0 210 160" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M44 80C25 68 18 50 25 30" stroke="${d.d}" stroke-width="12"/><path d="M44 78C27 67 21 50 26 31" stroke="${d.c}" stroke-width="8"/></g></svg>${membre(cle, 0)}${membre(cle, 1)}${toile(cle, 420)}${membre(cle, 2)}${membre(cle, 3)}<div class="tetec">${toile(cle, 420)}${vb}
+  <path d="M135 48Q147 63 166 64" fill="none" stroke="${d.k}" stroke-width="8"/><circle cx="149" cy="67" r="5" fill="#ffe28a"/><circle cx="170" cy="36" r="4" fill="#17120f"/><circle cx="171.300" cy="34.600" r="1.400" fill="#fff"/><ellipse cx="193" cy="45" rx="5.500" ry="4.800" fill="#17120f"/><ellipse cx="192" cy="43" rx="2" ry="1" fill="#fff" opacity=".6"/><path d="M176 54Q184 57 190 52" fill="none" stroke="#17120f" stroke-width="1.700" stroke-linecap="round"/></svg></div></div></div>`;
+}
+
+/* ---------- La rue ---------- */
+const L = 300, X0 = 38, CHEZMOI = { id: "chezmoi", mur: "#ff7a45", porte: "#15306f", h: 360 };
+const DEMO = { ...NEUF(), nom: "Thor", age: "adulte", kg: 14, energie: "joueur", social: "timide", evite: ["grands"], sexe: "m", ster: "oui", vac: "oui" };
+let rue = [], pos = 0, but = 0, vit = 0, prise = null, pas = 0, pasAmi = 0, defile = 0, mx = 0, mxa = null, force = 0, trot = 0, refs = {}, promene = false;
+function voisins(m) {
+  const ordre = { 0: 0, e: 1, x: 2, 1: 3, 2: 4 };
+  // à avis égal, le plus proche d'abord
+  return (m === DEMO ? EXEMPLES : TOUS()).filter(d => m === DEMO || !m.bloques.includes(d.id)).map(d => ({ d, r: comparer(m, d) })).sort((a, b) => !!b.d.ami - !!a.d.ami || ordre[a.r.niveau] - ordre[b.r.niveau] || (m.quartier && !a.d.ami ? a.d.zone - b.d.zone : 0) || b.r.plus.length - a.r.plus.length);
+}
+const plante = (x, s) => `<svg class="pot" style="left:${x}px" width="${50 * s}" height="${84 * s}" viewBox="0 0 50 84"><g fill="#126b46"><path d="M25 56C6 46 0 26 4 8C18 18 27 36 25 56Z"/><path d="M25 56C44 46 50 26 46 10C32 20 23 38 25 56Z"/></g><path d="M25 58C16 38 17 14 25 0C33 14 34 38 25 58Z" fill="#23a066"/><path d="M8 54H42L37 84H13Z" fill="#c65a31"/><path d="M5 52H45V60H5Z" fill="#e27849"/></svg>`;
+function maison(m, i, e) {
+  const n = e && e.r.niveau, hote = e ? `<div class="hote${n === "2" ? " dedans" : ""}"><div style="transform:scaleX(-1)">${profil(e.d, large(e.d.kg))}</div></div>` : "";
+  return `<div class="maison" style="left:${i * L}px;height:${m.h}px;--m:${m.mur};--p:${m.porte}"><div class="mur"></div><div class="toit"></div><div class="corniche"></div><div class="fen" style="left:36px"></div><div class="fen" style="left:216px"></div>${plante(52, 1)}${plante(242, .8)}<div class="cadre">${n === "2" ? hote : ""}<div class="batt g"></div><div class="batt d"></div></div>${n === "2" ? "" : hote}<div class="plaque"><span>${e ? e.d.nom : i === -1 ? esc(moi.nom) : ""}</span></div>${e ? `<div class="etiq">${badge(n)}</div>` : ""}</div>`;
+}
+const palmier = (x, h, c, e = 1) => `<g transform="translate(${x} ${-h}) scale(${e})" fill="none" stroke="${c}" stroke-linecap="round"><path d="M0 0Q14 ${h / 2 / e} 4 ${h / e}" stroke-width="9"/><path d="M0 0Q-34 -34 -72 4M0 0Q-26 -12 -52 44M0 0Q34 -36 74 0M0 0Q28 -10 54 42M0 0Q4 -44 -22 -58M0 0Q18 -40 44 -50" stroke-width="11"/></g>`;
+// décor de balade : un motif de 600 répété trois fois, qui défile sans fin
+const tuile = f => `<svg width="1800" height="2" viewBox="0 0 1800 2">${[0, 600, 1200].map(x => `<g transform="translate(${x} 2)">${f}</g>`).join("")}</svg>`;
+const arbre = (x, s, c1, c2) => `<g transform="translate(${x} 0) scale(${s})"><path d="M-8 0Q-3 -70 -14 -120L0 -100 16 -128Q6 -70 10 0Z" fill="#6d3d25"/><circle cx="-34" cy="-150" r="46" fill="${c1}"/><circle cx="34" cy="-156" r="50" fill="${c1}"/><circle cx="0" cy="-192" r="54" fill="${c2}"/><circle cx="-14" cy="-206" r="22" fill="#fff" opacity=".14"/></g>`;
+const facade = (x, w, h, m, p) => `<g transform="translate(${x} 0)"><path d="M0 0V${-h}H${w}V0Z" fill="${m}"/><path d="M-6 ${-h}H${w + 6}V${-h - 18}H-6Z" fill="#a5421f"/><path d="M0 ${-h + 6}H${w}V${-h + 16}H0Z" fill="#fff8ea"/><path d="M${w / 2 - 34} 0V-120A34 34 0 0 1 ${w / 2 + 34} -120V0Z" fill="#fff8ea"/><path d="M${w / 2 - 26} 0V-120A26 26 0 0 1 ${w / 2 + 26} -120V0Z" fill="${p}"/>${[22, w - 66].map(a => `<path d="M${a} ${-h + 44}h44v64h-44z" fill="#fff8ea"/><path d="M${a + 6} ${-h + 50}h32v52h-32z" fill="#29415c"/>`).join("")}</g>`;
+const LIEUX = {
+  parc: `<path d="M0 0V-70Q80 -110 170 -76T360 -84T600 -70V0Z" fill="#4db06a"/>${arbre(80, 1.15, "#1c8a53", "#2aa866")}${arbre(270, .9, "#127a4a", "#1f985a")}${arbre(450, 1.3, "#208f58", "#35b471")}<path d="M330 -34h84v8h-84zM330 -52h84v10h-84zM340 -26v26h7v-26zM398 -26v26h7v-26z" fill="#b3202f"/><path d="M0 0V-14Q50 -26 100 -14T200 -14T300 -14T400 -14T500 -14T600 -14V0Z" fill="#2f9455"/>`,
+  place: `<path d="M0 0V-150H600V0Z" fill="#ffe0b0"/>${[20, 140, 260, 380, 500].map(x => `<path d="M${x} 0V-74A40 40 0 0 1 ${x + 80} -74V0Z" fill="#e6a765"/>`).join("")}<path d="M0 -150H600V-166H0Z" fill="#c4552d"/>${palmier(70, 300, "#137a55")}${palmier(520, 340, "#0f6b4a")}<path d="M230 0Q234 -30 214 -36H366Q346 -30 350 0Z" fill="#f7f0e2"/><path d="M280 -36V-84H300V-36ZM248 -84H332Q324 -66 290 -66T248 -84Z" fill="#e8dcc6"/><path d="M290 -86Q262 -140 240 -70M290 -86Q318 -140 340 -70M290 -86V-122" fill="none" stroke="#7fd6ec" stroke-width="7" stroke-linecap="round"/>`,
+  calme: `${facade(0, 210, 262, "#8f6be0", "#ffc22e")}${facade(210, 190, 226, "#ff9f43", "#0c7f6d")}${facade(400, 200, 286, "#2fb7c4", "#d8332b")}`
+};
+function batirScene() {
+  const grain = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".035 .07" numOctaves="4" seed="4" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .25 0 0 0 0 .08 0 0 0 0 .1 0 0 0 .42 -.17"/></filter><rect width="180" height="180" filter="url(#f)"/></svg>')}")`;
+  scn.style.setProperty("--grain", grain); scn.setAttribute("role", "img");
+  scn.innerHTML = `<div class="ciel jour"></div><div class="ciel soir"></div><div id="monde"><div class="soleil"></div>
+  <svg class="couche" id="loin" width="1700" height="2" viewBox="0 0 1700 2"><path d="M0 2V-140Q90 -260 190 -170T400 -220Q520 -320 640 -180T900 -210T1150 -170T1700 -230V2Z" fill="#3b9c94" opacity=".55"/>${[60, 330, 640, 900, 1180, 1450].map((x, i) => palmier(x, 330 + i % 2 * 50, "#17706b")).join("")}</svg>
+  <div class="sol"></div><div class="couche" id="maisons"></div>
+  <div class="couche lieu" id="l-parc">${tuile(LIEUX.parc)}</div><div class="couche lieu" id="l-place">${tuile(LIEUX.place)}</div><div class="couche lieu" id="l-calme">${tuile(LIEUX.calme)}</div>
+  <svg class="couche" id="pave" width="2640" height="64" style="bottom:-64px"><defs><pattern id="ond" width="80" height="32" patternUnits="userSpaceOnUse" y="6"><rect width="80" height="32" fill="#f7ecd8"/><path d="M0 9C20 -7 20 -7 40 9S60 25 80 9V21C60 37 60 37 40 21S20 5 0 21Z" fill="#2b2430"/></pattern></defs><path d="M0 0H2640V6H0Z" fill="#fff8ea"/><rect y="6" width="2640" height="52" fill="url(#ond)"/><path d="M0 58H2640V64H0Z" fill="#0003"/></svg>
+  <div id="ami"></div><div id="passant"><div class="t"></div></div><div id="moi"><div class="t"></div><div class="bulle"></div></div>
+  <div class="lueurs"></div></div><div id="indice"></div>`;
+  refs = { maisons: $("#maisons"), loin: $("#loin"), pave: $("#pave"), moi: $("#moi"), lieux: $$(".lieu") };
+}
+let nivRue = "";
+function batirRue(m) {
+  rue = voisins(m);
+  const cle = lg + (m.quartier ? "q" : "") + rue.map(e => allure(e.d) + e.r.niveau).join(); if (cle === nivRue) return; nivRue = cle;
+  const n = rue.length;
+  refs.maisons.innerHTML = [maison({ ...CHEZMOI, mur: "#7a55d6", porte: "#ffc22e", h: 344 }, -2), maison(CHEZMOI, -1), ...rue.map((e, i) => maison(e.d.mur ? { mur: e.d.mur, porte: e.d.porte, h: e.d.h } : CHEZMOI, i, e)), maison({ mur: "#ff7a45", porte: "#0c7f6d", h: 366 }, n)].join("");
+  refs.ms = $$(".maison", refs.maisons).map((e, i) => ({ e, i: i - 2, g: $(".batt.g", e), d: $(".batt.d", e), h: $(".hote", e), v: rue[i - 2] }));
+}
+let monW = large(12), monNez = .943, monPas = .6, moiCle = "";
+// les petites pattes font plus de pas, sans mouliner
+const foulee = (d, w) => Math.max(.44, .93 * (w / 200 * forme(d).jb) ** .6);
+function majMoi() {
+  const m = ecran === "accueil" ? DEMO : moi, w = large(m.kg) * (m.age === "chiot" && !m.kgOk && ecran !== "accueil" ? .78 : 1), cle = [m.robe, m.o].join();
+  const poils = corpsPoils(robe(m)), garder = moiCle && cle !== moiCle && poils.some(([k]) => !cache[k]);
+  // l'ancien chien reste là tant que le nouveau n'est pas prêt ; les couleurs abandonnées sortent de la file
+  attendu.forEach(k => { if (!(garder && poils.some(q => q[0] === k)) && !$(`canvas[data-p="${k}"]`)) urgent.delete(k); });
+  attendu = garder ? poils.map(q => q[0]) : []; if (garder) poils.forEach(besoin);
+  if (cle !== moiCle && !garder) { moiCle = cle; $("#moi .t").innerHTML = profil(m, 200); refs.pat = pattesDe(refs.moi); refs.corps = $(".chien", refs.moi); refs.tronc = [...$(".corpsb", refs.moi).children].filter(e => !e.matches(".pat")); force = 0; }
+  refs.corps.style.setProperty("--jb", forme(m).jb); refs.corps.style.setProperty("--tt", forme(m).tt); monNez = nezX(m); monPas = foulee(m, w);
+  monW = w; $("#moi .t").style.scale = w / 200; refs.moi.style.width = w + "px"; refs.moi.style.height = w * .76 + "px"; $("#moi .t").style.marginTop = (w - 200) * .762 + "px";
+  refs.moi.style.setProperty("--vq", { calme: "1.2s", infatigable: ".2s" }[m.energie] || ".48s");
+}
+// chaque réponse fait réagir le chien
+function jouer() {
+  const q = ecran === "question" ? QS[etape] : "", duo = ecran === "demande" || ecran === "suivi";
+  app.dataset.ecran = ecran; const solo = ecran === "jour" && !!moi.ville && !empeche() && !(moi.age === "chiot" && moi.vac !== "oui"); app.dataset.duo = duo || solo ? 1 : 0; app.dataset.solo = solo ? 1 : 0; app.dataset.lieu = solo ? IDEES[ideeVisible()].l : moi.ou; app.dataset.heure = duo && moi.quand === "sem" ? "soir" : "jour";
+  majMoi();
+  refs.corps.classList.toggle("saute", q === "energie" && moi.energie === "infatigable");
+  $(".bulle").textContent = t().aboie; refs.moi.classList.toggle("aboie", q === "social" && moi.social === "reactif");
+  const p = $("#passant"), voit = q === "social" || (q === "evite" && !moi.evite.some(v => v !== "rien" && v !== "bruit"));
+  if (!p.dataset.ok) { p.dataset.ok = 1; $(".t", p).innerHTML = `<div style="transform:scaleX(-1)">${profil({ ...EXEMPLES[1], c: "#8fa3b8", d: "#5c6f86", m: "#d5dfe8", o: "d", k: "#fff", kg: 18 }, 130)}</div>`; }
+  p.classList.toggle("la", voit);
+  mx = q === "social" ? { timide: -14, reactif: borne(188 - monW * monNez, -22, 60) }[moi.social] ?? 20 : CHEZ.includes(ecran) ? borne(150 - monW * .5, 4, 90) : 0;
+  if (q === "evite" && voit) mx = 30;
+  if (q === "social" && moi.social === "aise") mx = Math.max(4, 215 - monW * monNez);
+  if (mxa === null || calme) { mxa = mx; refs.moi.style.translate = mx + "px 0"; }
+  refs.moi.classList.toggle("balade", duo || solo);
+  if (duo) { const a = $("#ami"); if (a.dataset.id !== allure(autre)) { a.dataset.id = allure(autre); a.innerHTML = profil(autre, large(autre.kg)); refs.ami = pattesDe(a); refs.amiPas = foulee(autre, large(autre.kg)); } a.classList.add("balade"); a.style.left = Math.min(monW * monNez + 4, 366 - large(autre.kg)) + "px"; }
+  if (CHEZ.includes(ecran)) but = -1;
+  const pl = refs.ms.find(m => m.i === -1); $(".plaque span", pl.e).textContent = moi.nom;
+  caler(); reveille(); relayer();
+}
+function caler() {
+  const k = app.clientWidth / 375, y = app.clientHeight - pan.offsetHeight - $("#menu").offsetHeight - 52 * k;
+  const w = $("#monde"), saut = w.dataset.de === "detail" || ecran === "detail"; w.style.transition = saut ? "none" : ""; if (saut) void w.offsetWidth; w.dataset.de = ecran;
+  w.style.transform = `translateY(${y}px) scale(${k})`; $("#indice").style.top = Math.max(66, y - 322 * k) + "px"; app.classList.toggle("court", y / k < 300); w.style.setProperty("--eb", borne(y / k - 46, 140, 261) + "px");
+}
+new ResizeObserver(caler).observe(pan); addEventListener("resize", caler);
+function dessine() {
+  refs.maisons.style.transform = `translate3d(${X0 - pos * L}px,0,0)`; refs.loin.style.transform = `translate3d(${-170 - pos * 80}px,0,0)`;
+  refs.pave.style.transform = `translate3d(${-640 - pos * L - defile % 80}px,0,0)`;
+  if (promene) refs.lieux.forEach(e => e.style.transform = `translate3d(${-(defile % 600)}px,0,0)`);
+  const ferme = ecran !== "accueil" && !!empeche();
+  refs.ms.forEach(m => {
+    const pr = borne(1.15 - Math.abs(pos - m.i) * 2.4, 0, 1), e = pr * pr * (3 - 2 * pr); m.e.style.visibility = Math.abs(pos - m.i) > 1.4 ? "hidden" : "";
+    if (!m.v) return;
+    const n = m.v.r.niveau, w = large(m.v.d.kg), ouv = ferme ? 0 : n === "2" ? .8 * e : e;
+    m.g.style.transform = `rotateY(${-76 * ouv}deg)`; m.d.style.transform = `rotateY(${76 * ouv}deg)`; m.e.classList.toggle("ici", pr > .8);
+    // bon accord : museau contre museau ; prudence : à distance ; déconseillé : derrière la porte
+    const x = n === "2" ? 18 : 4 + monW * monNez + (n === "0" ? 5 : n === "e" ? 22 : 44) - w * (1 - nezX(m.v.d)) - X0;
+    m.h.style.transform = `translate(${n === "2" ? x : x * e + (1 - e) * (162 - w / 2)}px,${(1 - e) * -14}px) scale(${.72 + .28 * e})`;
+    m.h.style.opacity = ferme ? 0 : borne(e * 3 - .4, 0, 1);
+  });
+  refs.moi.style.translate = mxa + "px 0";
+  if (refs.pat && !calme) {
+    marcher(refs.pat, pas, force, trot); const h = (Math.cos(pas * 4 * Math.PI) * (.8 + trot * .9) * force).toFixed(2) + "%"; refs.tronc.forEach(e => e.style.translate = `0 calc(var(--bas) + ${h})`);
+    if (promene && app.dataset.solo !== "1" && refs.ami) marcher(refs.ami, pasAmi + .37, force, 0);
+  }
+  refs.moi.style.scale = !prise && but < pos - .12 ? "-1 1" : "";
+}
+// la boucle s'endort dès que plus rien ne bouge
+let tourne = 0, avant = 0, relais = 0;
+// à l'accueil, on passe d'un chien à l'autre ; entre deux, rien n'est redessiné
+function relayer() {
+  clearTimeout(relais); relais = 0; if (ecran !== "accueil" || calme) return;
+  relais = setTimeout(() => { if (!document.hidden && rue.length) { but = but >= rue.length - 1 ? 0 : but + 1; reveille(); } relayer(); }, 5400);
+}
+function reveille() { if (!tourne) { avant = 0; tourne = requestAnimationFrame(tour); } }
+function tour(h) {
+  const x0 = pos, m0 = mxa, dt = borne(avant ? (h - avant) / 16.7 : 1, .3, 3); avant = h;
+  promene = app.dataset.duo === "1";
+  if (!prise) { if (calme) { pos = but; vit = 0; } else { const k = Math.pow(.82, dt); vit = vit * k + (but - pos) * .0058 * dt; vit = borne(vit, -.014, .014); pos += vit * dt; } } else vit *= .8;
+  if (promene && !calme) defile += 1 * dt;
+  // le chien se déplace aussi à l'écran : il marche au lieu de glisser
+  mxa = calme || Math.abs(mx - mxa) < .3 ? mx : mxa + borne((mx - mxa) * .06, -1.9, 1.9) * dt;
+  // longueur du pas selon la taille ; il s'allonge et devient trot quand le sol va plus vite
+  const sens = refs.moi.style.scale ? -1 : 1, dx = ((pos - x0) * L * sens + (promene ? 1 : 0) * dt + mxa - m0) / dt, v = Math.abs(dx);
+  trot += (borne((v - 1.3) / 2.6, 0, 1) - trot) * .1 * dt; force += (borne(v / .5, 0, 1) - force) * Math.min(1, .14 * dt);
+  pas += dx * dt / ((59 + 74 * trot) * monPas); if (promene) pasAmi += dt / (59 * (refs.amiPas || 1)); dessine();
+  tourne = (promene && !calme) || prise || mxa !== mx || (!calme && force > .01) || Math.abs(but - pos) > .0008 || Math.abs(vit) > .0008 ? requestAnimationFrame(tour) : 0;
+}
+scn.addEventListener("pointerdown", e => { if (ecran !== "resultats" || empeche() || !rue.length) return; prise = { x: e.clientX, p: pos, k: app.clientWidth / 375 }; scn.setPointerCapture(e.pointerId); reveille(); });
+scn.addEventListener("pointermove", e => { if (!prise) return; const p = borne(prise.p - (e.clientX - prise.x) / prise.k / L, -.35, rue.length - .65); vit = p - pos; pos = p; });
+const lacher = () => { if (!prise) return; const d = pos - prise.p, n = borne(Math.abs(d) > .1 ? Math.round(prise.p) + Math.sign(d) * Math.max(1, Math.round(Math.abs(d))) : Math.round(prise.p), 0, rue.length - 1); prise = null; viser(n); };
+scn.addEventListener("pointerup", lacher); scn.addEventListener("pointercancel", lacher);
+function viser(n) { const ch = n !== but; but = n; app.classList.remove("neufrue"); reveille(); if (ch) { rendre("fiche"); const e = rue[n]; dis(brut(`${e.d.nom}. ${t().niv[e.r.niveau]}. ${pourquoi(e.r, e.d)}`)); } }
+const dis = txt => { $("#annonce").textContent = txt; }, brut = h => new DOMParser().parseFromString(h, "text/html").body.textContent;
+// les yeux suivent le doigt
+function regarde(e) { const h = $(".duo"); if (!h || calme) return; $$(".tt", h).forEach(s => { const r = s.getBoundingClientRect(); s.style.setProperty("--x", borne((e.clientX - r.x - r.width / 2) / 150, -1, 1)); s.style.setProperty("--y", borne((e.clientY - r.y - r.height * .5) / 170, -1, 1)); }); const r = h.getBoundingClientRect(); h.style.setProperty("--x", borne((e.clientX - r.x) / r.width * 2 - 1, -1, 1)); }
+addEventListener("pointermove", regarde); addEventListener("pointerdown", regarde);
+
+/* ---------- Musique ---------- */
+// « La ruelle », composée pour l'appli. Elle ne part qu'au premier toucher ; « son » est le choix de la personne, « joue » ce qui se passe vraiment.
+const CLESON = "la-rue-son", NOTE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/><path class="barre" d="M3 3l18 18"/></svg>`;
+let son = true, joue = false, rate = false, prete = false, audio = null, gainM = null, charge = null;
+try { son = localStorage.getItem(CLESON) !== "0"; } catch (e) { /* mémoire bloquée : la musique reste proposée */ }
+const garderSon = () => { try { if (son) localStorage.removeItem(CLESON); else localStorage.setItem(CLESON, "0"); } catch (e) { /* le choix vaut pour cette visite */ } }, oublierSon = () => { try { localStorage.removeItem(CLESON); } catch (e) { /* rien n'était gardé */ } };
+// un appel ou le téléphone peut couper le son sans prévenir : l'icône dit ce qu'on entend
+const sonne = () => joue && !(prete && audio.state !== "running");
+function majSon() { const joue = sonne(); const b = $("[data-a=son]"); if (!b) return; b.classList.toggle("on", joue); $(".barre", b).style.display = joue ? "none" : ""; const l = joue ? t().sonOn : t().sonOff; b.setAttribute("aria-label", l); b.title = l; }
+const vers = (v, d) => { gainM.gain.cancelScheduledValues(audio.currentTime); gainM.gain.setTargetAtTime(v, audio.currentTime, d); };
+async function musique(demande) {
+  if (!son || document.hidden) return;
+  joue = true; majSon();
+  try {
+    if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "playback" }); /* de l'avance : la musique tient quand l'appareil est chargé */ gainM = audio.createGain(); gainM.gain.value = 0; gainM.connect(audio.destination); audio.onstatechange = majSon; }
+    audio.resume();
+    // un seul chargement, une seule boucle, même si on touche dix fois
+    await (charge = charge || (async () => { const f = await fetch("ruelle.wav"); if (!f.ok) throw 0; const o = await f.arrayBuffer(), b = await new Promise((ok, non) => audio.decodeAudioData(o, ok, non)), s = audio.createBufferSource(); s.buffer = b; s.loop = true; s.connect(gainM); s.start(); prete = true; })());
+    if (joue) vers(.5, .6);
+  } catch (e) { charge = null; joue = false; rate = true; majSon(); if (demande) { const m = $("#sonMsg"); m.textContent = t().sonNon; clearTimeout(m.h); m.h = setTimeout(() => m.textContent = "", 4000); } }
+}
+function taire() { if (!audio) return; vers(0, .08); setTimeout(() => { if (!joue) audio.suspend(); }, 500); }
+document.addEventListener("click", ev => { if (son && !rate && !(ev.target.closest && ev.target.closest("[data-a=son]")) && !(!joue && navigator.connection && navigator.connection.saveData) && !sonne()) musique(); });
+document.addEventListener("visibilitychange", () => { if (!audio || !joue) return; if (document.hidden) audio.suspend(); else audio.resume(); });
+
+/* ---------- Phrases ---------- */
+function portrait(d = moi) {
+  const x = t(), a = [];
+  if (!d.nom || !d.age) return "";
+  let s = `<b>${esc(d.nom)}</b>`;
+  if (d.age) s += `, ${x.pAge[d.age]}`;
+  if ((d.kgOk ?? true)) s += `, ${d.kg} kg`;
+  a.push(s);
+  if (d.energie) a.push(x.pEnergie[d.energie] + (d.social ? `, ${x.pSocial[d.social]}` : ""));
+  const e = d.evite.filter(v => v !== "rien");
+  if (e.length) a.push(x.pEvite + e.map(v => x.evite[v].toLowerCase()).join(", "));
+  return a.join(". ") + ".";
+}
+const point = q => q ? (q.k === "gene" ? t().gene[q.g] : t().pt[q.k])(esc(q.x.nom), esc(q.y.nom)) : "";
+function pourquoi(r, d, tout) {
+  const x = t(), p = r.plus.map(k => x.plus[k]).join(", "), out = [];
+  if (p && r.niveau !== "2") out.push(p[0].toUpperCase() + p.slice(1) + ".");
+  const deux = tout && r.points.filter(q => q.k === "timide").length === 2;
+  out.push(...(tout ? r.points.filter(q => !deux || q.k !== "timide") : r.points.slice(0, 1)).map(point));
+  if (deux) out.push(x.deuxTimides(esc(moi.nom), d.nom));
+  if (d && !moi.sexe && r.niveau === "1") { const m = d.evite.includes("males"); if (m || d.evite.includes("femelles")) out.push(x.aConfirmer(d.nom, esc(moi.nom), m)); }
+  if (r.niveau === "x") out.push(x.manque(r.manque.map(k => x.m[k]).join(", ")));
+  return tout ? out.join("</p><p>") : out.join(" ");
+}
+const complet = () => moi.sexe && moi.ster && moi.vac && (moi.sexe !== "f" || moi.ster === "oui" || moi.chaleur);
+// ce qui, chez ce chien, empêche toute rencontre pour l'instant
+const empeche = () => { const p = comparer(moi, { ...EXEMPLES[0], sexe: moi.sexe }).point; return p && p.x === moi && ["vac", "chiotVac", "chiotNsp", "chaleur"].includes(p.k) ? point(p) : ""; };
+const badge = n => `<span class="niv n${n}">${t().niv[n]}</span>`;
+
+
+/* ---------- Écrans (contenu du panneau) ---------- */
+const listeChoix = (champ, vals, cls = "") => `<div class="choix ${cls}">` + vals.map(([v, l]) => `<button type="button" data-c="${champ}" data-v="${v}" aria-pressed="${Array.isArray(moi[champ]) ? moi[champ].includes(v) : moi[champ] === v}">${l}</button>`).join("") + `</div>`;
+// Comparer en images. La couleur d'une tuile dit ce qui a compté dans l'avis.
+function cote(r) {
+  const x = t(), a = moi, b = autre, tuile = {};
+  const DE = { poids: "kg", energie: "energie", reactif: "social", deuxReactifs: "social", gene: "evite", vac: "vac", chiotVac: "vac", chiotNsp: "vac", chaleur: "sexe", portee: "ster" };
+  r.communs.forEach(k => tuile[{ gabarit: "kg", aise: "social" }[k] || k] = "t0");
+  r.manque.forEach(k => tuile[{ vacChiot: "vac", chaleur: "sexe" }[k] || k] = "tx");
+  r.points.forEach(p => { if (DE[p.k]) tuile[DE[p.k]] = r.niveau === "2" ? "t2" : "t1"; });
+  const val = (d, k) => k === "sexe" ? (d.chaleur === "oui" ? x.enChal : d.sexe ? x.mf[d.sexe] : x.c.nsp) : k === "evite" ? (d.evite.filter(e => e !== "rien").map(e => x.evite[e]).join(", ") || x.rienDit) : ["age", "social"].includes(k) ? x[k][d[k]] : x.c[d[k] || "nsp"];
+  const boite = (k, c, cl = "") => `<section class="tu ${tuile[k] || ""} ${cl}"><h3>${x.l[k]}</h3>${c}</section>`;
+  const lignes = k => [a, b].map(d => `<div class="lg">${mini(d)}<span><small>${esc(d.nom)}</small>${val(d, k)}</span></div>`).join("");
+  const E = ["calme", "joueur", "infatigable"], pa = E.indexOf(a.energie), pb = E.indexOf(b.energie), ec = pa === pb ? 21 : 0, sens = pa > pb ? -1 : 1;
+  const po = (d, i, s) => `<span style="position:absolute;inset:0"><span class="mini" style="--b:${d.mur || "#ff9a5c"};left:calc(${i * 50}% + ${s * ec}px)">${visage(d)}</span></span>`;
+  const g = kg => 116 * large(kg, 90) / large(Math.max(a.kg, b.kg), 90);
+  return `<div class="cote">${boite("energie", `<div class="piste">${po(b, pb, 1)}${po(a, pa, -1)}</div><div class="deux2">${[a, b].map(d => `<span><small>${esc(d.nom)}</small>${x.energie[d.energie]}</span>`).join("")}</div>`, "large")}${boite("kg", `<div class="pese">${[a, b].map(d => `<div>${profil(d, g(d.kg))}</div>`).join("")}</div><div class="poids2">${[a, b].map(d => `<span><small>${esc(d.nom)}</small>${d.kg} kg</span>`).join("")}</div>`, "large")}${boite("social", lignes("social"), "large")}${boite("evite", lignes("evite"), "large")}${["age", "sexe", "ster", "vac"].map(k => boite(k, lignes(k))).join("")}</div>`;
+}
+const refus = x => `<p>${moi.chaleur === "oui" && moi.vac !== "non" ? x.finChal : x.apres}</p>` + btn("p", "jour", x.compris) + btn("lien", "completer", x.erreur);
+const ECRANS = {
+  accueil: () => {
+    const x = t(), n = esc(moi.nom), h = `<h1 tabindex="-1">${x.h1}</h1><p style="margin-top:10px">${x.intro}</p>`;
+    if (QS.every(pret)) return `${h}<div class="pied">${btn("p", "onglet:resultats", x.retrouver(esc(moi.nom)))}${meute.length ? `<div class="meute" role="group" aria-label="${x.mesChiens}">${meute.map(m => btn("", "chien:" + m.cid, mini(m) + esc(m.nom))).join("")}</div>` : ""}${meute.length < PLACES - 1 ? btn("s", "nouveauChien", x.plusChien) : ""}${btn("lien", "code", x.code)}${btn("lien", "recommencer", meute.length ? x.effacerUn(n) : x.autreChien)}</div>`;
+    return `${h}<div class="pied">${btn("p", "commencer", x.go)}<p class="gris">${x.sans}</p>${btn("lien", "code", x.code)}</div>`;
+  },
+  question: () => {
+    const q = QS[etape], x = t(); let c = "";
+    if (q === "nom") c = `<input type="text" id="nom" maxlength="20" autocomplete="off" aria-labelledby="titre" value="${esc(moi.nom)}"><div class="appar"><div role="group" aria-label="${x.robe}"><span class="leg">${x.robe}</span><div class="robes">${ROBES.map((r, i) => `<button type="button" data-c="robe" data-v="${i}" aria-label="${x.robes[i]}" aria-pressed="${moi.robe === i}" style="--c:linear-gradient(135deg,${r.c} 60%,${r.d} 61%)"></button>`).join("")}</div></div><div role="group" aria-label="${x.oreilles}"><span class="leg">${x.oreilles}</span>${listeChoix("o", Object.entries(x.O2), "deux")}</div></div>`;
+    else if (q === "kg") c = `<p class="kg" id="kg">${moi.kg} kg</p><div class="regle">${btn("s", "kg:-1", "−", `aria-label="${x.moins}"`)}<input type="range" id="poids" min="1" max="90" value="${moi.kg}" aria-labelledby="titre" aria-valuetext="${moi.kg} kg">${btn("s", "kg:1", "+", `aria-label="${x.plusKg}"`)}</div><p class="gris" id="toucher">${moi.kgOk ? "" : x.toucher}</p>`;
+    else c = (q === "evite" ? `<p class="gris">${x.plusieurs}</p>` : "") + listeChoix(q, Object.entries(x[q]), q === "evite" || q === "age" ? "deux" : "");
+    return `<div class="jauge" ${edite ? "hidden" : ""} role="img" aria-label="${x.sur(etape + 1, QS.length)}">${QS.map((_, i) => `<i class="${i <= etape ? "f" : ""}"></i>`).join("")}</div>${etape === 0 && !edite && !nouveau && moi.copains.length && !moi.nom ? `<p style="font-weight:650;margin-bottom:8px">${x.tAttend(moi.copains[0].nom)}</p>` : ""}<h2 id="titre" tabindex="-1">${edite && q === "nom" ? x.nomRobe : x["q" + q]}</h2><div>${c}</div><p class="portrait" id="portrait" style="margin-top:12px">${portrait()}</p><div class="pied" style="margin-top:12px">${btn("p", "suite", edite ? x.garder1 : etape === QS.length - 1 ? x.voir : x.suite, pret(q) ? "" : "disabled")}</div>`;
+  },
+  resultats: () => {
+    const x = t(), n = esc(moi.nom), stop = empeche();
+    if (stop) return `<div class="ent"><h1 tabindex="-1">${x.resH(n)}</h1>${badge("2")}</div><p class="txt">${stop}</p><div class="pied">${refus(x)}</div>`;
+    const avis = vientDe && moi.bloques.includes(vientDe) ? `<p>${x.bloque(nomDe(vientDe))} ${btn("lien", "debloquer:" + vientDe, x.annuler)}</p>` : "";
+    if (!rue.length) return `<h1 tabindex="-1">${x.resH(n)}</h1><p class="txt">${x.vide}</p><div class="pied">${moi.bloques.map(id => btn("s", "debloquer:" + id, x.debloquer(nomDe(id)))).join("")}</div><div class="amis2">${btn("s", "carte", x.invitUn)}${btn("s", "code", x.code)}</div>`;
+    const { d, r } = rue[but];
+    return `${avis}<p class="gris">${d.ami ? x.rangAmi(dateLue(d.jour)) : x.rang(rue.slice(0, but + 1).filter(e => !e.d.ami).length, rue.filter(e => !e.d.ami).length)}</p><div class="ent"><h1 tabindex="-1">${mini(d)}${d.nom}</h1>${badge(r.niveau)}</div><p style="margin-top:4px">${zone(d)}</p><p class="txt" style="margin-top:4px">${pourquoi(r, d)}</p>${rue.every(e => e.r.niveau === "2") ? `<p class="txt" style="min-height:0"><b>${x.aucun}</b></p>` : ""}<div class="nav">${btn("s f", "vers:-1", "←", `aria-label="${x.avant}" ${but ? "" : "disabled"}`)}${btn("p", "voir:" + d.id, `${x.voirDeux} ${n} ${x.et} ${d.nom}`)}${btn("s f", "vers:1", "→", `aria-label="${x.ensuite}" ${but < rue.length - 1 ? "" : "disabled"}`)}</div><div class="amis2">${btn("s", "carte", x.invitUn)}${btn("s", "code", x.code)}</div>${gardeDit === "oui" && moi.garde ? `<p class="gris" style="margin-top:10px;text-align:center">${x.garde} ${btn("lien", "garder", x.nePasGarder)}</p>` : gardeDit === "non" ? `<p class="refus" style="margin-top:10px">${x.pasGarde}</p>` : ""}`;
+  },
+  detail: () => {
+    const x = t(), r = comparer(moi, autre), n = r.niveau;
+    const act = empeche() ? refus(x)
+      : n === "2" ? btn("p", "liste", x.autres) + (complet() ? btn("s", "completer", x.modifier) : "")
+      : !complet() ? btn("p", "completer", x.completer(esc(moi.nom)))
+      : r.manque.length && autre.ami && flou(autre) ? `<p>${x.manqueA(autre.nom)}</p>` + btn("p", "demanderRep", x.demander) + `<p class="fait" id="partage" role="status"></p>` + btn("s", "completer", x.modifier)
+      : r.manque.length ? `<p>${x.encore}</p>` + btn("p", "liste", x.autres) + btn("s", "completer", x.modifier)
+      : btn("p", "demande", x.proposer) + btn("s", "completer", x.modifier);
+    const gros = Math.max(moi.kg, autre.kg), tt = (d, c) => `<span class="tt ${c}" aria-hidden="true" style="--s:${borne(Math.sqrt(large(d.kg, 90) / large(gros, 90)), .62, 1).toFixed(2)}"><span>${face(d)}</span></span>`;
+    return `<div class="duo v${n}" style="--f:${autre.mur};--p:${autre.porte}"><div class="baie"></div><div class="rayon"></div>${tt(autre, "b")}${n === "2" ? `<div class="porte"></div>` : ""}${tt(moi, "a")}</div><div class="feuille"><div class="ent"><h2 tabindex="-1">${esc(moi.nom)} ${x.et} ${autre.nom}</h2>${badge(n)}</div><div class="avis"><p>${pourquoi(r, autre, true)}</p><p>${"01e".includes(n) && moi.evite.includes("bruit") ? x.calme + " " : ""}${"01e".includes(n) && [moi, autre].every(d => d.vac === "oui" && d.ster === "oui") ? x.bilan : ""}</p></div><div class="pied">${act}</div>${cote(r)}<p class="gris" style="margin-top:16px">${autre.ami ? x.declAmi(autre.nom, dateLue(autre.jour)) : x.exemple(autre.nom)} ${x.declare} ${x.carnet}</p><div class="liens">${btn("lien", "voisin", x.voirFiche(autre.nom))}${btn("lien", "signaler", x.probleme)}</div>${offreGarde()}</div>`;
+  },
+  completer: () => {
+    const x = t(), o = Object.entries(x.onn), f = (l, c, v, cls) => `<fieldset><legend>${l}</legend>${listeChoix(c, v, cls)}</fieldset>`;
+    return `<h2 tabindex="-1">${x.cH(esc(moi.nom))}</h2><p class="gris" style="margin-top:8px">${x.cP(esc(moi.nom))}</p><div>${f(x.sexe, "sexe", Object.entries(x.mf), "deux")}${f(x.ster, "ster", o, "trois")}${moi.sexe === "f" && moi.ster && moi.ster !== "oui" ? f(x.chal, "chaleur", o, "trois") : ""}${f(x.vac, "vac", o, "trois")}</div><div class="pied colle">${btn("p", edite ? "enregistrer" : "detail", edite ? x.garder1 : x.resultat, complet() ? "" : "disabled")}</div>`;
+  },
+  demande: () => {
+    const x = t(), v = { quand: k => `<span class="ciel2 ${k}"></span>`, ou: k => `<svg viewBox="${{ parc: "150 -250 260 250", place: "160 -190 200 190", calme: "60 -270 280 270" }[k]}" preserveAspectRatio="xMidYMax slice" style="background:linear-gradient(#37b9d0,#ffe2a4)" aria-hidden="true">${LIEUX[k]}</svg>` };
+    const f = (l, c, o) => `<fieldset><legend>${l}</legend>${listeChoix(c, Object.entries(o).map(([k, z]) => [k, v[c](k) + z]), "trois vign")}</fieldset>`;
+    return `<h2 tabindex="-1">${x.dH}</h2><p style="margin-top:6px" class="gris">${x.rien}</p><p style="margin-top:8px">${autre.ami ? x.dPA(autre.nom) : x.dP(autre.nom)}</p><div class="parle">${mini(moi)}<p class="msg">${x.msg(esc(moi.nom), autre.nom, x.q[moi.quand], x.o[moi.ou])}</p></div>${autre.ami ? "" : `<p style="margin-top:16px">${x.verra(autre.nom)}</p><div class="vu">${mini(moi)}<p style="flex:1"><b>${esc(moi.nom)}</b><br><span class="gris">${moi.photos.length ? "" : x.sansPhoto + "<br>"}${moi.quartier ? x.zone[autre.zone] : x.quartier + " : ?"}</span></p>${moi.photos.length && moi.quartier ? "" : btn("lien", "fiche", x.maFiche)}</div>`}<div>${f(x.quand, "quand", x.Q)}${f(x.ou, "ou", x.O)}</div>${autre.ami ? `<p class="fait" id="partage" role="status"></p><div class="pied colle">${btn("p", "envoyerInvit", x.invitA)}${btn("lien", "suivi", x.voirSuite)}</div>` : `<div class="pied colle">${btn("p", "suivi", x.voirSuite)}</div>`}`;
+  },
+  suivi: () => { const x = t(); return `<h2 tabindex="-1">${x.sH}</h2><p style="margin-top:6px" class="gris">${x.rien}</p><ol class="etapes">${(autre.ami ? x.sLA : x.sL(autre.nom)).map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ol><div class="pied">${btn("p", "jour", x.jour)}${btn("s", "liste", x.autres)}${btn("lien", "recommencer", x.recom)}${btn("lien", "signaler", x.probleme)}</div>`; }
+};
+const pin = `<svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Z" fill="#2b35f5"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>`;
+const zone = d => d.ami ? `<span class="zone">${pin}${t().ami}</span>` : moi.quartier ? `<span class="zone">${pin}${t().zone[d.zone]}, ${t().invente}</span>` : `<button type="button" class="lien zone" data-a="champ:0">${pin}${t().mettreQ}</button>`;
+const nomDe = id => (TOUS().find(d => d.id === id) || {}).nom || moi.nomsB[id] || "";
+const tuileB = (act, l, v) => `<button type="button" class="tu" data-a="${act}"><small>${l}</small>${v}</button>`;
+const net = v => v === "oui" || v === "non", flou = d => !d.sexe || !net(d.vac) || !net(d.ster) || (d.sexe === "f" && d.ster !== "oui" && !net(d.chaleur));
+const evitePas = () => !moi.evite.some(v => ["grands", "chiots", "males", "femelles"].includes(v));
+const groupeOk = () => !empeche() && sure(moi) && moi.social !== "reactif" && evitePas();
+let gardeDit = false, nonGarde = false; // gardé tout seul à la fin des questions, sauf refus
+let justeGarde = false; // on vient de garder : on le dit à l'écran
+const offreGarde = () => moi.garde ? justeGarde ? `<p class="fait" role="status">${t().garde}</p>` : "" : `<div class="idee"><p style="margin:0">${t().garderP}</p><div class="pied" style="margin-top:10px">${btn("s", "garder", t().garder)}</div><p class="refus" id="refus" role="alert"></p></div>`;
+let demandeH = false; // on demande comment la balade s'est passée
+Object.assign(ECRANS, {
+  jour: () => {
+    const x = t(), n = esc(moi.nom), stop = empeche(), auj = cleJour(), fait = moi.carnet.find(c => c.j === auj && c.i !== GRP), sem = semaineN();
+    let haut;
+    if (!moi.ville) return `<h2 tabindex="-1">${x.villeH}</h2><p style="margin-top:8px">${x.villeP}</p>${listeChoix("ville", Object.entries(x.ville))}`;
+    if (stop) haut = `<div class="idee"><h3>${x.maisonH}</h3><p>${stop}</p><p>${x.maisonP}</p></div><div class="pied">${btn("s", "sante", x.modifier)}</div>`;
+    else if (moi.age === "chiot" && moi.vac !== "oui") haut = `<div class="idee"><h3>${x.maisonH}</h3><p>${x.santeDabord(n)}</p><p>${x.maisonP}</p></div><div class="pied">${btn("p", "sante", x.completer(n))}</div>`;
+    else {
+      const num = ideeVisible(), i = IDEES[num], [ti, tx] = i[lg]; if (demandeH !== true) ideeVue = { i: num, j: auj };
+      haut = `<div class="idee"><h3>${ti}</h3><p>${tx}</p><p class="zone">${pin}<span>${(moi.ville === "fortaleza" ? x.lieuF : x.lieuA)[i.l]}</span></p><p class="gris">${x.minutes(i.min || duree(moi))}</p></div>`; const soin = `<p class="gris" style="margin-top:12px">${x.chaud[moi.ville]}${x.sol}${moi.ville === "fortaleza" && moi.kg >= 10 ? " " + x.loi : ""}</p>`;
+      if (!sure(moi)) haut += `<p style="margin-top:12px;font-weight:650">${x.rueCalme}</p><div class="liens">${btn("lien", "sante", complet() ? x.modifier : x.completer(n))}</div>`;
+      haut += fait && demandeH !== true ? `<p class="fait" role="status">${demandeH === "dit" ? x.apresH[fait.h] : x.dejaFait}</p><div class="liens">${btn("lien", "corriger", x.corriger)}</div>` : demandeH === true ? `<fieldset><legend>${x.commentH}</legend><div class="choix trois">${Object.entries(x.humeur).map(([k, v]) => btn("", "humeur:" + k, v)).join("")}</div></fieldset>` : `<div class="pied">${btn("p", "fini", x.fini)}${btn("lien", "autreIdee", x.autreIdee)}</div>`; if (!fait) haut += soin;
+    }
+    const suite = groupePasse() ? `<div class="idee"><h3>${x.alors}</h3><div class="choix trois" style="margin-top:12px">${Object.entries(x.humeur).map(([k, v]) => btn("", "grp:" + k, v)).join("")}</div><div class="liens">${btn("lien", "grp:non", x.pasCette)}</div></div>` : "";
+    return `<h2 tabindex="-1">${x.jourH(n)}</h2>${suite}${haut}${offreGarde()}<div class="cote" style="margin-top:16px">${tuileB("groupe", x.groupe, moi.groupe && groupeOk() && !groupePasse() ? x.dansJ(avantGroupe()) : x.groupeQ[moi.ville])}${tuileB("carnet", x.carnet2, sem ? x.semaine(sem) : x.pasEncore)}${tuileB("carte", x.carte, x.partager)}${tuileB("code", x.copainsH, x.code)}</div><div class="liens">${btn("lien", "changerVille", x.changerVille)}</div>`;
+  },
+  groupe: () => {
+    const x = t(), n = esc(moi.nom), stop = empeche(), q = x.groupeQ[moi.ville], o = x.groupeO[moi.ville];
+    const act = stop ? `<p style="margin-top:12px;font-weight:650">${stop}</p>` : !complet() || moi.vac !== "oui" ? `<p style="margin-top:12px;font-weight:650">${x.santeDabord(n)}</p><div class="pied">${btn("p", "sante", complet() ? x.modifier : x.completer(n))}</div>` : !chalSure(moi) ? `<p style="margin-top:12px;font-weight:650">${x.groupeChal(n)}</p><div class="pied">${btn("s", "sante", x.modifier)}</div>` : moi.social === "reactif" ? `<p style="margin-top:12px;font-weight:650">${x.groupeNon(n)}</p>` : !evitePas() ? `<p style="margin-top:12px;font-weight:650">${x.groupeEvite(n)}</p>` : `<div class="pied">${btn("p", "inviter", x.inviter)}${btn("s", "noter", moi.groupe ? x.note : x.noter, `aria-pressed="${!!moi.groupe}"`)}</div><p class="fait" id="partage" role="status"></p>`;
+    return `<h2 tabindex="-1">${x.groupeH}</h2><div class="idee"><h3>${q}</h3><p class="zone">${pin}<span>${o}</span></p><p>${x.groupeP}</p></div><p class="gris" style="margin-top:12px">${x.groupeEx}</p>${act}`;
+  },
+  carnet: () => {
+    const x = t(), n = esc(moi.nom), sem = semaineN();
+    return `<h2 tabindex="-1">${x.carnetH(n)}</h2><p style="margin-top:8px">${moi.carnet.length ? x.semaine(sem) : x.carnetVide}</p>${moi.groupe && moi.ville && groupeOk() && !groupePasse() ? `<ul class="sorties"><li><b>${x.groupe}</b>${x.dansJ(avantGroupe())}. ${x.groupeO[moi.ville]}.</li></ul>` : ""}<ul class="sorties">${moi.carnet.slice(0, 30).map(c => `<li><b>${IDEES[c.i][lg][0]}</b>${dateLue(c.j)}, ${x.humeur[c.h].toLowerCase()}</li>`).join("")}</ul>
+    <fieldset><legend>${x.copainsH}</legend>${moi.copains.filter(c => !moi.bloques.includes(c.id)).map(c => `<button type="button" class="tu copain" data-a="voir:${c.id}">${mini(c)}<b>${c.nom}</b>${badge(comparer(moi, c).niveau)}</button>`).join("")}${btn("lien", "code", x.code)}</fieldset>
+    ${!moi.garde ? offreGarde() : `<div class="idee"><p style="margin:0">${meute.length ? x.gardeTous : x.garde}</p><div class="pied" style="margin-top:10px">${btn("s", "garder", x.plusGarder)}</div></div>`}<div class="pied">${btn("lien", "recommencer", meute.length ? x.effacerUn(n) : x.autreChien)}</div>`;
+  },
+  carte: () => {
+    const x = t(), n = esc(moi.nom), stop = empeche() || (moi.age === "chiot" && moi.vac !== "oui" ? x.santeDabord(n) : "");
+    if (stop) return `<h2 tabindex="-1">${x.carteH(n)}</h2><p style="margin-top:12px;font-weight:650">${stop}</p><div class="pied">${btn("s", "sante", complet() ? x.modifier : x.completer(n))}</div>`;
+    return `<h2 tabindex="-1">${x.carteH(n)}</h2><div class="envoi"><canvas class="carte" id="carte" width="1080" height="1350" role="img" aria-label="${x.carteT(n)}. ${brut(portrait()).replace(/"/g, "")}"></canvas><p class="gris">${x.carteP}</p></div>${complet() ? "" : `<div class="liens">${btn("lien", "sante", x.completer(n))}</div>`}<div class="pied">${btn("p", "partagerCarte", x.partager)}${btn("s", "copierCarte", x.copier)}</div><p class="fait" id="partage" role="status"></p>`;
+  },
+  code: () => {
+    const x = t();
+    return `<h2 id="titre" tabindex="-1">${x.codeH}</h2><p style="margin-top:8px">${x.codeP}</p><input type="text" id="codeTxt" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="titre"><p class="refus" id="refus" role="alert"></p><div class="pied">${btn("p", "ajouterChien", x.ajouterChien)}</div>`;
+  },
+  fiche: () => {
+    const x = t(), n = esc(moi.nom), f = (act, l, v) => `<button type="button" class="tu" data-a="${act}"><small>${l}</small>${v || `<span style="color:var(--act)">${x.ajouter}</span>`}</button>`;
+    const e = moi.evite.map(v => x.evite[v]).join(", ");
+    return `<div class="meute" role="group" aria-label="${x.mesChiens}">${meute.length ? [moi, ...meute].map(m => btn("", "chien:" + m.cid, `${mini(m)}${esc(m.nom)}`, `aria-pressed="${m === moi}"`)).join("") : ""}${meute.length < PLACES - 1 ? btn("plus", "nouveauChien", x.plusChien) : ""}</div><h2 tabindex="-1">${x.ficheH(n)}</h2><div class="photos">${moi.photos.map((u, i) => `<div class="photo"><img src="${u}" alt="${x.photoDe(n, i + 1)}">${btn("", "retirer:" + i, x.retirer, `aria-label="${x.retirer} : ${x.photoDe(n, i + 1)}"`)}</div>`).join("")}${moi.photos.length < 5 ? `<label class="photo"><input class="sr" type="file" id="photos" accept="image/*" multiple><b aria-hidden="true">+</b>${x.ajout}<span class="gris" style="font-weight:400">${x.ajoutP}</span></label>` : ""}</div><p class="gris" style="margin-top:8px" id="photoMsg">${x.local}</p>
+    <div class="cote" style="margin-top:14px">${f("champ:0", x.quartier, esc(moi.quartier))}${f("champ:1", x.race, esc(moi.race))}${f("edit:1", x.l.age, x.age[moi.age])}${f("edit:2", x.l.kg, moi.kg + " kg")}${f("edit:3", x.l.energie, x.energie[moi.energie])}${f("edit:4", x.l.social, x.social[moi.social])}${f("edit:5", x.l.evite, e)}${f("sante", x.sexe, x.mf[moi.sexe])}${f("sante", x.ster, x.onn[moi.ster])}${f("sante", x.vac, x.onn[moi.vac])}</div>
+    ${moi.bloques.length ? `<fieldset><legend>${x.bloquesH}</legend>${moi.bloques.map(id => btn("lien", "debloquer:" + id, x.debloquer(nomDe(id)))).join("")}</fieldset>` : ""}${offreGarde() || `<p class="gris" style="margin-top:14px">${x.garde}</p>`}<div class="pied">${btn("lien", "edit:0", `${x.nomRobe}`)}</div>`;
+  },
+  champ: () => {
+    const x = t(), c = CHAMPS[etape] || "quartier", q = c === "quartier";
+    return `<h2 id="titre" tabindex="-1">${q ? x.qQuartier : x.qRace}</h2><input type="text" id="champ" maxlength="30" autocomplete="off" aria-labelledby="titre" aria-describedby="aide" value="${esc(moi[c])}"><p class="gris" style="margin-top:10px" id="aide">${q ? x.quartierP : x.raceP}</p><p id="refus" role="alert" style="margin-top:8px;font-weight:650;color:#b3202f"></p><div class="pied">${btn("p", "enregistrer", x.garder1)}</div>`;
+  },
+  voisin: () => {
+    const x = t(), d = autre, f = (l, v, dec) => `<section class="tu"><small>${l}</small><b style="font-weight:600">${v}</b>${dec ? `<small class="dec">${x.dec}</small>` : ""}</section>`;
+    return `<h2 tabindex="-1">${d.nom}</h2><p style="margin-top:4px">${zone(d)}</p><div class="photos"><div class="photo" style="--f:${d.mur}">${face(d)}</div></div><p class="gris" style="margin-top:8px">${d.ami ? x.dessinAmi(d.nom) : x.dessin(d.nom)} ${moi.quartier && !d.ami ? x.zoneEx : ""}</p><p style="margin-top:12px">${portrait(d)}</p>
+    <div class="cote" style="margin-top:14px">${f(x.l.age, x.age[d.age])}${f(x.l.kg, d.kg + " kg")}${f(x.sexe, x.mf[d.sexe] || x.c.nsp, 1)}${f(x.ster, x.onn[d.ster] || x.c.nsp, 1)}${f(x.vac, x.onn[d.vac] || x.c.nsp, 1)}${f(x.l.evite, d.evite.map(v => x.evite[v]).join(", ") || x.rienDit)}</div><p class="gris" style="margin-top:14px">${x.carnet}</p><div class="pied">${d.ami ? btn("s", "oublier", x.oublier) : ""}${btn("s", "signaler", x.probleme)}</div>`;
+  },
+  signaler: () => {
+    const x = t(), n = autre.nom;
+    return `<h2 tabindex="-1">${x.probH(n)}</h2><p style="margin-top:8px">${autre.ami ? x.bloquerA : x.bloquerP}</p><div class="pied" style="margin-top:10px">${btn("s", "bloquer", x.bloquer(n))}</div><p style="margin-top:20px;font-weight:650" id="motifs">${x.signalP}</p><div role="group" aria-labelledby="motifs">${listeChoix("motif", Object.entries(x.motif))}</div><div class="pied colle">${btn("p", "signale", x.envoyer, moi.motif ? "" : "disabled")}</div>`;
+  },
+  signale: () => {
+    const x = t(), u = x.urgence[moi.motif];
+    return `<h2 tabindex="-1">${x.signaleH}</h2>${u ? `<p style="margin-top:10px;font-weight:650">${u}</p>` : ""}<p style="margin-top:10px">${x.signaleP}</p><div class="pied">${btn("p", "bloquer", x.bloquer(autre.nom))}${btn("s", "liste", x.autres)}</div>`;
+  }
+});
+const permis = () => { if (!autre || !complet() || empeche()) return false; const n = comparer(moi, autre).niveau; return n !== "2" && n !== "x"; };
+function dessinerCarte() {
+  const c = $("#carte"); if (!c) return;
+  const d = robe(moi), couches = corpsPoils(d); if (couches.some(([k]) => !cache[k])) { couches.forEach(besoin); setTimeout(dessinerCarte, 80); return; }
+  const g = c.getContext("2d"), T1 = getComputedStyle(document.documentElement).getPropertyValue("--titre"), W = 1080;
+  const rond = (x, y, l, h, z) => { g.beginPath(); g.roundRect(x, y, l, h, z); };
+  g.fillStyle = "#ff4f7d"; g.fillRect(0, 0, W, 1350); let q = g.createLinearGradient(0, 0, W, 0); q.addColorStop(0, "#ffffff30"); q.addColorStop(.3, "#ffffff00"); q.addColorStop(1, "#00000038"); g.fillStyle = q; g.fillRect(0, 0, W, 900);
+  g.fillStyle = "#fff8ea"; g.beginPath(); g.moveTo(270, 860); g.lineTo(270, 390); g.arc(540, 390, 270, Math.PI, 0); g.lineTo(810, 860); g.fill();
+  q = g.createRadialGradient(540, 620, 20, 540, 560, 480); q.addColorStop(0, "#fff0b5"); q.addColorStop(.5, "#ffb640"); q.addColorStop(1, "#a34414"); g.fillStyle = q; g.beginPath(); g.moveTo(300, 860); g.lineTo(300, 390); g.arc(540, 390, 240, Math.PI, 0); g.lineTo(780, 860); g.fill();
+  g.fillStyle = "#f7ecd8"; g.fillRect(0, 850, W, 500); g.strokeStyle = "#2b2430"; g.lineWidth = 30; g.beginPath(); for (let x = -20; x <= W + 20; x += 6) g[x < -14 ? "moveTo" : "lineTo"](x, 905 + Math.sin(x / 54) * 22); g.stroke();
+  // le chien, avec le même pelage que dans la rue
+  g.save(); const { jb, tt } = forme(moi), k = 4.1 * (.62 + .38 * large(moi.kg) / 194), bas = (1 - jb) * 68.5; g.translate(540 - 112 * k, 905 - 157 * k); g.scale(k, k);
+  g.fillStyle = "#0004"; g.beginPath(); g.ellipse(105, 157, 74, 7, 0, 0, 7); g.fill(); g.lineCap = "round"; g.translate(0, bas);
+  for (const [ch, cl, l] of [["M44 80C25 68 18 50 25 30", d.d, 12], ["M44 78C27 67 21 50 26 31", d.c, 8]]) { g.strokeStyle = cl; g.lineWidth = l; g.stroke(new Path2D(ch)); }
+  g.translate(0, -bas);
+  const cle = couches[0][0], patte = i => {
+    const { t, f, x, q } = MEMBRES[i], P = PATTE[t], im = (b, [a, o, l, h]) => g.drawImage(cache[cle + "j" + t + f + b], a, o, l, h), tourne = ([a, o], z) => { g.translate(a, o); g.rotate(z / 57.3); g.translate(-a, -o); };
+    g.save(); g.translate(x, 157 * (1 - jb)); g.scale(1, jb); g.translate(0, (1 - Math.cos(q[0] / 57.3)) * 66); tourne(P.h, q[0]); g.save(); tourne(P.p, q[1]); im(1, P.cb); g.restore(); im(0, P.ch); g.restore();
+  };
+  patte(0); patte(1); g.drawImage(cache[cle], 0, -6 + bas, 210, 170); patte(2); patte(3);
+  const tc = document.createElement("canvas"); tc.width = 840; tc.height = 680; const h = tc.getContext("2d"); h.scale(4, 4); h.drawImage(cache[cle], 0, 0, 210, 170); const fo = h.createRadialGradient(166, 36, 39, 166, 36, 48); fo.addColorStop(0, "#000"); fo.addColorStop(1, "#0000"); h.globalCompositeOperation = "destination-in"; h.fillStyle = fo; h.fillRect(0, 0, 210, 170);
+  g.translate(145, 62 + bas); g.scale(tt, tt); g.translate(-145, -62); g.drawImage(tc, 0, -6, 210, 170);
+  g.strokeStyle = d.k; g.lineWidth = 8; g.stroke(new Path2D("M135 48Q147 63 166 64")); const pt = (x, y, a, b, cl) => { g.fillStyle = cl; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); };
+  pt(149, 67, 5, 5, "#ffe28a"); pt(170, 36, 4, 4, "#17120f"); pt(171.3, 34.6, 1.4, 1.4, "#fff"); pt(193, 45, 5.5, 4.8, "#17120f"); g.strokeStyle = "#17120f"; g.lineWidth = 1.7; g.stroke(new Path2D("M176 54Q184 57 190 52")); g.restore();
+  g.fillStyle = "#fffaf1"; rond(50, 960, 980, 340, 70); g.fill(); g.fillStyle = "#1a1430"; g.textAlign = "center";
+  let z = 82; const titre = t().carteT(moi.nom); do g.font = `800 ${z}px ${T1}`; while (g.measureText(titre).width > 880 && (z -= 4) > 40); const police = g.font;
+  g.font = "500 48px Outfit,system-ui,sans-serif"; g.fillStyle = "#575069"; const lignes = [""];
+  const dit = brut(portrait()).replace(moi.nom + ", ", ""); for (const m of (dit[0].toUpperCase() + dit.slice(1)).split(" ")) { const e = (lignes[lignes.length - 1] + " " + m).trim(); if (g.measureText(e).width > 860) lignes.push(m); else lignes[lignes.length - 1] = e; }
+  const vues = lignes.slice(0, 4), y0 = 1150 - vues.length * 27; vues.forEach((l, i) => g.fillText(l, 540, y0 + 70 + i * 55)); g.font = police; g.fillStyle = "#1a1430"; g.fillText(titre, 540, y0); c.dataset.ok = 1;
+}
+const direPartage = m => { const e = $("#partage"); if (e) e.textContent = m; };
+async function copierTexte(m) {
+  try { await navigator.clipboard.writeText(m); direPartage(t().copie); }
+  catch (e) { const z = $("#partage"); if (!z) return; z.textContent = t().pasCopie; const a = document.createElement("textarea"); a.readOnly = true; a.value = m; a.style.cssText = "display:block;width:100%;height:120px;margin-top:8px;border-radius:14px;padding:10px;font:16px/1.3 Outfit,sans-serif;user-select:text;-webkit-user-select:text"; z.append(a); a.select(); }
+}
+async function partager(text, fichier) {
+  if (!navigator.share) return copierTexte(text);
+  const data = fichier && navigator.canShare && navigator.canShare({ files: [fichier] }) ? { text, files: [fichier] } : { text };
+  try { await navigator.share(data); if (data.files) direPartage(t().siCode); } catch (e) { if (e.name !== "AbortError") return copierTexte(text); }
+}
+const messageCarte = () => t().carteMsg(moi.nom, faireCode(moi));
+const AVEC = ["detail", "voisin", "signaler", "signale", "demande", "suivi"], CHEZ = ["question", "completer", "fiche", "champ", "jour", "groupe", "carnet", "carte", "code"];
+const pret = q => q === "nom" ? !!nomPropre(moi.nom) : q === "kg" ? moi.kgOk : q === "evite" ? moi.evite.length > 0 : !!moi[q];
+const ONGLETS = [["resultats", '<path class="plein" d="M4 11l8-7 8 7v9H4z"/>'], ["jour", '<circle class="plein" cx="6" cy="11" r="1.700"/><circle class="plein" cx="10" cy="6.500" r="1.700"/><circle class="plein" cx="14.500" cy="6.500" r="1.700"/><circle class="plein" cx="18.500" cy="11" r="1.700"/><path class="plein" d="M12.200 11c-2.600 0-5 3.300-5 5.700 0 3 3 2.300 5 2.300s5 .7 5-2.300c0-2.400-2.400-5.700-5-5.700z"/>'], ["carnet", '<path class="plein" d="M6 4h12v16H6z"/><path d="M3.500 8H6M3.500 12H6M3.500 16H6"/>'], ["fiche", '<path class="plein" d="M7 7c3-2.500 7-2.500 10 0v7c0 3.500-2.500 6-5 6s-5-2.500-5-6z"/><path d="M7 7L3.500 9.500 5 14M17 7l3.500 2.500L19 14"/>']];
+const SOUS = { groupe: "jour", carte: "resultats", code: "resultats" };
+function majMenu() {
+  const ici = SOUS[ecran] || ecran, la = QS.every(pret) && ONGLETS.some(([e]) => e === ici); app.classList.toggle("menu", la); $("#menu").setAttribute("aria-label", t().menu);
+  $("#menu").innerHTML = la ? ONGLETS.map(([e, d], i) => btn("", "onglet:" + e, `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${t().onglets[i]}${e === "jour" && ici !== "jour" && groupePasse() ? `<i class="point"></i><span class="sr">${t().alors}</span>` : ""}`, e === ici ? 'aria-current="page"' : "")).join("") : "";
+}
+function rendre(neuf = true) {
+  if (neuf === true) justeGarde = false;
+  const x = t(); document.documentElement.lang = lg === "fr" ? "fr" : "pt-BR"; document.title = x.h1; scn.setAttribute("aria-label", x.scene);
+  batirRue(ecran === "accueil" ? DEMO : moi);
+  if (ecran === "accueil") but = borne(but, 0, rue.length - 1);
+  if (AVEC.includes(ecran) || (ecran === "resultats" && neuf === true && autre)) but = Math.max(0, rue.findIndex(e => e.d.id === autre.id));
+  if (ecran === "resultats") but = borne(Math.round(but), 0, rue.length - 1);
+  const h = ECRANS[ecran](), y = pan.scrollTop;
+  pan.innerHTML = lg === "fr" ? h.replace(/ ([:?!;»])/g, " $1").replace(/« /g, "« ") : h;
+  $("#haut").innerHTML = `<div class="g">${ecran === "accueil" ? "" : btn("", "retour", x.retour)}${btn("son", "son", NOTE, "")}</div>` + btn("", "langue", x.autre, `lang="${lg === "fr" ? "pt-BR" : "fr"}"`);
+  majMenu(); if (!rue.length) app.classList.remove("neufrue");
+  $("#indice").textContent = x.glisse;
+  pan.classList.remove("neuf"); if (neuf) { void pan.offsetWidth; pan.classList.add("neuf"); }
+  pan.scrollTop = neuf ? 0 : y; $("#haut").classList.remove("cache"); majSon();
+  if (neuf === true) { const c = pan.querySelector("h1,h2"); c && c.focus({ preventScroll: true }); }
+  jouer(); sauver(); if (entier(moi) && !copie && !nouveau) dernier = { ...moi }; if (ecran === "carte") dessinerCarte();
+  if (meute.length && ecran !== "question") [moi, ...meute].flatMap(m => tetePoils(robe(m))).forEach(prevoir); // visages de « Mes chiens », prêts avant qu'on ouvre la fiche
+  if (ecran === "question" && etape && etape < 4) tetePoils(robe(moi)).forEach(prevoir);
+}
+// Le geste « retour » du téléphone suit le même chemin que le bouton « Retour ».
+let prof = 0;
+const lieu = y => ({ cid: moi.cid, n: prof, ed: edite, ecran, etape, id: ecran === "resultats" && rue[but] ? rue[but].d.id : autre && autre.id, y });
+function aller(e, i = etape, d = autre, ed = false) { history.replaceState(lieu(pan.scrollTop), ""); if (e === "resultats" && ecran === "question") { d = null; but = 0; app.classList.toggle("neufrue", !empeche()); nouveau = false; if (!moi.garde && !nonGarde) { copie = null; { moi.garde = true; moi.garde = sauver(true); gardeDit = moi.garde ? "oui" : "non"; } } } else gardeDit = false; ecran = e; etape = i; autre = d; edite = ed; copie = ed ? (({ photos, bloques, ...reste }) => reste)(moi) : null; if (e !== "resultats") vientDe = null; prof++; if (e === "resultats") profRue = prof; history.pushState(lieu(0), ""); rendre(); }
+addEventListener("popstate", ev => {
+  const l = ev.state;
+  if (nouveau && !(l && l.ecran === "question")) { nouveau = false; prendre(meute.shift()); } // chien de plus abandonné : on retrouve le précédent
+  if (copie && !sort) Object.assign(moi, copie); // sorti sans enregistrer
+  copie = null; sort = false;
+  if (!nouveau && !entier(moi) && dernier && dernier.cid === moi.cid && !(l && l.ecran === "question")) Object.assign(moi, dernier); // sorti d'une réponse vidée : la fiche complète revient
+  prof = l && l.n || 0; edite = !!(l && l.ed); vientDe = bloqueId; bloqueId = null; if (l && l.ecran === "resultats") profRue = prof;
+  const trou = QS.findIndex(q => !pret(q));
+  // « Avancer » ne rouvre ni une modification finie, ni les questions d'un autre chien
+  if (l && entier(moi) && !nouveau && (l.ed || l.ecran === "question" && l.cid !== moi.cid)) { ecran = "fiche"; edite = false; autre = null; }
+  else if (!l || l.ecran === "accueil") { ecran = "accueil"; etape = 0; autre = null; }
+  else if (trou >= 0 && (l.ecran !== "question" || l.etape > trou)) { ecran = trou ? "question" : "accueil"; etape = trou; }
+  else {
+    const d = TOUS().find(d => d.id === l.id && !moi.bloques.includes(d.id)); ecran = l.ecran; etape = l.etape; autre = d || (ecran === "resultats" ? autre : null);
+    if (!autre && AVEC.includes(ecran)) ecran = "resultats";
+    if (["demande", "suivi"].includes(ecran) && !permis()) ecran = "detail";
+  }
+  rendre(); pan.scrollTop = l && l.y || 0;
+});
+let remis = {}; // copains bloqués pendant cette visite, pour le bouton « Annuler » ; jamais enregistrés
+const ACTIONS = {
+  son() { if (sonne()) { son = joue = false; taire(); } else { son = true; rate = false; musique(true); } garderSon(); majSon(); },
+  langue() { lg = lg === "fr" ? "pt" : "fr"; rendre(false); $("[data-a=langue]")?.focus({ preventScroll: true }); },
+  commencer() { aller("question", 0); },
+  nouveauChien() { if (nouveau || meute.length >= PLACES - 1) return; meute.unshift(moi); prendre(NEUF()); nouveau = true; aller("question", 0); },
+  chien(cid) { const i = meute.findIndex(m => m.cid === cid); if (i >= 0) { const [m] = meute.splice(i, 1); meute.unshift(moi); prendre(m); } if (ecran === "accueil") aller("resultats", 0, null); else { rendre(); dis(moi.nom); } },
+  onglet(e) { if (e === "jour") demandeH = false; if (e !== ecran) aller(e, etape, null); else pan.scrollTo({ top: 0, behavior: "smooth" }); },
+  suite() { const q = QS[etape]; if (!pret(q)) return; if (q === "nom") moi.nom = moi.nom.trim(); if (edite) return ACTIONS.enregistrer(); if (etape < QS.length - 1) aller("question", etape + 1); else aller("resultats"); },
+  retour() { history.back(); }, accueil() { aller("accueil", 0, null); }, suivi() { aller(permis() ? "suivi" : "detail"); },
+  kg(n) { const e = $("#poids"); e.value = +e.value + +n; e.dispatchEvent(new Event("input", { bubbles: true })); },
+  vers(n) { viser(borne(but + +n, 0, rue.length - 1)); ($(`[data-a="vers:${n}"]:not(:disabled)`) || $("h1", pan)).focus({ preventScroll: true }); },
+  liste() {
+    const v = voisins(moi), i = v.findIndex(e => autre && e.d.id === autre.id), suite = [...v.slice(i + 1), ...v.slice(0, Math.max(i, 0))];
+    aller("resultats", etape, (suite.find(e => e.r.niveau !== "2") || suite[0] || {}).d || null);
+  }, detail() { aller(autre ? "detail" : "resultats"); }, completer() { aller("completer"); }, demande() { aller(permis() ? "demande" : "detail"); },
+  recommencer() {
+    // la première touche demande confirmation dans le bouton, la seconde efface
+    const b = $("[data-a=recommencer]");
+    if (b && !b.dataset.sur) { b.dataset.sur = 1; b.textContent = (meute.length ? t().surUn(moi.nom) : t().sur1).replace(" ?", "\u00a0?"); dis(b.textContent); return; }
+    moi.photos.forEach(u => URL.revokeObjectURL(u)); gardeDit = false; if (meute.length) { effaces.add(moi.cid); prendre(meute.shift()); sauver(); } else { oublierTout(); oublierSon(); nonGarde = false; remis = {}; demandeH = false; ideeVue = null; moi = NEUF(); } if (prof) history.go(-prof); else { ecran = "accueil"; etape = 0; autre = null; rendre(); } },
+  fiche() { aller("fiche"); }, champ(i) { aller("champ", +i, autre, true); }, edit(i) { aller("question", +i, autre, true); }, sante() { aller("completer", etape, autre, true); },
+  enregistrer() {
+    if (sort) return;
+    if (ecran === "champ" && CHAMPS[etape] === "quartier" && /\d{2,}|(^|\s)(rua|r\.|av\.?|avenida|travessa|alameda|rodovia|estrada|rue|avenue)(\s|$)/i.test(moi.quartier)) { $("#refus").textContent = t().pasRue; $("#champ").focus(); return; }
+    if (ecran === "champ") moi[CHAMPS[etape]] = moi[CHAMPS[etape]].trim();
+    sort = true; history.back();
+  }, retourRue() { aller("resultats", etape, null); },
+  jour() { demandeH = false; aller("jour"); }, groupe() { aller("groupe"); }, carnet() { aller("carnet"); }, carte() { aller("carte"); }, code() { aller("code"); },
+  corriger() { ideeVue = { i: ideeDuJour(), j: cleJour() }; ACTIONS.fini(); },
+  fini() { demandeH = true; rendre(false); $("[data-a^=humeur]").focus({ preventScroll: true }); }, autreIdee() { moi.saut++; rendre(false); $("[data-a=autreIdee]").focus({ preventScroll: true }); dis($(".idee h3").textContent); },
+  humeur(h) { const { j, i } = ideeVue; moi.carnet = [{ j, i, h }, ...moi.carnet.filter(c => c.j !== j || c.i === GRP)].slice(0, 120); demandeH = "dit"; rendre(false); dis(t().apresH[h]); },
+  changerVille() { moi.ville = ""; moi.groupe = ""; rendre(); },
+  grp(h) { if (h !== "non") moi.carnet = [{ j: moi.groupe, i: GRP, h }, ...moi.carnet.filter(c => c.j !== moi.groupe || c.i !== GRP)].slice(0, 120); moi.groupe = prochain(); rendre(false); $("h2", pan).focus({ preventScroll: true }); dis(h === "non" ? t().dansJ(avantGroupe()) : t().apresH.bien); },
+  noter() { moi.groupe = moi.groupe ? "" : prochain(); rendre(false); $("[data-a=noter]").focus({ preventScroll: true }); }, inviter() { const x = t(); partager(x.groupeMsg(moi.ville)); },
+  garder() {
+    const b = $("[data-a=garder]"); if (moi.garde && meute.length && b && !b.dataset.sur) { b.dataset.sur = 1; b.textContent = t().surTous.replace(" ?", "\u00a0?"); dis(b.textContent); return; }
+    moi.garde = !moi.garde; nonGarde = !moi.garde; gardeDit = false; const ok = moi.garde ? sauver(true) : (oublierTout(), true); if (!ok) moi.garde = false; justeGarde = moi.garde; rendre(false); if (!ok) $("#refus").textContent = t().pasGarde; else dis(moi.garde ? t().garde : t().garder); ($("[data-a=garder]") || $("h1,h2", pan)).focus({ preventScroll: true }); },
+  partagerCarte() { const c = $("#carte"), m = messageCarte(); if (!c.dataset.ok || !navigator.share) return partager(m); c.toBlob(b => partager(m, b && new File([b], "carte.png", { type: "image/png" })), "image/png"); }, copierCarte() { copierTexte(messageCarte()); },
+  envoyerInvit() { partager($(".msg").textContent.replace(/^[«“"\s]+|[»”"\s]+$/g, "")); }, demanderRep() { partager(t().demandeMsg(autre.nom)); },
+  ajouterChien() {
+    const x = t(), d = lireCode($("#codeTxt").value), non = m => { $("#refus").textContent = m; $("#codeTxt").focus(); };
+    if (!d) return non(x.codeNon); if ([moi, ...meute].some(m => d.id === "ami" + m.cid)) return non(x.codeMien); if (moi.bloques.includes(d.id)) return non(x.codeBloque(nomDe(d.id)));
+    const deja = moi.copains.findIndex(c => c.id === d.id); if (deja >= 0) { if (d.jour < moi.copains[deja].jour) return non(x.codeVieux); moi.copains[deja] = d; } else if (moi.copains.length >= 6) return non(x.codePlein); else moi.copains.unshift(d);
+    if (QS.every(pret)) { batirRue(moi); ecran = "resultats"; autre = null; but = Math.max(0, rue.findIndex(e => e.d.id === d.id)); profRue = prof; aller("detail", etape, d); /* « Retour » mène à lui dans la rue, pas à la case vide */ } else aller("question", 0);
+  },
+  oublier() { const id = autre.id; moi.copains = moi.copains.filter(c => c.id !== id); if (profRue && profRue < prof) history.go(profRue - prof); else aller("resultats", etape, null); },
+  voisin() { aller("voisin"); }, signaler() { moi.motif = ""; aller("signaler"); }, signale() { if (moi.motif) aller("signale"); },
+  bloquer() { const id = autre.id; if (moi.bloques.includes(id)) return; moi.bloques.push(id); if (autre.ami) { moi.nomsB[id] = autre.nom; remis[id] = autre; moi.copains = moi.copains.filter(c => c.id !== id); }
+    if (profRue && profRue < prof) { bloqueId = id; history.go(profRue - prof); } else { aller("resultats", etape, null); vientDe = id; rendre(); }
+    dis(t().bloque(nomDe(id))); },
+  debloquer(id) { moi.bloques = moi.bloques.filter(b => b !== id); delete moi.nomsB[id]; if (remis[id] && moi.copains.length < 6) moi.copains.unshift(remis[id]); delete remis[id]; vientDe = null; rendre(); },
+  retirer(i) { if (performance.now() - retrait < 600) return; retrait = performance.now(); const [u] = moi.photos.splice(+i, 1); URL.revokeObjectURL(u); rendre(false); $("#photos").focus({ preventScroll: true }); },
+  voir(id) { aller("detail", etape, TOUS().find(d => d.id === id)); }
+};
+app.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.a) { const [a, id] = b.dataset.a.split(":"); ACTIONS[a]?.(id); return; }
+  const { c, v } = b.dataset;
+  if (c === "evite") {
+    if (v === "rien") moi.evite = moi.evite.includes("rien") ? [] : ["rien"];
+    else { moi.evite = moi.evite.filter(e => e !== "rien"); moi.evite = moi.evite.includes(v) ? moi.evite.filter(e => e !== v) : [...moi.evite, v]; }
+  } else moi[c] = c === "robe" ? +v : v;
+  if (c === "vac") moi.vacLe = cleJour(); if (c === "chaleur") moi.chalLe = cleJour();
+  if (moi.sexe !== "f" || moi.ster === "oui") moi.chaleur = moi.chalLe = "";
+  rendre(false); $(`[data-c="${c}"][data-v="${v}"]`)?.focus({ preventScroll: true });
+  if (c === "quand" || c === "ou") dis($(".msg").textContent);
+});
+app.addEventListener("input", ev => {
+  if (ev.target.id === "champ") { moi[CHAMPS[etape]] = ev.target.value.replace(/^\s+/, ""); return; }
+  if (ev.target.type === "file" || ev.target.id === "codeTxt") return;
+  if (ev.target.id === "nom") moi.nom = ev.target.value.replace(/^\s+/, "");
+  if (ev.target.id === "poids") { moi.kg = +ev.target.value; moi.kgOk = true; $("#kg").textContent = moi.kg + " kg"; ev.target.setAttribute("aria-valuetext", moi.kg + " kg"); $("#toucher").textContent = ""; }
+  $("#portrait").innerHTML = portrait(); $("[data-a=suite]").disabled = !pret(QS[etape]); jouer();
+});
+// toucher le curseur sans le bouger valide aussi le poids affiché
+app.addEventListener("click", ev => { if (ev.target.id === "poids" && !moi.kgOk) ev.target.dispatchEvent(new Event("input", { bubbles: true })); });
+app.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.id === "nom") ACTIONS.suite(); if (ev.key === "Enter" && ev.target.id === "champ") ACTIONS.enregistrer(); if (ev.key === "Enter" && ev.target.id === "codeTxt") ACTIONS.ajouterChien(); });
+// Photos : réduites et réécrites sur le téléphone, ce qui retire aussi le lieu caché dans le fichier.
+async function reduire(f) {
+  const b = await createImageBitmap(f), k = Math.min(1, 1000 / Math.max(b.width, b.height)), c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(b.width * k)); c.height = Math.max(1, Math.round(b.height * k)); c.getContext("2d").drawImage(b, 0, 0, c.width, c.height); b.close();
+  const o = await new Promise(ok => c.toBlob(ok, "image/jpeg", .84)); if (!o) throw new Error("photo"); return URL.createObjectURL(o);
+}
+app.addEventListener("change", async ev => {
+  if (ev.target.id !== "photos") return;
+  const pour = moi; let rate = 0, trop = 0; $("#photoMsg").textContent = t().prepare; dis(t().prepare);
+  for (const f of [...ev.target.files]) {
+    if (pour.photos.length >= 5) { trop++; continue; }
+    try { const u = await reduire(f); if ([moi, ...meute].some(m => m.cid === pour.cid) && pour.photos.length < 5) pour.photos.push(u); else URL.revokeObjectURL(u); } catch (e) { rate++; }
+  }
+  if (moi !== pour || ecran !== "fiche") return;
+  rendre(false); ($("#photos") || $("[data-a^=retirer]")).focus({ preventScroll: true });
+  const m = [rate && t().photoNon(rate), trop && t().photoTrop(trop)].filter(Boolean).join(" "); if (m) { $("#photoMsg").textContent = m; dis(m); }
+});
+let hautAv = 0;
+// le cadre ne doit jamais glisser (clavier du téléphone) : « Retour » sortirait de l'écran
+app.addEventListener("scroll", () => { app.scrollTop = 0; });
+pan.addEventListener("scroll", () => { const y = pan.scrollTop; { const h = $("#haut"), b = $("[data-a=son]", h); h.style.setProperty("--rx", h.clientWidth - 44 - b.offsetLeft + "px"); h.classList.toggle("cache", ecran === "detail" && y > 120 && y > hautAv); } hautAv = y; });
+relire();
+let jourVu = cleJour();
+document.addEventListener("visibilitychange", () => { if (document.hidden || copie) return; perimer(); if (jourVu !== cleJour() && demandeH !== true) demandeH = false; jourVu = cleJour(); if (["jour", "groupe", "carnet"].includes(ecran)) rendre(false); });
+addEventListener("storage", ev => { if (!moi.garde || copie || (ev.key !== CLE && ev.key !== null)) return; const avant = moi.cid; if (ev.newValue === null) moi.garde = false; else relire(); recu = true; try { if (moi.cid !== avant) { demandeH = false; ideeVue = null; aller("resultats", 0, null); return; } if (["jour", "carnet", "fiche", "resultats", "carte"].includes(ecran)) rendre(false); } finally { recu = false; } });
+batirScene();
+history.replaceState(lieu(0), "");
+if (QS.every(pret)) aller(empeche() ? "jour" : "resultats"); else rendre(false);
+setTimeout(() => [...EXEMPLES.flatMap(tetePoils), ...ROBES.flatMap(q => ["t", "d"].flatMap(o => corpsPoils({ ...q, o })))].forEach(prevoir), 900);
+</script>
+</body>
+</html>
