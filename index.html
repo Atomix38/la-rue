@@ -1998,7 +1998,7 @@ app.addEventListener("pointerdown", ev => { if (ev.target.closest("#fEcr button"
 app.addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
   if (b.dataset.a) { const [a, id] = b.dataset.a.split(":"); ACTIONS[a]?.(id); return; }
-  const { c, v } = b.dataset;
+  const { c, v } = b.dataset; if (!c) return; // la flèche de la conversation envoie le message elle-même
   if (c === "evite") {
     if (v === "rien") moi.evite = moi.evite.includes("rien") ? [] : ["rien"];
     else { moi.evite = moi.evite.filter(e => e !== "rien"); moi.evite = moi.evite.includes(v) ? moi.evite.filter(e => e !== v) : [...moi.evite, v]; }
@@ -2071,7 +2071,7 @@ setTimeout(() => [...EXEMPLES.flatMap(tetePoils), ...ROBES.flatMap(q => ["t", "d
 // Relancer la page sans rien perdre : jamais au milieu d'une saisie, ni si une photo disparaîtrait.
 const peutRelancer = () => !estPj() && !nouveau && !copie && !["question", "champ", "maitre", "completer", "code", "kq"].includes(ecran) && ![moi, ...meute].some(m => m.photos.length) && (moi.garde ? sauver() : !moi.nom);
 /* ---------- Mise à jour automatique ---------- */
-const VERSION = "9a9fe0f92d", sienne = () => new URLSearchParams(location.search).get("v");
+const VERSION = "47cd6d1b39", sienne = () => new URLSearchParams(location.search).get("v");
 let derniereVue = 0;
 async function aJour() {
   if (document.hidden || Date.now() - derniereVue < 5000) return; derniereVue = Date.now();
