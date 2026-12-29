@@ -217,7 +217,16 @@ fieldset{border:0;padding:0;margin-top:16px;min-width:0}legend{font-weight:650;p
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [data-fil="1"] #panneau{inset:0!important;max-height:none!important;border-radius:0!important;padding:0!important;background:#fffaf1!important;box-shadow:none!important;display:flex;flex-direction:column;overflow:hidden!important}
 .filT{flex:none;display:flex;align-items:flex-end;justify-content:center;gap:8px;height:172px;background:linear-gradient(#fff3,#fff0 60%),var(--f);border-bottom:7px solid var(--p);overflow:hidden}
-.tf{width:100px;margin-bottom:-14px}.filT.fete{animation:feteH 1.5s cubic-bezier(.3,0,.2,1) backwards}.filT.fete .tf{animation:feteG 1.5s cubic-bezier(.3,0,.2,1) backwards}.filT.fete .tf:last-child{animation-name:feteD}.filT.fete .pc{animation:feteP .5s 1s cubic-bezier(.2,.9,.3,1.6) backwards}@keyframes feteH{0%,62%{height:300px}}@keyframes feteG{0%{transform:translateX(-90px) scale(1.5)}38%,62%{transform:translateX(54px) scale(1.5) rotate(7deg)}}@keyframes feteD{0%{transform:translateX(90px) scale(1.5)}38%,62%{transform:translateX(-54px) scale(1.5) rotate(-7deg)}}@keyframes feteP{from{opacity:0;transform:scale(.4)}}@media(prefers-reduced-motion:reduce){.filT.fete,.filT.fete *{animation:none!important}}.puces{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0;padding:0}.puces li{background:#fff;border-radius:99px;padding:6px 12px;font-size:15px;font-weight:600;box-shadow:0 0 0 1.5px #1a143018}.porP{margin-top:12px;text-align:center;font-weight:650;color:#0b7a4b}.oks{list-style:none;margin:0;padding:0;font-weight:650;color:#0b7a4b}.filT .pc{margin-bottom:18px;background:#fffdf8;border-radius:22px;padding:9px 13px 10px;text-align:center;box-shadow:0 8px 18px -8px #1a143080}.pc b{display:block;font:800 30px/1 var(--titre);letter-spacing:-.03em}.pc small{font-size:14px;font-weight:650;color:#0b7a4b;white-space:nowrap}
+.tf{width:100px;margin-bottom:-14px}
+/* « C'est un match ! » : un écran entier, une seule fois, qui attend qu'on le quitte */
+.mat{flex:1;min-height:0;display:flex;flex-direction:column}.matT{flex:1 1 0;min-height:0;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#fff3,#fff0 60%),var(--f)}
+.matT .tm{position:relative;flex:none;width:min(54vw,33vh,250px);margin:0 -3.5% -18px;rotate:4deg;animation:matG .8s cubic-bezier(.2,.8,.3,1.25) backwards}.matT .tm:last-child{rotate:-4deg;animation-name:matD}
+@keyframes matG{from{transform:translateX(-90vw)}}@keyframes matD{from{transform:translateX(90vw)}}@keyframes matP{from{opacity:0;scale:.4}}@keyframes matL{from{opacity:0;translate:0 12px}}
+.matB{flex:0 1 auto;min-height:0;overflow-y:auto;position:relative;border-top:7px solid var(--p);padding:18px 22px calc(20px + env(safe-area-inset-bottom));text-align:center}.matB h2{font-size:36px;line-height:1.05}.matN{margin-top:5px;font-weight:650;font-size:18px;overflow-wrap:anywhere}
+.mat.pose *{animation:none!important}.matX{font-size:15px;color:var(--gris);margin-top:2px}.matB .tx{display:block;margin-top:10px;font:800 58px/1 var(--titre);letter-spacing:-.04em;color:#0b7a4b;animation:matP .5s .75s cubic-bezier(.2,.9,.3,1.6) backwards}.matB .tx.moy{color:#8a5a00}
+.matR{list-style:none;display:grid;gap:8px;margin:14px 0 18px;padding:0}.matR li{font-weight:650;font-size:18px;line-height:1.25;animation:matL .4s 1.1s backwards}.matR li+li{animation-delay:1.3s}.matR li:not(.pr)::before{content:"✓";color:#0b7a4b;margin-right:8px}.matR .pr{background:#fdeed2;color:#6b4300;border-radius:18px;padding:10px 14px;font-size:16px}
+@media(max-height:640px){.matB{padding-top:13px}.matB h2{font-size:30px}.matB .tx{font-size:46px;margin-top:6px}.matR{gap:6px;margin:10px 0 12px}.matR li{font-size:16px}.matR .pr{padding:8px 12px}}
+.puces{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0;padding:0}.puces li{background:#fff;border-radius:99px;padding:6px 12px;font-size:15px;font-weight:600;box-shadow:0 0 0 1.5px #1a143018}.porP{margin-top:12px;text-align:center;font-weight:650;color:#0b7a4b}.oks{list-style:none;margin:0;padding:0;font-weight:650;color:#0b7a4b}.filT .pc{margin-bottom:18px;background:#fffdf8;border-radius:22px;padding:9px 13px 10px;text-align:center;box-shadow:0 8px 18px -8px #1a143080}.pc b{display:block;font:800 30px/1 var(--titre);letter-spacing:-.03em}.pc small{font-size:14px;font-weight:650;color:#0b7a4b;white-space:nowrap}
 .qui{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 18px 0}.qui h2{font:650 18px/1.2 Outfit,sans-serif!important;letter-spacing:0;margin:0;min-width:0;overflow-wrap:anywhere}.pts{flex:none;min-height:44px;font-size:15px;color:var(--gris);text-decoration:underline;text-underline-offset:3px}
 #filH{flex:none}.epi{margin:0 16px 2px;padding:9px 14px;border-radius:16px;background:#e4f3ea;color:#0a5c39;font-weight:650;font-size:16px;line-height:1.3}.epi.al{background:#fdeed2;color:#6b4300}.epi p{margin:0}.epi .lien{padding:0}
 #fil{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:8px 16px 12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
@@ -314,6 +323,7 @@ fr: {
   mNomNon: "Écris seulement ton prénom.", mNomVide: "Il manque ton prénom.", motNon: "Pas de numéro, d’adresse ni de lien ici.", mot: "Sa petite phrase", qMot: n => `${n} en une phrase ?`, motP: "Un petit détail qui fait sourire. Pas de numéro, d’adresse ni de lien.", motE: "Salue tout le monde, surtout le boulanger.",
   carteMot: "Il contient aussi sa petite phrase.", carteM: l => `Ta fiche maître y est aussi : ${l}.`, mQ: { nom: "prénom", mot: "phrase", duree: "durée des balades", style: "goût pour discuter ou pour le calme" }, carteH1: "Tes horaires y sont, puisque c’est un match.", carteH0: "Tes horaires n’y sont pas.", carteFin: "Une fois envoyé, tu ne peux plus le reprendre.",
   fl: {
+    mPor: "Vous voulez tous deux une portée", mR: { energie: "La même énergie", kg: "Des gabarits proches", social: "À l’aise avec les autres chiens", age: "La même tranche d’âge" }, mRK: { energie: "La même énergie", social: "Deux chats confiants", face: "Curieux des autres chats", age: "La même tranche d’âge" }, salut: n => `Dire bonjour à ${n}`,
     j: { sam: "Samedi matin", dim: "Dimanche matin", soir: "Un soir" }, jd: { sam: "samedi matin", dim: "dimanche matin", soir: "un soir" }, parc: "en laisse", prop: "Proposé",
     dit: (a, b) => `${a} a dit oui à ${b} !`, sonM: b => `Le maître ${de_(b)}`, vetL: b => `Le maître ${de_(b)} a reçu le oui`, voir: j => `On se retrouve ${j} ?`, voirK: j => `Une visite ${j} ?`, rVoir: [b => `Ça marche ! ${b} prend sa balle.`, () => "D’accord, à bientôt !"], rVoirK: [() => "Avec plaisir. On les laisse se sentir à travers la porte d’abord.", () => "Parfait, je prépare une pièce calme."],
     por: (a, b) => `Et si ${a} et ${b} avaient des petits ?`, rPor: "J’adorerais. On voit chacun le vétérinaire d’abord ?", oui: a => `Le vétérinaire a dit oui pour ${a}.`, rOui: b => `Oui pour ${b} aussi !`, non: "Le vétérinaire préfère que non.", rNon: "Alors on n’insiste pas. On peut se revoir quand même.",
@@ -463,6 +473,7 @@ pt: {
   mNomNon: "Escreva só o primeiro nome.", mNomVide: "Falta seu nome.", motNon: "Sem telefone, endereço ou link aqui.", mot: "Em uma frase", qMot: n => `${n} em uma frase?`, motP: "Um detalhe que faz sorrir. Sem telefone, endereço ou link.", motE: "Cumprimenta todo mundo, principalmente o padeiro.",
   carteMot: "Leva também a frase curta da ficha.", carteM: l => `Sua ficha de tutor vai junto: ${l}.`, mQ: { nom: "nome", mot: "frase", duree: "duração dos passeios", style: "preferência por conversa ou sossego" }, carteH1: "Seus horários vão junto, porque deu match.", carteH0: "Seus horários não vão.", carteFin: "Depois de enviado, não dá para desfazer.",
   fl: {
+    mPor: "Vocês dois querem uma ninhada", mR: { energie: "A mesma energia", kg: "Portes parecidos", social: "À vontade com outros cachorros", age: "A mesma faixa de idade" }, mRK: { energie: "A mesma energia", social: "Dois gatos confiantes", face: "Curiosos com outros gatos", age: "A mesma faixa de idade" }, salut: n => `Dar oi para ${n}`,
     j: { sam: "Sábado de manhã", dim: "Domingo de manhã", soir: "Uma noite" }, jd: { sam: "sábado de manhã", dim: "domingo de manhã", soir: "uma noite dessas" }, parc: "na guia", prop: "Proposta",
     dit: (a, b) => `${a} disse sim para ${b}!`, sonM: b => `O tutor de ${b}`, vetL: b => `O tutor de ${b} recebeu o sim`, voir: j => `Vamos nos encontrar ${j}?`, voirK: j => `Que tal uma visita ${j}?`, rVoir: [b => `Combinado! ${b} leva a bolinha.`, () => "Combinado, até lá!"], rVoirK: [() => "Com prazer. Primeiro a gente deixa os dois se cheirarem pela porta.", () => "Perfeito, vou preparar um cômodo calmo."],
     por: (a, b) => `E se ${a} e ${b} tivessem filhotes?`, rPor: "Eu adoraria. Cada um passa no veterinário primeiro?", oui: a => `O veterinário liberou ${a}.`, rOui: b => `O veterinário também liberou ${b}!`, non: "O veterinário prefere que não.", rNon: "Então a gente não insiste. Dá para se ver mesmo assim.",
@@ -1421,7 +1432,7 @@ function pourQui(d) { // la demande vise un autre de mes chiens : on passe à lu
 const montrerInvite = d0 => {
   if (d0.chat) return kMontrer(d0);
   const d = pourQui(d0); aller("resultats", 0, d);
-  fete = d.oui === moi.cid && mutuel(d) && !fil(moi, d).n; if (empeche()) avis(t().lienAttend(d.nom)); else if (d.oui === moi.cid) aller(mutuel(d) && complet() && peutOui(d) ? "accord" : "detail", 0, d);
+  if (d.oui === moi.cid && mutuel(d)) feter(moi, d); if (empeche()) avis(t().lienAttend(d.nom)); else if (d.oui === moi.cid) aller(mutuel(d) && complet() && peutOui(d) ? "accord" : "detail", 0, d);
 };
 function lienTouche() {
   prof++; const d = ouvrirLien(); if (copie) ["copains", "ouis", "heures"].forEach(k => copie[k] = moi[k]); history.replaceState(lieu(pan.scrollTop), "");
@@ -1615,17 +1626,30 @@ function filHaut(a, d, c) {
   const x = t().fl, f = filVu(a, d), s = fArret(a, d, c, f), r = f.rdv && Date.now() < f.rdv.d ? `<div class="epi">${d.ami ? x.prop + (lg === "fr" ? " : " : ": ") : ""}${d.ami ? x.jd[f.rdv.j] : x.j[f.rdv.j]}${c ? "" : ", " + x.parc}</div>` : "";
   return s ? `<div class="epi al" role="status">${s}</div>` : r;
 }
-let brouillon = "", fete = false; // fete : le match vient de se faire, les deux têtes se rapprochent une fois
+let brouillon = "", fete = "", feteVue = ""; // fete : le match qui vient de se faire ; son écran reste tant qu'on n'a pas dit bonjour
+const matOk = (a, d, c) => (c ? comparerK(a, d) : comparer(a, d)).niveau !== "2" && (c || !empeche() && !dMal(a, d.id)); // devenu impossible : pas de fête, la conversation dit pourquoi
+const feter = (a, d) => { if (!fil(a, d).n) { fete = fCle(a, d); feteVue = ""; } };
+// deux raisons au plus, seulement des vraies ; une prudence garde sa place
+function matRaisons(a, d, c) {
+  const x = t().fl, r = c ? comparerK(a, d) : comparer(a, d), e = c ? ententeK(r, a, d) : entente(r, a, d), por = fOuvert(a, d, c) && !fOccupe(a, d) && (c || d.ami || PORTEES.includes(d)) && ![a, d].some(z => z.sexe === "f" && z.age === "jeune");
+  const bon = [...(por ? [x.mPor] : []), ...(e ? e.l.filter(l => !l[2]).map(([k]) => (c ? x.mRK : x.mR)[k]) : [])], pr = r.niveau === "1" ? c ? kMots(r, true)[0] : point(r.point) : r.niveau !== "x" ? "" : c ? kMots(r, true).slice(-1)[0] : flou(d) ? t().manqueA(esc(d.nom)) : t().duo.manque;
+  return bon.slice(0, pr ? 1 : 2).map(l => `<li>${l}</li>`).join("") + (pr ? `<li class="pr">${pr}</li>` : "");
+}
+function pageMatch() {
+  const c = fChat(), a = fMoi(), d = fLui(), p = taux(a, d, c), l = matRaisons(a, d, c), pr = "1x".includes((c ? comparerK(a, d) : comparer(a, d)).niveau), vu = feteVue === fete; feteVue = fete;
+  return `<div class="mat${vu ? " pose" : ""}" style="--f:${d.mur};--p:${d.porte}"><div class="matT" aria-hidden="true"><span class="tm">${fTete(c, a, 300)}</span><span class="tm">${fTete(c, d, 300)}</span></div><div class="matB"><h2 tabindex="-1">${t().matchH}</h2><p class="matN">${esc(a.nom)} ${t().et} ${esc(d.nom)}</p>${d.ami ? "" : `<p class="matX">${t().matchEx}</p>`}${p === null ? "" : `<b class="tx${pr ? " moy" : ""}">${p} %</b>`}${l ? `<ul class="matR">${l}</ul>` : ""}${btn("p", "fSalut", t().fl.salut(esc(d.nom)))}</div></div>`;
+}
 const filBas = (a, d, c) => { const u = fU(a, d), l = filBulles(a, d, c); return `<div class="bb${u.choix === "nb" ? " nb" : ""}">${l.map(([k, v]) => btn("bu", k, v)).join("")}</div>`; };
 function pageFil() {
-  const c = fChat(), a = fMoi(), d = fLui(), x = t().fl, p = taux(a, d, c); Object.assign(fU(a, d), { choix: "", plus: 0, note: "" }); fNet(a, d, c); if (a.fils[d.id] && !fU(a, d).att) a.fils[d.id].nv = false; const fe = fete ? " fete" : ""; fete = false;
-  return `<div class="filT${fe}" style="--f:${d.mur};--p:${d.porte}"><span class="tf" aria-hidden="true">${fTete(c, a, 220)}</span><div class="pc">${p === null ? "" : `<b>${p} %</b>`}<small>${t().matchH}</small></div><span class="tf" aria-hidden="true">${fTete(c, d, 220)}</span></div><div class="qui"><h2 tabindex="-1">${d.mNom ? `${esc(d.mNom)} ${t().et} ` : ""}${esc(d.nom)}</h2>${btn("pts", "fPlus", x.souci)}</div><div id="filH">${filHaut(a, d, c)}</div><ul id="fil" aria-live="polite">${filListe(a, d, c)}</ul><div class="dk"><p class="fait" id="partage" role="status"></p><div id="filB">${filBas(a, d, c)}</div><form id="fEcr"><input id="fTxt" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="${(d.mNom ? x.ecr(esc(d.mNom)) : x.ecr0)}" aria-label="${(d.mNom ? x.ecr(esc(d.mNom)) : x.ecr0)}" value="${esc(brouillon)}"><button type="submit" aria-label="${x.env}">${icone('<path d="M5 12h13M12 5l7 7-7 7"/>')}</button></form></div>`;
+  if (fete && fete === fCle(fMoi(), fLui()) && matOk(fMoi(), fLui(), fChat())) return pageMatch();
+  const c = fChat(), a = fMoi(), d = fLui(), x = t().fl, p = taux(a, d, c); Object.assign(fU(a, d), { choix: "", plus: 0, note: "" }); fNet(a, d, c); if (a.fils[d.id] && !fU(a, d).att) a.fils[d.id].nv = false;
+  return `<div class="filT" style="--f:${d.mur};--p:${d.porte}"><span class="tf" aria-hidden="true">${fTete(c, a, 220)}</span><div class="pc">${p === null ? "" : `<b>${p} %</b>`}<small>${t().matchH}</small></div><span class="tf" aria-hidden="true">${fTete(c, d, 220)}</span></div><div class="qui"><h2 tabindex="-1">${d.mNom ? `${esc(d.mNom)} ${t().et} ` : ""}${esc(d.nom)}</h2>${btn("pts", "fPlus", x.souci)}</div><div id="filH">${filHaut(a, d, c)}</div><ul id="fil" aria-live="polite">${filListe(a, d, c)}</ul><div class="dk"><p class="fait" id="partage" role="status"></p><div id="filB">${filBas(a, d, c)}</div><form id="fEcr"><input id="fTxt" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="${(d.mNom ? x.ecr(esc(d.mNom)) : x.ecr0)}" aria-label="${(d.mNom ? x.ecr(esc(d.mNom)) : x.ecr0)}" value="${esc(brouillon)}"><button type="submit" aria-label="${x.env}">${icone('<path d="M5 12h13M12 5l7 7-7 7"/>')}</button></form></div>`;
 }
 function filFond() { const z = $("#fil"); if (!z) return; z.scrollTop = z.scrollHeight; const p = z.lastElementChild; if (p && p.classList.contains("ct")) z.scrollTop = Math.min(z.scrollTop, p.offsetTop - z.offsetTop - 6); }
 function filMaj() { // le champ où l'on écrit n'est jamais redessiné : le clavier reste ouvert
   const c = fChat(), a = fMoi(), d = fLui(), foc = document.activeElement && document.activeElement.closest("#filB,#fil"); $("#fil").innerHTML = typo(filListe(a, d, c)); $("#filH").innerHTML = typo(filHaut(a, d, c)); $("#filB").innerHTML = typo(filBas(a, d, c)); filFond(); if (foc) ($("#filB button") || $(".qui h2")).focus({ preventScroll: true }); phRange();
 }
-const filVisible = (c, a, d) => estFil() && fChat() === c && fMoi() === a && fLui().id === d.id;
+const filVisible = (c, a, d) => estFil() && !!$("#fil") && fChat() === c && fMoi() === a && fLui().id === d.id;
 // Un geste : mon message, puis la réponse de l'exemple. Tout est gardé tout de suite ; seule l'arrivée de la réponse est jouée à l'écran.
 function filDit(miens, siens, fait) {
   const c = fChat(), a = fMoi(), d = fLui(), f = filMien(a, d), u = fU(a, d), avant = { rdv: f.rdv, por: f.por }; if (u.att) return; u.choix = ""; u.plus = 0; u.note = ""; f.m.push(...miens); fait && fait(f); f.an = false; f.t = Date.now(); f.n++;
@@ -1693,7 +1717,7 @@ function kOuvrir(code) {
 }
 function kMontrer(d) { // son chat, à la première fenêtre ; si on me répond, directement nous deux
   if (!chats.length) return aller("accueil", 0, null); const i = d.oui ? chats.findIndex(m => m.id === d.oui) : -1; if (i >= 0) ci = i; sauverK(); aller("kfen", 0, null);
-  if (i >= 0) { kaId = d.id; fete = !fil(kc(), kAutre()).n; aller(kMutuel(d) && kLibre(kc(), kAutre()) ? "kmatch" : "kdeux", 0); } else if (d.oui) avis(t().ka.pasLui(d.nom));
+  if (i >= 0) { kaId = d.id; if (kMutuel(d)) feter(kc(), d); aller(kMutuel(d) && kLibre(kc(), kAutre()) ? "kmatch" : "kdeux", 0); } else if (d.oui) avis(t().ka.pasLui(d.nom));
 }
 let chats = [], ci = 0, kd = null, kvu = false, kaId = "", kEchec = false; // kd : la fiche en cours d'écriture
 const kEntier = c => !!(c && nomPropre(c.nom)) && ["age", "energie", "social", "face", "vecu", "sexe", "ster", "vac", "but"].every(k => c[k]);
@@ -1803,7 +1827,7 @@ const KACT = {
   kBloquer() { const d = kAutre(); if (!d || !d.ami) return; chats.forEach(m => fQuitte(m, d.id)); kAmis = kAmis.filter(c => c.id !== d.id); kBlo = [d, ...kBlo].slice(0, 6); sauverK(); aller("kfen", 0); avis(t().bloque(d.nom)); },
   kDebloquer(id) { const d = kBlo.find(c => c.id === id); if (!d) return; if (kAmis.length >= 6) return avis(t().ka.plein); kBlo = kBlo.filter(c => c.id !== id); kAmis.unshift(d); sauverK(); rendre(); },
   kFen() { aller("kfen", 0); }, kVoir(id) { kaId = id; aller("kdeux", 0); }, kMatch() { aller("kmatch", 0); }, kRevoir(id) { kaId = id; aller("kmatch", 0); },
-  kDit(v) { const m = kc(); if (v === "oui" && !kLibre(m, kAutre())) return; if (v) { m.choix[kaId] = v; const d = kAutre(); if (v === "oui" && d.ami && kMutuel(d) && !fil(m, d).n) filMien(m, d).an = true; } else { delete m.choix[kaId]; kNet(m); } sauverK(); if (v === "oui" && kMutuel(kAutre())) { fete = true; aller("kmatch", 0); } else if (v === "oui") kDire("[data-a=kEnvoi]"); else if (v) aller("kfen", 0); else kDire(".ouinon button"); },
+  kDit(v) { const m = kc(); if (v === "oui" && !kLibre(m, kAutre())) return; if (v) { m.choix[kaId] = v; const d = kAutre(); if (v === "oui" && d.ami && kMutuel(d) && !fil(m, d).n) filMien(m, d).an = true; } else { delete m.choix[kaId]; kNet(m); } sauverK(); if (v === "oui" && kMutuel(kAutre())) { feter(m, kAutre()); aller("kmatch", 0); } else if (v === "oui") kDire("[data-a=kEnvoi]"); else if (v) aller("kfen", 0); else kDire(".ouinon button"); },
   kSuivi() { aller("ksuivi", 0); }, kVie() { aller("kvie", 0); }, kFiche() { aller("kfiche", 0); }, kChat(i) { ci = +i; sauverK(); kDire(`[data-a="kChat:${i}"]`); },
   kVieGo() { const n = nomPropre($("#kVieNom").value); if (!n) { $("#refus").textContent = t().mNomNon; return $("#kVieNom").focus(); } kc().vie = { id: "", nom: n, e: 0, vu: true }; sauverK(); rendre(); },
   kVieS() { if (pjVite()) return; const v = kc().vie; kBouge = true; v.vu = true; v.e = Math.min(3, v.e + 1); sauverK(); rendre(); }, kVieR() { const v = kc().vie; v.e = Math.max(0, v.e - 1); sauverK(); rendre(); },
@@ -1831,7 +1855,7 @@ function rendre(neuf = true) {
   if (!copie && !nouveau && ecran !== "completer" && !enChat()) { dNet(moi); if (estPj() && pj.id) { if (moi.cid === pj.moi && moi.por && moi.por.id === pj.id) { if (moi.por !== pj) { pj = moi.por; pjAvant = []; } pjGarde(); } else ecran = "carnet"; } else if (ecran === "pjVie" && !moi.vie) ecran = "carnet"; }
   if (!copie && !nouveau && !kd && ecran !== "completer") fNets();
   const h = ECRANS[ecran](), y = pan.scrollTop;
-  pan.innerHTML = typo(h); app.dataset.fil = $("#fil") ? 1 : 0; filFond(); chemin[rang0()] = ecran;
+  pan.innerHTML = typo(h); app.dataset.fil = $("#fil,.mat") ? 1 : 0; filFond(); chemin[rang0()] = ecran;
   $("#haut").innerHTML = `<div class="g">${ecran === "accueil" ? "" : btn("rt", "retour", icone('<path d="M15 5l-7 7 7 7"/>') + (MERE() ? nomLieu(MERE()) : x.retour), MERE() ? `aria-label="${x.retour} : ${nomLieu(MERE())}"` : "")}${btn("son", "son", NOTE, "")}</div>` + btn("", "langue", x.autre, `lang="${lg === "fr" ? "pt-BR" : "fr"}"`);
   majMenu(); if (!rue.length) app.classList.remove("neufrue");
   $("#indice").textContent = x.glisse;
@@ -1909,7 +1933,7 @@ const ACTIONS = {
     const bon = e => e.r.niveau !== "2"; // d'abord ceux à qui on n'a pas encore répondu
     aller("resultats", etape, (suite.find(e => bon(e) && !moi.choix[e.d.id]) || suite.find(e => bon(e) && moi.choix[e.d.id] !== "non") || suite.find(bon) || suite[0] || {}).d || null);
   }, detail() { if (!autre) return aller("resultats"); if (moi.choix[autre.id] === "oui" && complet()) { if (peutOui(autre)) return aller("accord"); if (dRaison(moi, autre).niveau === "2") delete moi.choix[autre.id]; } aller("detail"); },
-  oui() { if (!peutOui(autre)) return; moi.choix[autre.id] = "oui"; if (autre.ami && aDit(autre) && !fil(moi, autre).n) filMien(moi, autre).an = true; fete = mutuel(autre); aller(complet() ? "accord" : "completer"); }, accord() { if (filVa(autre)) aller("accord"); else aller("detail"); },
+  oui() { if (!peutOui(autre)) return; moi.choix[autre.id] = "oui"; if (autre.ami && aDit(autre) && !fil(moi, autre).n) filMien(moi, autre).an = true; if (mutuel(autre)) feter(moi, autre); aller(complet() ? "accord" : "completer"); }, accord() { if (filVa(autre)) aller("accord"); else aller("detail"); },
   non() { moi.choix[autre.id] = "non"; const n = autre.nom; ACTIONS.liste(); avis(t().passe(n)); }, changer() { delete moi.choix[autre.id]; rendre(false); $(".ouinon button")?.focus({ preventScroll: true }); },
   partagerOui() { partager(t().ouiMsg(moi.nom, autre.nom, lienOui())); }, completer() { aller("completer"); }, demande() { aller(permis() ? "demande" : "detail"); },
   zero() { // chiens, chats, suivis et photos : tout ce que ce téléphone garde
@@ -1998,6 +2022,7 @@ Object.assign(ACTIONS, {
   mesD(cid) { const e = ecran, l = moi.cid !== cid; if (l) { const i = meute.findIndex(m => m.cid === cid); if (i < 0) return; const [m] = meute.splice(i, 1); meute.unshift(moi); prendre(m); } if (e === "fiche") { rendre(); dis(moi.nom); } else aller(e === "accueil" ? "resultats" : "fiche", 0, null); },
   mesK(id) { const i = chats.findIndex(m => m.id === id); if (i < 0) return; const e = ecran; ci = i; sauverK(); if (e === "kfiche") { rendre(); dis(kc().nom); } else aller(e === "accueil" ? "kfen" : "kfiche", 0); },
   fOuvre(id) { if (fChat()) { kaId = id; aller("kmatch", 0); } else ACTIONS.dMatch(id); }, dMatch(id) { const d = TOUS().find(z => z.id === id); if (d && mutuel(d) && filVa(d)) aller("accord", etape, d); },
+  fSalut() { fete = ""; rendre(); },
   fFerme() { Object.assign(fU(fMoi(), fLui()), { choix: "", plus: 0, note: "" }); filMaj(); },
   fPlus() { const u = fU(fMoi(), fLui()); u.plus = u.plus ? 0 : 1; u.choix = ""; u.note = ""; filMaj(); }, fFinQ() { const u = fU(fMoi(), fLui()); u.plus = 2; u.note = t().fl.finQ; filMaj(); },
   fFin() { const c = fChat(), a = fMoi(), d = fLui(); if (fil(a, d).por === 3) fRepose(a, d.id); delete a.fils[d.id]; delete FU[fCle(a, d)]; delete a.choix[d.id]; fSauve(c); brouillon = ""; monter(); },
@@ -2096,7 +2121,7 @@ setTimeout(() => [...EXEMPLES.flatMap(tetePoils), ...ROBES.flatMap(q => ["t", "d
 // Relancer la page sans rien perdre : jamais au milieu d'une saisie, ni si une photo disparaîtrait.
 const peutRelancer = () => !estPj() && !nouveau && !copie && !["question", "champ", "maitre", "completer", "code", "kq"].includes(ecran) && ![moi, ...meute].some(m => m.photos.length) && (moi.garde ? sauver() : !moi.nom);
 /* ---------- Mise à jour automatique ---------- */
-const VERSION = "d87927bf9b", sienne = () => new URLSearchParams(location.search).get("v");
+const VERSION = "ec7ec9b0d5", sienne = () => new URLSearchParams(location.search).get("v");
 let derniereVue = 0;
 async function aJour() {
   if (document.hidden || Date.now() - derniereVue < 5000) return; derniereVue = Date.now();
